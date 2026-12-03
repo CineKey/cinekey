@@ -1,0 +1,96 @@
+# -- Datos del cine: NUNCA se publican ---------------------------------------
+# Base con salas, IP, series, certificados, correo y contraseñas cifradas.
+data/
+data.bak-*/
+*.db
+*.db.bak-*
+*.db.migrando
+inbox/
+# Ajustes del puesto (credenciales cifradas con DPAPI).
+settings.json
+ubicacion_datos.txt
+# Copias y volcados de trabajo.
+tms_dump/
+# Volcados SOAP de equipos reales (IP, series, CN de las salas).
+probe_dolby_state.out/
+*.out.xml
+*.log
+*.out
+*_log.txt
+
+# -- Compilado ---------------------------------------------------------------
+build/
+dist/
+release/
+*.spec.bak
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# -- Sistema ----------------------------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# -- Scripts de investigación (sondeos contra equipos reales) -----------------
+# No forman parte del producto: llevan IP y series del cine.
+probe_*.py
+check_*.py
+analyze_*.py
+dump_*.py
+diag_*.py
+verify_*.py
+add_sala*.py
+match_unmatched.py
+hint_room_name.py
+find_*.py
+list_certs.py
+parse_wsdl.py
+ports_known.py
+banners_known.py
+gen_cert.py
+make_icon.py
+confirm_log.txt
+dump_log.txt
+recipient_log.txt
+verify_log.txt
+send_matrix.txt
+
+# -- Documentación y notas internas (llevan datos del cine o del autor) -------
+PENDIENTES.md
+docs/limpieza-datos-privados.md
+docs/publicar-en-github.md
+docs/referencia-kdm-sistemas-reales.md
+_revision.py
+
+# -- Más scripts de trabajo (no son el producto) -----------------------------
+read_load_log.py
+recover_inbox.py
+repair_db.py
+run_maintenance.py
+run_suite.py
+scan_local.py
+send_test.py
+setup_sala*.py
+show_screen_row.py
+tms_serie.py
+diff_gdc_cmds.py
+probe_dolby_wsdl.out.xml
+# Pruebas que necesitan los equipos del cine encendidos (no sirven fuera).
+test_cert_live.py
+test_delivery_confirm.py
+test_discover_live.py
+test_gdc_delivery.py
+test_gdc_ingest2.py
+test_gdc_ingest_ftp.py
+test_gdc_ingest_http.py
+test_gdc_send_live.py
+test_dolby_portal.py
+test_tms_ingest.py
+test_cn_hex.py
+# Pruebas que llevan números de serie y CN de los equipos del cine.
+test_serial_from_cn.py
+test_player_type.py
+test_cert_sources.py
