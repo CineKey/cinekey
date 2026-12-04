@@ -373,8 +373,14 @@ DEFAULTS: dict[str, Any] = {
     "discovery_range": "",
     "discovery_community": "public",
     # Interfaz
-    "theme": "dark",
+    "theme": "light",             # light | dark | auto
+    #: Marca de que el usuario eligió tema alguna vez. Las versiones que
+    #: guardaban «dark» como valor por defecto (sin aplicarlo) se migran a
+    #: claro para no arrancar en oscuro sin haberlo pedido.
+    "theme_choice_made": False,
     "window_geometry": "",
+    #: Última revisión automática completada (hora local, ISO sin zona).
+    "last_check_at": "",
 }
 
 

@@ -3,235 +3,231 @@
 <context>
     <name />
     <message>
-        <location filename="../app/ui/main_window.py" line="51" />
-        <source>●  Inicio</source>
-        <translation>●  Home</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/main_window.py" line="51" />
-        <source>Resumen del sistema</source>
-        <translation>System overview</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/main_window.py" line="52" />
-        <source>✉  Fuentes</source>
-        <translation>✉  Sources</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/main_window.py" line="52" />
+        <location filename="../app/ui/main_window.py" line="56" />
         <source>Correo y carpetas que reciben los KDM</source>
         <translation>Mailboxes and folders that receive the KDMs</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="53" />
-        <source>▤  Salas</source>
-        <translation>▤  Screens</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/main_window.py" line="53" />
+        <location filename="../app/ui/main_window.py" line="57" />
         <source>Salas, equipos y certificados</source>
         <translation>Screens, equipment and certificates</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="54" />
-        <source>🔑  KDMs</source>
-        <translation>🔑  KDMs</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/main_window.py" line="54" />
+        <location filename="../app/ui/main_window.py" line="58" />
         <source>Mensajes de clave recibidos y entregados</source>
         <translation>Key messages received and delivered</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="55" />
-        <source>⚙  Ajustes</source>
-        <translation>⚙  Settings</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/main_window.py" line="55" />
+        <location filename="../app/ui/main_window.py" line="59" />
         <source>Avisos, retención y notificaciones</source>
         <translation>Alerts, retention and notifications</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="56" />
-        <source>☰  Registro</source>
-        <translation>☰  Log</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/main_window.py" line="56" />
+        <location filename="../app/ui/main_window.py" line="60" />
         <source>Historial de eventos y errores</source>
         <translation>History of events and errors</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="57" />
-        <source>ⓘ  Acerca de</source>
-        <translation>ⓘ  About</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/main_window.py" line="57" />
+        <location filename="../app/ui/main_window.py" line="61" />
         <source>Qué es CineKey, licencia y cómo colaborar</source>
         <translation>What CineKey is, licence and how to help</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="69" />
+        <location filename="../app/ui/main_window.py" line="73" />
         <source>CineKey — Gestor de KDM para cines</source>
         <extracomment>Los tests lo apagan para que no se abra el asistente solo.</extracomment>
         <translation>CineKey — KDM manager for cinemas</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="88" />
+        <location filename="../app/ui/main_window.py" line="95" />
         <source>CineKey</source>
         <translation>CineKey</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="90" />
+        <location filename="../app/ui/main_window.py" line="97" />
         <source>Gestor de KDM para cines</source>
         <translation>KDM manager for cinemas</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="110" />
-        <source>?  Primeros pasos</source>
-        <translation>?  Getting started</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/main_window.py" line="114" />
+        <location filename="../app/ui/main_window.py" line="133" />
         <source>Asistente: fuente, sala, certificado y entrega, paso a paso.</source>
         <translation>Wizard: source, screen, certificate and delivery, step by step.</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="121" />
+        <location filename="../app/ui/main_window.py" line="140" />
         <source>v{v0} · GPL-3.0</source>
         <translation>v{v0} · GPL-3.0</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="133" />
+        <location filename="../app/ui/main_window.py" line="55" />
+        <location filename="../app/ui/main_window.py" line="152" />
         <source>Inicio</source>
         <translation>Home</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="166" />
+        <location filename="../app/ui/main_window.py" line="57" />
+        <source>Salas</source>
+        <translation>Rooms</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/main_window.py" line="58" />
+        <source>KDMs</source>
+        <translation>KDMs</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/main_window.py" line="59" />
+        <source>Ajustes</source>
+        <translation>Settings</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/main_window.py" line="60" />
+        <source>Registro</source>
+        <translation>Log</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/main_window.py" line="161" />
+        <source>Estado de la revisión automática del correo</source>
+        <translation>Status of the automatic mail check</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/main_window.py" line="193" />
         <source>Listo</source>
         <translation>Done</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="172" />
+        <location filename="../app/ui/main_window.py" line="199" />
         <source>Hora de este equipo</source>
         <translation>This computer's time</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="239" />
+        <location filename="../app/ui/main_window.py" line="266" />
         <source>Revisión automática cada {v0} min</source>
         <translation>Automatic check every {v0} min</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="256" />
+        <location filename="../app/ui/main_window.py" line="283" />
         <source>Aviso diario enviado: {v0}</source>
         <translation>Daily alert sent: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="260" />
+        <location filename="../app/ui/main_window.py" line="287" />
         <source>Aviso diario fallido: {v0}</source>
         <translation>Daily alert failed: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="285" />
+        <location filename="../app/ui/main_window.py" line="313" />
         <source>Revisando caducidad, purga y alertas…</source>
         <translation>Checking expiry, purge and alerts…</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="293" />
-        <location filename="../app/ui/page_sources.py" line="713" />
+        <location filename="../app/ui/main_window.py" line="321" />
+        <location filename="../app/ui/page_sources.py" line="740" />
         <source>Entregando KDM casados…</source>
         <translation>Delivering matched KDMs…</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="298" />
+        <location filename="../app/ui/main_window.py" line="326" />
         <source>Reintentando entregas fallidas…</source>
         <translation>Retrying failed deliveries…</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="309" />
+        <location filename="../app/ui/main_window.py" line="337" />
         <source>Revisión automática: entrega omitida, ya hay una entrega en marcha</source>
         <translation>Automatic check: delivery skipped, a delivery is already running</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="323" />
-        <location filename="../app/ui/page_sources.py" line="875" />
+        <location filename="../app/ui/main_window.py" line="361" />
+        <location filename="../app/ui/page_sources.py" line="902" />
         <source>{v0} KDM nuevos</source>
         <translation>{v0} new KDMs</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="325" />
-        <location filename="../app/ui/page_sources.py" line="883" />
+        <location filename="../app/ui/main_window.py" line="363" />
+        <location filename="../app/ui/page_sources.py" line="910" />
         <source>{v0} caducados</source>
         <translation>{v0} expired</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="327" />
+        <location filename="../app/ui/main_window.py" line="365" />
         <source>{v0} caducados purgados</source>
         <translation>{v0} expired purged</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="329" />
+        <location filename="../app/ui/main_window.py" line="367" />
         <source>{v0} XML borrados de disco</source>
         <translation>{v0} XML files deleted from disk</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="331" />
+        <location filename="../app/ui/main_window.py" line="369" />
         <source>{v0} casados</source>
         <translation>{v0} matched</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="333" />
+        <location filename="../app/ui/main_window.py" line="371" />
         <source>{v0} reactivados</source>
         <translation>{v0} reactivated</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="335" />
+        <location filename="../app/ui/main_window.py" line="373" />
         <source>{v0} ya estaban en el equipo</source>
         <translation>{v0} were already on the player</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="343" />
-        <location filename="../app/ui/page_kdms.py" line="893" />
+        <location filename="../app/ui/main_window.py" line="381" />
+        <location filename="../app/ui/page_kdms.py" line="997" />
         <source>{v0} entregados</source>
         <translation>{v0} delivered</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="345" />
+        <location filename="../app/ui/main_window.py" line="383" />
         <source>{v0} con error de entrega</source>
         <translation>{v0} with delivery error</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="348" />
+        <location filename="../app/ui/main_window.py" line="386" />
         <source>{v0} reintentados</source>
         <translation>{v0} retried</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="350" />
+        <location filename="../app/ui/main_window.py" line="388" />
         <source>{v0} recuperados</source>
         <translation>{v0} recovered</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="351" />
+        <location filename="../app/ui/main_window.py" line="389" />
         <source>{v0} alerta(s)</source>
         <translation>{v0} alert(s)</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="352" />
+        <location filename="../app/ui/main_window.py" line="390" />
         <source>Revisión automática · {v0}</source>
         <translation>Automatic check · {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="356" />
+        <location filename="../app/ui/main_window.py" line="394" />
         <source>{v0} fuente(s) no respondieron en la revisión automática</source>
         <translation>{v0} source(s) did not respond during the automatic check</translation>
     </message>
     <message>
-        <location filename="../app/ui/main_window.py" line="362" />
-        <location filename="../app/ui/main_window.py" line="363" />
+        <location filename="../app/ui/main_window.py" line="401" />
+        <location filename="../app/ui/main_window.py" line="402" />
         <source>Revisión automática fallida: {v0}</source>
         <translation>Automatic check failed: {v0}</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/main_window.py" line="441" />
+        <source>Revisando…</source>
+        <translation>Checking…</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/main_window.py" line="455" />
+        <source>Activa · cada {v0} min · última {v1}</source>
+        <translation>Active · every {v0} min · last {v1}</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/main_window.py" line="460" />
+        <source>Activa · cada {v0} min</source>
+        <translation>Active · every {v0} min</translation>
     </message>
     <message>
         <location filename="../app/ui/onboarding.py" line="47" />
@@ -265,7 +261,7 @@
     </message>
     <message>
         <location filename="../app/ui/onboarding.py" line="54" />
-        <location filename="../app/ui/page_screens.py" line="79" />
+        <location filename="../app/ui/page_screens.py" line="84" />
         <source>Ignorar</source>
         <translation>Ignore</translation>
     </message>
@@ -275,6 +271,7 @@
         <translation>—</translation>
     </message>
     <message>
+        <location filename="../app/ui/main_window.py" line="126" />
         <location filename="../app/ui/onboarding.py" line="116" />
         <location filename="../app/ui/onboarding.py" line="124" />
         <source>Primeros pasos</source>
@@ -449,26 +446,26 @@
     </message>
     <message>
         <location filename="../app/ui/onboarding.py" line="449" />
-        <location filename="../app/ui/page_sources.py" line="574" />
+        <location filename="../app/ui/page_sources.py" line="601" />
         <source>Fuente creada: {v0}</source>
         <translation>Source created: {v0}</translation>
     </message>
     <message>
         <location filename="../app/ui/onboarding.py" line="450" />
-        <location filename="../app/ui/page_sources.py" line="576" />
+        <location filename="../app/ui/page_sources.py" line="603" />
         <source>Fuente guardada</source>
         <translation>Source saved</translation>
     </message>
     <message>
         <location filename="../app/ui/onboarding.py" line="462" />
-        <location filename="../app/ui/page_screens.py" line="1624" />
-        <location filename="../app/ui/page_screens.py" line="1630" />
+        <location filename="../app/ui/page_screens.py" line="1658" />
+        <location filename="../app/ui/page_screens.py" line="1664" />
         <source>Sala creada: {v0}</source>
         <translation>Screen created: {v0}</translation>
     </message>
     <message>
         <location filename="../app/ui/onboarding.py" line="463" />
-        <location filename="../app/ui/page_screens.py" line="1633" />
+        <location filename="../app/ui/page_screens.py" line="1667" />
         <source>Sala guardada</source>
         <translation>Screen saved</translation>
     </message>
@@ -479,7 +476,7 @@
     </message>
     <message>
         <location filename="../app/ui/onboarding.py" line="478" />
-        <location filename="../app/ui/page_kdms.py" line="520" />
+        <location filename="../app/ui/page_kdms.py" line="544" />
         <source>Entrega automática activada</source>
         <translation>Automatic delivery enabled</translation>
     </message>
@@ -494,439 +491,419 @@
         <translation>Finish ✓</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_dashboard.py" line="56" />
-        <source>✉  Buscar KDMs ahora</source>
-        <translation>✉  Fetch KDMs now</translation>
+        <location filename="../app/ui/page_dashboard.py" line="68" />
+        <source>Buscar KDMs ahora</source>
+        <translation>Fetch KDMs now</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_dashboard.py" line="58" />
-        <location filename="../app/ui/page_screens.py" line="1455" />
-        <source>＋ Nueva sala</source>
-        <translation>＋ New screen</translation>
+        <location filename="../app/ui/page_dashboard.py" line="70" />
+        <location filename="../app/ui/page_screens.py" line="1460" />
+        <source>Nueva sala</source>
+        <translation>New room</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_dashboard.py" line="59" />
+        <location filename="../app/ui/page_dashboard.py" line="71" />
         <source>Ver KDMs</source>
         <translation>View KDMs</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_dashboard.py" line="77" />
+        <location filename="../app/ui/page_dashboard.py" line="90" />
         <source>KDM recibidos hoy</source>
+        <extracomment>(clave de contador, etiqueta, tono, destino)</extracomment>
         <translation>KDMs received today</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_dashboard.py" line="78" />
+        <location filename="../app/ui/page_dashboard.py" line="91" />
+        <location filename="../app/ui/page_kdms.py" line="169" />
         <source>Pendientes de entregar</source>
         <translation>Pending delivery</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_dashboard.py" line="79" />
+        <location filename="../app/ui/page_dashboard.py" line="92" />
         <source>Entregados</source>
         <translation>Delivered</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_dashboard.py" line="80" />
+        <location filename="../app/ui/page_dashboard.py" line="93" />
         <source>Con error</source>
         <translation>With errors</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_dashboard.py" line="81" />
+        <location filename="../app/ui/page_dashboard.py" line="94" />
         <source>Salas activas</source>
         <translation>Active screens</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_dashboard.py" line="82" />
+        <location filename="../app/ui/main_window.py" line="56" />
+        <location filename="../app/ui/page_dashboard.py" line="95" />
         <source>Fuentes</source>
         <translation>Sources</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_dashboard.py" line="90" />
-        <source>0</source>
-        <translation>0</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_dashboard.py" line="109" />
+        <location filename="../app/ui/page_dashboard.py" line="117" />
         <source>Últimos eventos</source>
         <translation>Latest events</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_dashboard.py" line="147" />
+        <location filename="../app/ui/page_dashboard.py" line="121" />
+        <source>Solo errores</source>
+        <translation>Errors only</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_dashboard.py" line="123" />
+        <source>Muestra únicamente los eventos de nivel error</source>
+        <translation>Show only error-level events</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_dashboard.py" line="126" />
+        <source>Copiar</source>
+        <translation>Copy</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_dashboard.py" line="128" />
+        <source>Copia los eventos visibles al portapapeles</source>
+        <translation>Copy the visible events to the clipboard</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_dashboard.py" line="185" />
+        <source>No hay eventos que copiar</source>
+        <translation>There are no events to copy</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_dashboard.py" line="191" />
+        <source>{v0} evento(s) copiados al portapapeles</source>
+        <translation>{v0} event(s) copied to the clipboard</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_dashboard.py" line="205" />
+        <source>No hay errores en los últimos eventos.</source>
+        <translation>No errors in the latest events.</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_dashboard.py" line="263" />
         <source>Error leyendo contadores: {v0}</source>
         <translation>Error reading counters: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_dashboard.py" line="159" />
+        <location filename="../app/ui/page_dashboard.py" line="275" />
         <source>⚠  {v0} aviso(s) que requieren atención:</source>
         <translation>⚠  {v0} alert(s) need attention:</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_dashboard.py" line="160" />
+        <location filename="../app/ui/page_dashboard.py" line="276" />
         <source>     • {v0}</source>
         <translation>     • {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_dashboard.py" line="162" />
+        <location filename="../app/ui/page_dashboard.py" line="278" />
         <source>     … y {v0} más (clic para abrir el Registro)</source>
         <translation>     … and {v0} more (click to open the Log)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_dashboard.py" line="181" />
+        <location filename="../app/ui/page_dashboard.py" line="207" />
         <source>Todavía no hay eventos. Configure una fuente de KDM en «Fuentes».</source>
         <translation>There are no events yet. Set up a KDM source in «Sources».</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_dashboard.py" line="189" />
-        <source>[{v0}]  {v1}</source>
-        <translation>[{v0}]  {v1}</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_kdms.py" line="49" />
-        <location filename="../app/ui/page_kdms.py" line="68" />
+        <location filename="../app/ui/page_kdms.py" line="52" />
+        <location filename="../app/ui/page_kdms.py" line="74" />
+        <location filename="../app/ui/page_kdms.py" line="774" />
         <source>Recibido</source>
         <extracomment>Columna de la casilla de verificación (marcar KDM para entregarlos).</extracomment>
         <translation>Received</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="51" />
+        <location filename="../app/ui/page_kdms.py" line="54" />
         <source>Entregado</source>
         <translation>Delivered</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="52" />
+        <location filename="../app/ui/page_kdms.py" line="55" />
         <source>Error de entrega</source>
         <translation>Delivery error</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="53" />
-        <location filename="../app/ui/page_kdms.py" line="113" />
+        <location filename="../app/ui/page_kdms.py" line="56" />
+        <location filename="../app/ui/page_kdms.py" line="116" />
         <source>Caducado</source>
         <translation>Expired</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="54" />
+        <location filename="../app/ui/page_kdms.py" line="57" />
         <source>Ignorado</source>
         <translation>Ignored</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="68" />
+        <location filename="../app/ui/page_kdms.py" line="74" />
+        <location filename="../app/ui/page_kdms.py" line="762" />
         <source>Película</source>
         <translation>Title</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="68" />
+        <location filename="../app/ui/page_kdms.py" line="74" />
+        <location filename="../app/ui/page_kdms.py" line="773" />
         <source>Validez</source>
         <translation>Validity</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="68" />
-        <location filename="../app/ui/page_screens.py" line="58" />
-        <location filename="../app/ui/page_screens.py" line="1120" />
+        <location filename="../app/ui/page_kdms.py" line="74" />
+        <location filename="../app/ui/page_kdms.py" line="763" />
+        <location filename="../app/ui/page_screens.py" line="60" />
+        <location filename="../app/ui/page_screens.py" line="1125" />
         <source>Sala</source>
         <translation>Screen</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="69" />
+        <location filename="../app/ui/page_kdms.py" line="75" />
         <source>Válido desde</source>
         <translation>Valid from</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="69" />
+        <location filename="../app/ui/page_kdms.py" line="75" />
         <source>Válido hasta</source>
         <translation>Valid until</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="69" />
+        <location filename="../app/ui/page_kdms.py" line="75" />
+        <location filename="../app/ui/page_kdms.py" line="764" />
         <source>Estado</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="111" />
+        <location filename="../app/ui/page_kdms.py" line="114" />
         <source>Sin fechas</source>
         <extracomment>Columna de cada dato, ya con la casilla delante. Ajuste de las columnas guardado por el usuario (Ajustes → settings.json).</extracomment>
         <translation>No dates</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="116" />
+        <location filename="../app/ui/page_kdms.py" line="119" />
         <source>Empieza en {v0}</source>
         <translation>Starts in {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="120" />
-        <location filename="../app/ui/page_kdms.py" line="122" />
+        <location filename="../app/ui/page_kdms.py" line="123" />
+        <location filename="../app/ui/page_kdms.py" line="125" />
         <source>Caduca en {v0}</source>
         <translation>Expires in {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="123" />
-        <location filename="../app/ui/page_kdms.py" line="124" />
+        <location filename="../app/ui/page_kdms.py" line="126" />
+        <location filename="../app/ui/page_kdms.py" line="127" />
         <source>En vigor</source>
         <translation>In effect</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="130" />
+        <location filename="../app/ui/page_kdms.py" line="133" />
         <source>{v0} h</source>
         <translation>{v0} h</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="131" />
+        <location filename="../app/ui/page_kdms.py" line="134" />
         <source>{v0} d</source>
         <translation>{v0} d</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="160" />
+        <location filename="../app/ui/page_kdms.py" line="163" />
         <source>Buscar por película, CPL, sala, remitente…</source>
         <translation>Search by title, CPL, screen, sender…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="165" />
+        <location filename="../app/ui/page_kdms.py" line="168" />
         <source>Todos los estados</source>
         <translation>All statuses</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="176" />
-        <location filename="../app/ui/page_logs.py" line="56" />
+        <location filename="../app/ui/page_kdms.py" line="180" />
+        <location filename="../app/ui/page_logs.py" line="72" />
         <source>Actualizar</source>
         <translation>Refresh</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="177" />
+        <location filename="../app/ui/page_kdms.py" line="181" />
         <source>Abrir XML</source>
         <translation>Open XML</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="178" />
+        <location filename="../app/ui/page_kdms.py" line="182" />
         <source>Entregar ahora</source>
         <translation>Deliver now</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="182" />
+        <location filename="../app/ui/page_kdms.py" line="186" />
         <source>Entrega el KDM seleccionado a su sala: FTP con reintentos o SOAP Dolby (sendLicense) según el método de la sala</source>
         <translation>Delivers the selected KDM to its screen: FTP with retries or Dolby SOAP (sendLicense) depending on the screen method</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="190" />
-        <source>⚡ Entregar pendientes</source>
-        <translation>⚡ Deliver pending</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_kdms.py" line="50" />
+        <location filename="../app/ui/page_kdms.py" line="53" />
         <source>Pendiente</source>
         <translation>Pending</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="185" />
-        <source>✓ Comprobar</source>
-        <translation>✓ Verify</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_kdms.py" line="187" />
+        <location filename="../app/ui/page_kdms.py" line="191" />
         <source>Pregunta a los equipos qué KDM tienen de verdad, sin enviar nada, y avisa de las que figuran como entregadas pero ya no están (borradas a mano, equipo restaurado, IMB cambiada)</source>
         <translation>Asks the players which KDMs they really have, sending nothing, and reports the ones listed as delivered that are no longer there (deleted by hand, player restored, IMB replaced)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="192" />
+        <location filename="../app/ui/page_kdms.py" line="196" />
         <source>Entrega de golpe los KDM pendientes y vuelve a intentar los que dieron error antes (por si el equipo ya está encendido)</source>
         <translation>Delivers every pending KDM at once and tries again the ones that failed before (in case the equipment is now switched on)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="199" />
+        <location filename="../app/ui/page_kdms.py" line="203" />
         <source>Marcar todo</source>
         <translation>Check all</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="201" />
+        <location filename="../app/ui/page_kdms.py" line="205" />
         <source>Marca todas las KDM de la lista (con los filtros aplicados)</source>
         <translation>Checks every KDM in the list (with the current filters)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="203" />
+        <location filename="../app/ui/page_kdms.py" line="207" />
         <source>Desmarcar</source>
         <translation>Uncheck all</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="204" />
+        <location filename="../app/ui/page_kdms.py" line="208" />
         <source>Desmarca todas las KDM</source>
         <translation>Unchecks every KDM</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="300" />
-        <location filename="../app/ui/page_kdms.py" line="458" />
+        <location filename="../app/ui/page_kdms.py" line="243" />
+        <source>Ver detalle</source>
+        <translation>View details</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_kdms.py" line="319" />
+        <location filename="../app/ui/page_kdms.py" line="482" />
         <source>Detalle del KDM</source>
+        <extracomment>Filas (sala, película, caduca) del aviso actual.</extracomment>
         <translation>KDM details</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="339" />
+        <location filename="../app/ui/page_kdms.py" line="359" />
         <source>Todas las salas</source>
         <extracomment>ids marcados con la casilla (sobreviven al orden y al refresco).</extracomment>
         <translation>All screens</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="345" />
+        <location filename="../app/ui/page_kdms.py" line="365" />
         <source>{v0}  ({v1})</source>
         <translation>{v0}  ({v1})</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="351" />
+        <location filename="../app/ui/page_kdms.py" line="371" />
         <source>— Sin sala —  ({v0})</source>
         <translation>— No screen —  ({v0})</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="387" />
-        <location filename="../app/ui/page_kdms.py" line="656" />
+        <location filename="../app/ui/page_kdms.py" line="411" />
+        <location filename="../app/ui/page_kdms.py" line="732" />
         <source>— sin sala —</source>
         <translation>— no screen —</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="406" />
+        <location filename="../app/ui/page_kdms.py" line="430" />
         <source>Marcar esta KDM para entregarla o abrirla junto con las demás</source>
         <translation>Check this KDM to deliver it or open it together with the others</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="488" />
+        <location filename="../app/ui/page_kdms.py" line="512" />
         <source>Entrega automática desactivada: {v0} KDM casado(s) esperando y no se enviarán a las salas.</source>
         <translation>Automatic delivery is off: {v0} matched KDM(s) waiting and they will not be sent to the screens.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="490" />
+        <location filename="../app/ui/page_kdms.py" line="514" />
         <source>Activar entrega</source>
         <translation>Enable delivery</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="505" />
+        <location filename="../app/ui/page_kdms.py" line="529" />
         <source>{v0} KDM casado(s) en salas con entrega «Ignorar»: no se entregarán hasta cambiar el método de la sala.</source>
         <translation>{v0} matched KDM(s) in screens set to «Ignore»: they will not be delivered until you change the screen method.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="507" />
+        <location filename="../app/ui/page_kdms.py" line="531" />
         <source>Ver salas</source>
         <translation>View screens</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="519" />
+        <location filename="../app/ui/page_kdms.py" line="543" />
         <source>Entrega automática activada desde el aviso de KDMs</source>
         <translation>Automatic delivery enabled from the KDM notice</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="538" />
+        <location filename="../app/ui/page_kdms.py" line="575" />
         <source>Caduca en</source>
         <translation>Expires in</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="540" />
+        <location filename="../app/ui/page_kdms.py" line="577" />
         <source>sin sala</source>
         <translation>no screen</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="551" />
+        <location filename="../app/ui/page_kdms.py" line="592" />
         <source>⚠ {v0} KDM caducan en menos de 2 días ({v1}).
 Comprueba si la película sigue en cartel: si sale de la programación de esta semana, pide la renovación al distribuidor.</source>
         <translation>⚠ {v0} KDM(s) expire in less than 2 days ({v1}).
 Check whether the film is still scheduled: if it leaves this week's programme, ask the distributor for a renewal.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="609" />
+        <location filename="../app/ui/page_kdms.py" line="610" />
+        <source>Sala · Película · Caduca</source>
+        <translation>Room · Movie · Expires</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_kdms.py" line="620" />
+        <source>KDM próximas a caducar</source>
+        <translation>KDMs about to expire</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_kdms.py" line="622" />
+        <source>{v0} KDM caducan en menos de 2 días</source>
+        <translation>{v0} KDMs expire in less than 2 days</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_kdms.py" line="625" />
+        <source>Comprueba si la película sigue en cartel y pide la renovación al distribuidor si hace falta.</source>
+        <translation>Check whether the movie is still showing and ask the distributor for a renewal if needed.</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_kdms.py" line="685" />
         <source>{v0} KDM marcadas · «Entregar ahora» las entrega todas, «Abrir XML» las abre todas</source>
         <translation>{v0} KDM checked · «Deliver now» delivers them all, «Open XML» opens them all</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="614" />
+        <location filename="../app/ui/page_kdms.py" line="690" />
         <source>Marca las KDM con la casilla para entregarlas o abrirlas en bloque</source>
         <translation>Check KDMs with the box to deliver or open them in one go</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="663" />
+        <location filename="../app/ui/page_kdms.py" line="739" />
+        <location filename="../app/ui/page_kdms.py" line="781" />
         <source>{v0} · {v1}</source>
         <translation>{v0} · {v1}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="671" />
-        <source>Película:   {v0}</source>
-        <translation>Title:     {v0}</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_kdms.py" line="672" />
-        <source>Sala:       {v0}</source>
-        <translation>Screen:    {v0}</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_kdms.py" line="673" />
-        <source>Estado:     {v0}</source>
-        <translation>Status:    {v0}</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_kdms.py" line="674" />
-        <source>Válido:     {v0}  →  {v1}</source>
-        <translation>Valid:     {v0}  →  {v1}</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_kdms.py" line="675" />
-        <source>Recibido:   {v0}</source>
-        <translation>Received:  {v0}</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_kdms.py" line="678" />
-        <source>Entrega:    {v0}</source>
-        <translation>Delivery:  {v0}</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_kdms.py" line="681" />
-        <source>Correo:     {v0} · {v1}</source>
-        <translation>Mail:      {v0} · {v1}</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_kdms.py" line="689" />
-        <source>Sin sala asignada: el CN de este KDM no coincide con ninguna sala configurada.</source>
-        <translation>No screen assigned: this KDM's CN does not match any configured screen.</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_kdms.py" line="691" />
-        <source>CN destino: {v0}</source>
-        <translation>Target CN: {v0}</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_kdms.py" line="696" />
-        <source>— Detalle técnico —</source>
-        <translation>— Technical details —</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_kdms.py" line="697" />
-        <source>Fichero:    {v0}</source>
-        <translation>File:      {v0}</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_kdms.py" line="698" />
-        <source>KDM UUID:   {v0}</source>
-        <translation>KDM UUID:  {v0}</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_kdms.py" line="699" />
-        <source>CPL UUID:   {v0}</source>
-        <translation>CPL UUID:  {v0}</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_kdms.py" line="700" />
-        <source>Ruta XML:   {v0}</source>
-        <translation>XML path:  {v0}</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_kdms.py" line="702" />
+        <location filename="../app/ui/page_kdms.py" line="806" />
         <source>Detalle · {v0}</source>
         <translation>Details · {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="731" />
+        <location filename="../app/ui/page_kdms.py" line="835" />
         <source>Todavía no hay ninguna KDM entregada.</source>
         <translation>No KDM has been delivered yet.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="734" />
-        <location filename="../app/ui/page_kdms.py" line="759" />
-        <location filename="../app/ui/page_kdms.py" line="796" />
+        <location filename="../app/ui/page_kdms.py" line="838" />
+        <location filename="../app/ui/page_kdms.py" line="863" />
+        <location filename="../app/ui/page_kdms.py" line="900" />
         <source>Comprobar entregas</source>
         <translation>Verify deliveries</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="735" />
+        <location filename="../app/ui/page_kdms.py" line="839" />
         <source>Se preguntará a los equipos qué KDM tienen de verdad ({v0} entregadas). No se envía nada.
 
 Tarda unos segundos por sala. ¿Continuar?</source>
@@ -935,53 +912,54 @@ Tarda unos segundos por sala. ¿Continuar?</source>
 It takes a few seconds per screen. Continue?</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="749" />
+        <location filename="../app/ui/page_kdms.py" line="853" />
         <source>Comprobando {v0}/{v1}…</source>
         <translation>Checking {v0}/{v1}…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="754" />
-        <location filename="../app/ui/page_kdms.py" line="799" />
+        <location filename="../app/ui/page_kdms.py" line="858" />
+        <location filename="../app/ui/page_kdms.py" line="903" />
         <source>Comprobación terminada</source>
         <translation>Verification finished</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="774" />
+        <location filename="../app/ui/page_kdms.py" line="878" />
         <source>En el equipo: {v0}</source>
         <translation>On the player: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="775" />
+        <location filename="../app/ui/page_kdms.py" line="879" />
         <source>Ya no están: {v0}</source>
         <translation>No longer there: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="776" />
+        <location filename="../app/ui/page_kdms.py" line="880" />
         <source>No se pudo comprobar: {v0}</source>
         <translation>Could not be checked: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="783" />
+        <location filename="../app/ui/page_kdms.py" line="887" />
         <source>Estas figuran como entregadas pero el equipo ya no las tiene:</source>
         <translation>These are listed as delivered but the player no longer has them:</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="789" />
+        <location filename="../app/ui/page_kdms.py" line="618" />
+        <location filename="../app/ui/page_kdms.py" line="893" />
         <source>… y {v0} más.</source>
         <translation>… and {v0} more.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="791" />
+        <location filename="../app/ui/page_kdms.py" line="895" />
         <source>Para volver a entregarlas hace falta su .xml: si ya no está en la carpeta de entrada, hay que buscarlo en el correo.</source>
         <translation>To deliver them again their .xml is needed: if it is no longer in the input folder, it has to be looked up in the mail.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="826" />
+        <location filename="../app/ui/page_kdms.py" line="930" />
         <source>Sin pendientes</source>
         <translation>Nothing pending</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="827" />
+        <location filename="../app/ui/page_kdms.py" line="931" />
         <source>No hay KDM pendientes de entregar ni errores que merece la pena reintentar.
 
 Los que aún no tienen sala aparecen como «Recibido» hasta que la sala tenga su certificado.</source>
@@ -990,7 +968,7 @@ Los que aún no tienen sala aparecen como «Recibido» hasta que la sala tenga s
 Those without a screen yet show as «Received» until the screen has its certificate.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="835" />
+        <location filename="../app/ui/page_kdms.py" line="939" />
         <source>
 
 Se han vuelto a casar {v0} KDM que estaban sin sala.</source>
@@ -999,7 +977,7 @@ Se han vuelto a casar {v0} KDM que estaban sin sala.</source>
 {v0} KDM that had no screen were matched again.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="840" />
+        <location filename="../app/ui/page_kdms.py" line="944" />
         <source>
 
 Se reintentarán {v0} KDM que dieron error antes.</source>
@@ -1008,12 +986,13 @@ Se reintentarán {v0} KDM que dieron error antes.</source>
 {v0} KDMs that failed before will be retried.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="845" />
+        <location filename="../app/ui/page_kdms.py" line="194" />
+        <location filename="../app/ui/page_kdms.py" line="949" />
         <source>Entregar pendientes</source>
         <translation>Deliver pending</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="846" />
+        <location filename="../app/ui/page_kdms.py" line="950" />
         <source>Se entregarán {v0} KDM a sus salas.{v1}
 
 ¿Continuar?</source>
@@ -1022,27 +1001,27 @@ Se reintentarán {v0} KDM que dieron error antes.</source>
 Continue?</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="865" />
+        <location filename="../app/ui/page_kdms.py" line="969" />
         <source>Entrega en marcha</source>
         <translation>Delivery in progress</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="866" />
+        <location filename="../app/ui/page_kdms.py" line="970" />
         <source>Ya se están entregando KDM (revisión automática o una entrega anterior). Espera a que termine y vuelve a probar.</source>
         <translation>KDM are already being delivered (automatic check or a previous delivery). Wait for it to finish and try again.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="968" />
+        <location filename="../app/ui/page_kdms.py" line="1072" />
         <source>No se encuentra ninguno de los {v0} XML marcados.</source>
         <translation>None of the {v0} checked XML files could be found.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="982" />
+        <location filename="../app/ui/page_kdms.py" line="1086" />
         <source>Se abrió la carpeta con {v0} XML marcados.</source>
         <translation>The folder with the {v0} checked XML files was opened.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="984" />
+        <location filename="../app/ui/page_kdms.py" line="1088" />
         <source>
 
 Están repartidos en {v0} carpetas (una por día de recepción).</source>
@@ -1051,7 +1030,7 @@ Están repartidos en {v0} carpetas (una por día de recepción).</source>
 They are spread over {v0} folders (one per day they were received).</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="987" />
+        <location filename="../app/ui/page_kdms.py" line="1091" />
         <source>
 
 {v0} no se encontraron (¿se copió la carpeta «data» a otro equipo?).</source>
@@ -1060,38 +1039,78 @@ They are spread over {v0} folders (one per day they were received).</translation
 {v0} could not be found (was the «data» folder copied to another computer?).</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="877" />
+        <location filename="../app/ui/page_kdms.py" line="981" />
         <source>Entregando KDM {v0}/{v1}…</source>
         <translation>Delivering KDM {v0}/{v1}…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="880" />
-        <location filename="../app/ui/page_sources.py" line="734" />
+        <location filename="../app/ui/page_kdms.py" line="766" />
+        <source>Válido</source>
+        <translation>Valid</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_kdms.py" line="767" />
+        <source>{v0}  →  {v1}</source>
+        <translation>{v0}  →  {v1}</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_kdms.py" line="780" />
+        <source>Correo</source>
+        <translation>Email</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_kdms.py" line="792" />
+        <source>CN destino</source>
+        <translation>Target CN</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_kdms.py" line="799" />
+        <source>Fichero</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_kdms.py" line="800" />
+        <source>KDM UUID</source>
+        <translation>KDM UUID</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_kdms.py" line="801" />
+        <source>CPL UUID</source>
+        <translation>CPL UUID</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_kdms.py" line="802" />
+        <source>Ruta XML</source>
+        <translation>XML path</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_kdms.py" line="984" />
+        <location filename="../app/ui/page_sources.py" line="761" />
         <source>{v0}: {v1}</source>
         <translation>{v0}: {v1}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="894" />
+        <location filename="../app/ui/page_kdms.py" line="998" />
         <source>{v0} con error</source>
         <translation>{v0} with errors</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="895" />
+        <location filename="../app/ui/page_kdms.py" line="999" />
         <source>{v0} ignorados</source>
         <translation>{v0} ignored</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="898" />
+        <location filename="../app/ui/page_kdms.py" line="1002" />
         <source>{v0} omitidos</source>
         <translation>{v0} skipped</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="899" />
+        <location filename="../app/ui/page_kdms.py" line="1003" />
         <source>Entrega · {v0}</source>
         <translation>Delivery · {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="910" />
+        <location filename="../app/ui/page_kdms.py" line="1014" />
         <source>
 
 Los «omitidos» no tienen sala asignada, ya estaban entregados o la KDM estaba caducada.</source>
@@ -1100,7 +1119,7 @@ Los «omitidos» no tienen sala asignada, ya estaban entregados o la KDM estaba 
 The «skipped» ones have no screen assigned, were already delivered or the KDM had expired.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="914" />
+        <location filename="../app/ui/page_kdms.py" line="1018" />
         <source>
 
 Último: {v0}</source>
@@ -1109,7 +1128,7 @@ The «skipped» ones have no screen assigned, were already delivered or the KDM 
 Last: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="916" />
+        <location filename="../app/ui/page_kdms.py" line="1020" />
         <source>
 
 Revisa el Registro para ver los errores.</source>
@@ -1118,28 +1137,28 @@ Revisa el Registro para ver los errores.</source>
 Check the Log to see the errors.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="917" />
+        <location filename="../app/ui/page_kdms.py" line="1021" />
         <source>Entrega de KDM</source>
         <translation>KDM delivery</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="923" />
+        <location filename="../app/ui/page_kdms.py" line="1027" />
         <source>Entrega fallida: {v0}</source>
         <translation>Delivery failed: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="924" />
+        <location filename="../app/ui/page_kdms.py" line="1028" />
         <source>Error en la entrega</source>
         <translation>Delivery error</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="945" />
-        <location filename="../app/ui/page_kdms.py" line="967" />
+        <location filename="../app/ui/page_kdms.py" line="1049" />
+        <location filename="../app/ui/page_kdms.py" line="1071" />
         <source>XML no encontrado</source>
         <translation>XML not found</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="946" />
+        <location filename="../app/ui/page_kdms.py" line="1050" />
         <source>No se encuentra el fichero:
 {v0}
 
@@ -1150,410 +1169,422 @@ Si has copiado la aplicación a otro equipo, copia también la carpeta «data».
 If you copied the application to another machine, copy the «data» folder as well.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_logs.py" line="37" />
+        <location filename="../app/ui/page_logs.py" line="39" />
         <source>Información</source>
         <translation>Info</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_logs.py" line="37" />
+        <location filename="../app/ui/page_logs.py" line="39" />
         <source>Aviso</source>
         <translation>Warning</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_logs.py" line="37" />
-        <location filename="../app/ui/page_sources.py" line="673" />
+        <location filename="../app/ui/page_logs.py" line="39" />
+        <location filename="../app/ui/page_sources.py" line="700" />
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_logs.py" line="51" />
+        <location filename="../app/ui/page_logs.py" line="62" />
+        <source>Buscar por película, sala o motivo…</source>
+        <translation>Search by movie, room or reason…</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_logs.py" line="67" />
         <source>Todos los niveles</source>
         <translation>All levels</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_logs.py" line="57" />
+        <location filename="../app/ui/page_logs.py" line="73" />
         <source>Vaciar registro</source>
         <translation>Clear log</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_logs.py" line="70" />
+        <location filename="../app/ui/page_logs.py" line="76" />
+        <source>Borra el historial de eventos. No afecta a las KDM ni a las salas.</source>
+        <translation>Deletes the event history. It does not affect KDMs or rooms.</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_logs.py" line="99" />
         <source>Fecha y hora</source>
         <translation>Date and time</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_logs.py" line="70" />
+        <location filename="../app/ui/page_logs.py" line="99" />
         <source>Nivel</source>
         <translation>Level</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_logs.py" line="70" />
+        <location filename="../app/ui/page_logs.py" line="99" />
         <source>Mensaje</source>
         <translation>Message</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_logs.py" line="120" />
+        <location filename="../app/ui/page_logs.py" line="150" />
         <source>{v0} evento(s)</source>
         <translation>{v0} event(s)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_logs.py" line="127" />
+        <location filename="../app/ui/page_logs.py" line="157" />
         <source>Vaciar</source>
         <translation>Clear</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_logs.py" line="127" />
+        <location filename="../app/ui/page_logs.py" line="157" />
         <source>¿Borrar todos los eventos del registro?</source>
         <translation>Delete every event in the log?</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="58" />
-        <location filename="../app/ui/page_screens.py" line="1120" />
+        <location filename="../app/ui/page_screens.py" line="60" />
+        <location filename="../app/ui/page_screens.py" line="1125" />
         <source>Fabricante</source>
         <translation>Vendor</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="58" />
-        <location filename="../app/ui/page_screens.py" line="1120" />
+        <location filename="../app/ui/page_screens.py" line="60" />
+        <location filename="../app/ui/page_screens.py" line="1125" />
         <source>Tipo</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="58" />
+        <location filename="../app/ui/page_screens.py" line="60" />
         <source>IP gestión / contenido</source>
         <translation>Management / content IP</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="58" />
-        <location filename="../app/ui/page_screens.py" line="1120" />
+        <location filename="../app/ui/page_screens.py" line="60" />
+        <location filename="../app/ui/page_screens.py" line="1125" />
         <source>Serie</source>
         <translation>Serial</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="59" />
+        <location filename="../app/ui/page_kdms.py" line="777" />
+        <location filename="../app/ui/page_screens.py" line="61" />
         <source>Entrega</source>
         <translation>Delivery</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="59" />
-        <location filename="../app/ui/page_screens.py" line="276" />
+        <location filename="../app/ui/page_screens.py" line="61" />
+        <location filename="../app/ui/page_screens.py" line="281" />
         <source>Contacto</source>
         <translation>Contact</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="59" />
-        <location filename="../app/ui/page_sources.py" line="48" />
+        <location filename="../app/ui/page_screens.py" line="61" />
+        <location filename="../app/ui/page_sources.py" line="51" />
         <source>Activa</source>
         <translation>Enabled</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="77" />
+        <location filename="../app/ui/page_screens.py" line="82" />
         <source>Directo al equipo</source>
-        <extracomment>Etiquetas de display; las CLAVES son el dato guardado y no se traducen. Un solo «Directo al equipo»: el método lo pone la marca (Dolby habla SOAP y GDC habla su protocolo) y no hay nada que elegir entre dos «directos».</extracomment>
+        <extracomment>Columna «Contacto» (se puede ocultar desde la cabecera). Etiquetas de display; las CLAVES son el dato guardado y no se traducen. Un solo «Directo al equipo»: el método lo pone la marca (Dolby habla SOAP y GDC habla su protocolo) y no hay nada que elegir entre dos «directos».</extracomment>
         <translation>Direct to equipment</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="84" />
+        <location filename="../app/ui/page_screens.py" line="89" />
         <source>Directo al equipo GDC</source>
         <extracomment>Cómo se llama el método en la ficha según la marca del equipo.</extracomment>
         <translation>Direct to GDC equipment</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="78" />
+        <location filename="../app/ui/page_screens.py" line="83" />
         <source>FTP / TMS</source>
         <translation>FTP / TMS</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="85" />
+        <location filename="../app/ui/page_screens.py" line="90" />
         <source>Directo al equipo Dolby</source>
         <translation>Direct to Dolby equipment</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="110" />
+        <location filename="../app/ui/page_screens.py" line="115" />
         <source>Sube el KDM a un servidor FTP intermedio y le dice al GDC que lo ingiera; después comprueba que está dentro del equipo. Necesita la IP del equipo y ese servidor FTP.</source>
         <translation>Uploads the KDM to a staging FTP server and tells the GDC to ingest it; then checks it is inside the equipment. Needs the equipment IP and that FTP server.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="115" />
+        <location filename="../app/ui/page_screens.py" line="120" />
         <source>Copia el fichero a una carpeta FTP o a un TMS. El sistema del cine lo recoge y lo reparte él solo; CineKey no puede confirmar si llegó.</source>
         <translation>Copies the file to an FTP folder or a TMS. The cinema system picks it up and distributes it by itself; CineKey cannot confirm it arrived.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="119" />
+        <location filename="../app/ui/page_screens.py" line="124" />
         <source>No entrega nada: CineKey guarda el KDM, lo casa con su sala y te avisa, y tú lo mueves a mano. Sirve mientras no tengas la entrega montada.</source>
         <translation>Delivers nothing: CineKey stores the KDM, matches it with its screen and notifies you, and you move it by hand. Useful until you have delivery set up.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="134" />
+        <location filename="../app/ui/page_screens.py" line="139" />
         <source>Envía el KDM al reproductor GDC: lo sube a un servidor FTP intermedio y le dice al equipo que lo ingiera; después comprueba que está dentro. Necesita la IP del equipo y ese servidor FTP.</source>
         <translation>Sends the KDM to the GDC player: uploads it to a staging FTP server and tells the equipment to ingest it; then checks it is inside. Needs the equipment IP and that FTP server.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="163" />
+        <location filename="../app/ui/page_screens.py" line="168" />
         <source>Sala / reproductor</source>
         <extracomment>Método recomendado según la marca (solo orientativo). El «directo» es el mismo para todas: CineKey habla el protocolo de la marca de la ficha. Cómo se llamaba el método GDC cuando era una opción aparte. Se conserva como dato guardado (lo tienen las bases de los cines) pero ya no se ofrece: es el mismo «directo», que ahora mira la marca de la sala.</extracomment>
         <translation>Screen / player</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="175" />
+        <location filename="../app/ui/page_screens.py" line="180" />
         <source>nº o nombre · p. ej. 3 o Sala 3</source>
         <extracomment>Fila de la BD, tal cual: el informe de diagnóstico copia de aquí los datos de la sala que el operador no ve en el formulario.</extracomment>
         <translation>number or name · e.g. 3 or Screen 3</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="177" />
+        <location filename="../app/ui/page_screens.py" line="182" />
         <source>Con poner el número basta: si escribe «3», el nombre «Sala 3» se completa solo. Ese número es el que usa el equipo de sala.</source>
         <translation>The number alone is enough: type «3» and the name «Screen 3» completes itself. That number is the one the auditorium equipment uses.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="193" />
+        <location filename="../app/ui/page_screens.py" line="198" />
         <source>IP de gestión: la que este PC usa para hablar con el equipo. Si el PC de cabina abre la web del servidor, CineKey va por la misma red que ese PC.</source>
         <translation>Management IP: the one this PC uses to talk to the equipment. If the booth PC opens the server web page, CineKey goes over the same network as that PC.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="223" />
+        <location filename="../app/ui/page_screens.py" line="228" />
         <source>Avisar por correo al entregar</source>
         <translation>Send an email on delivery</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="227" />
-        <location filename="../app/ui/page_settings.py" line="86" />
+        <location filename="../app/ui/page_screens.py" line="232" />
+        <location filename="../app/ui/page_settings.py" line="106" />
         <source> min</source>
         <translation> min</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="229" />
+        <location filename="../app/ui/page_screens.py" line="234" />
         <source>Sala activa</source>
         <translation>Screen enabled</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="235" />
+        <location filename="../app/ui/page_screens.py" line="240" />
         <source>Sala *</source>
         <translation>Screen *</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="239" />
+        <location filename="../app/ui/page_screens.py" line="244" />
         <source>Con poner el número basta (p. ej. 3): el nombre «Sala 3» se completa solo.</source>
         <translation>The number alone is enough (e.g. 3): the name «Screen 3» completes itself.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="245" />
+        <location filename="../app/ui/page_screens.py" line="250" />
         <source>Marca</source>
         <translation>Vendor</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="246" />
+        <location filename="../app/ui/page_screens.py" line="251" />
         <source>Tipo de reproductor</source>
         <translation>Player type</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="247" />
+        <location filename="../app/ui/page_screens.py" line="252" />
         <source>IP de gestión (control)</source>
         <translation>Management IP (control)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="248" />
+        <location filename="../app/ui/page_screens.py" line="253" />
         <source>IP de contenido (datos)</source>
         <translation>Content IP (data)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="260" />
+        <location filename="../app/ui/page_screens.py" line="265" />
         <source>Nº de serie</source>
         <translation>Serial number</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="261" />
+        <location filename="../app/ui/page_screens.py" line="266" />
         <source>Método de entrega</source>
         <translation>Delivery method</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="263" />
+        <location filename="../app/ui/page_screens.py" line="268" />
         <source>¿Qué método me sirve?</source>
         <translation>Which method works for me?</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="265" />
+        <location filename="../app/ui/page_screens.py" line="270" />
         <source>Comprueba en la sala, sin enviar nada, qué puede hablar con el equipo (protocolo GDC, SOAP Dolby y el FTP de la ficha) y deja seleccionado el método que funcione.</source>
         <translation>Checks on the screen, without sending anything, what can talk to the equipment (GDC protocol, Dolby SOAP and the FTP from the record) and selects the method that works.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="277" />
+        <location filename="../app/ui/page_screens.py" line="282" />
         <source>Correo del contacto</source>
         <translation>Contact email</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="278" />
+        <location filename="../app/ui/page_screens.py" line="283" />
         <source>Aviso si falla tras</source>
         <translation>Alert if it fails after</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="191" />
+        <location filename="../app/ui/page_screens.py" line="196" />
         <source>Red de control · p. ej. 192.168.1.21</source>
         <translation>Control network · e.g. 192.168.1.21</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="198" />
+        <location filename="../app/ui/page_screens.py" line="203" />
         <source>Red de contenido · p. ej. 192.168.2.21</source>
         <translation>Content network · e.g. 192.168.2.21</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="253" />
+        <location filename="../app/ui/page_screens.py" line="258" />
         <source>La IP de gestión tiene que verse desde este PC: es la misma red que usa el PC de cabina que abre la web del servidor (p. ej. 192.168.1.x con máscara 255.255.255.0).</source>
         <translation>The management IP must be reachable from this PC: it is the same network the booth PC uses to open the server web page (e.g. 192.168.1.x with mask 255.255.255.0).</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="300" />
+        <location filename="../app/ui/page_screens.py" line="305" />
         <source>Certificado X.509 de la sala</source>
         <translation>Screen X.509 certificate</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="303" />
+        <location filename="../app/ui/page_screens.py" line="308" />
         <source>Cargar fichero (.pem/.crt/.cer/.der)…</source>
         <translation>Load file (.pem/.crt/.cer/.der)…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="304" />
+        <location filename="../app/ui/page_screens.py" line="309" />
         <source>Descargar del fabricante</source>
         <translation>Download from vendor</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="306" />
+        <location filename="../app/ui/page_screens.py" line="311" />
         <source>Pide el certificado al portal del fabricante usando el número de serie de la media block (hoy: Dolby/Doremi, sin usuario ni contraseña). Si solo tiene el CN del KDM, se deduce la serie solo.</source>
         <translation>Requests the certificate from the vendor portal using the media block serial number (currently: Dolby/Doremi, no user or password). If you only have the KDM's CN, the serial is derived automatically.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="310" />
+        <location filename="../app/ui/page_screens.py" line="315" />
         <source>Obtener del equipo</source>
         <translation>Read from equipment</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="312" />
+        <location filename="../app/ui/page_screens.py" line="317" />
         <source>Lee el certificado del reproductor por la red: GDC por su protocolo de comandos (TCP 49153) y Dolby/Doremi por SOAP (puerto 8080). Necesita la IP de la sala y estar en su red.</source>
         <translation>Reads the player certificate over the network: GDC via its command protocol (TCP 49153) and Dolby/Doremi via SOAP (port 8080). Needs the screen IP and to be on its network.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="316" />
+        <location filename="../app/ui/page_kdms.py" line="189" />
+        <location filename="../app/ui/page_screens.py" line="321" />
         <source>Comprobar</source>
         <translation>Check</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="318" />
+        <location filename="../app/ui/page_screens.py" line="323" />
         <source>Vuelve a pedir el certificado y lo compara con el guardado: avisa si el CN ha cambiado (equipo renovado) o si sigue igual.</source>
         <translation>Requests the certificate again and compares it with the stored one: warns if the CN changed (equipment replaced) or if it is the same.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="321" />
+        <location filename="../app/ui/page_screens.py" line="326" />
         <source>Quitar</source>
         <translation>Remove</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="331" />
+        <location filename="../app/ui/page_screens.py" line="336" />
         <source>CN (Common Name):</source>
         <translation>CN (Common Name):</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="333" />
+        <location filename="../app/ui/page_screens.py" line="338" />
         <source>Se rellena al cargar el certificado</source>
         <translation>Fills in when you load the certificate</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="340" />
+        <location filename="../app/ui/page_screens.py" line="345" />
         <source>Vista previa del certificado. El CN es la identidad con la que el distribuidor dirige el KDM a esta sala.</source>
         <translation>Certificate preview. The CN is the identity the distributor uses to address the KDM to this screen.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="350" />
-        <location filename="../app/ui/page_screens.py" line="688" />
+        <location filename="../app/ui/page_screens.py" line="355" />
+        <location filename="../app/ui/page_screens.py" line="693" />
         <source>Destino FTP (TMS / servidor)</source>
         <translation>FTP destination (TMS / server)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="359" />
-        <location filename="../app/ui/page_sources.py" line="81" />
+        <location filename="../app/ui/page_screens.py" line="364" />
+        <location filename="../app/ui/page_sources.py" line="96" />
         <source>Sin cambios</source>
         <translation>Unchanged</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="362" />
+        <location filename="../app/ui/page_screens.py" line="367" />
         <source>/kdm o /ingest</source>
         <translation>/kdm or /ingest</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="363" />
+        <location filename="../app/ui/page_screens.py" line="368" />
         <source>Servidor</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="365" />
-        <location filename="../app/ui/page_settings.py" line="146" />
-        <location filename="../app/ui/page_sources.py" line="163" />
+        <location filename="../app/ui/page_screens.py" line="370" />
+        <location filename="../app/ui/page_settings.py" line="176" />
+        <location filename="../app/ui/page_sources.py" line="178" />
         <source>Puerto</source>
         <translation>Port</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="367" />
-        <location filename="../app/ui/page_settings.py" line="148" />
-        <location filename="../app/ui/page_sources.py" line="48" />
+        <location filename="../app/ui/page_screens.py" line="372" />
+        <location filename="../app/ui/page_settings.py" line="178" />
+        <location filename="../app/ui/page_sources.py" line="51" />
         <source>Usuario</source>
         <translation>User</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="369" />
-        <location filename="../app/ui/page_settings.py" line="149" />
-        <location filename="../app/ui/page_sources.py" line="167" />
+        <location filename="../app/ui/page_screens.py" line="374" />
+        <location filename="../app/ui/page_settings.py" line="179" />
+        <location filename="../app/ui/page_sources.py" line="182" />
         <source>Contraseña</source>
         <translation>Password</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="371" />
+        <location filename="../app/ui/page_screens.py" line="376" />
         <source>Ruta</source>
         <translation>Path</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="373" />
+        <location filename="../app/ui/page_screens.py" line="378" />
         <source>Probar conexión FTP</source>
         <translation>Test FTP connection</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="375" />
+        <location filename="../app/ui/page_screens.py" line="380" />
         <source>Abre el servidor, entra con el usuario indicado y lista la ruta.
 No sube ningún fichero.</source>
         <translation>Opens the server, logs in with the given user and lists the path.
 It does not upload any file.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="396" />
+        <location filename="../app/ui/page_screens.py" line="401" />
         <source>Informar de un equipo que no funciona…</source>
         <translation>Report equipment that does not work…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="398" />
+        <location filename="../app/ui/page_screens.py" line="403" />
         <source>Recoge solo lo técnico de esta sala (modelo, serie, puertos abiertos y qué contesta cada protocolo) en un .zip, para poder añadir o corregir su marca.
 No incluye correos, contraseñas ni certificados completos.</source>
         <translation>Collects only the technical side of this screen (model, serial, open ports and what each protocol answers) into a .zip, so its brand can be added or fixed.
 It does not include email, passwords or full certificates.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="436" />
+        <location filename="../app/ui/page_screens.py" line="441" />
         <source>Espere</source>
         <translation>Please wait</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="437" />
+        <location filename="../app/ui/page_screens.py" line="442" />
         <source>Todavía se está leyendo el certificado del equipo. Espere a que termine.</source>
         <translation>The equipment certificate is still being read. Wait for it to finish.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="456" />
+        <location filename="../app/ui/page_screens.py" line="461" />
         <source>Sin resultado.</source>
         <translation>No result.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="463" />
+        <location filename="../app/ui/page_screens.py" line="468" />
         <source>Copiar diagnóstico</source>
         <translation>Copy diagnostics</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="472" />
+        <location filename="../app/ui/page_screens.py" line="477" />
         <source>Diagnóstico copiado al portapapeles.
 
 Pégalo donde te pidan ayuda: con ese texto añadimos este equipo a CineKey.</source>
@@ -1562,58 +1593,58 @@ Pégalo donde te pidan ayuda: con ese texto añadimos este equipo a CineKey.</so
 Paste it wherever someone asks for help: with that text we add this equipment to CineKey.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="484" />
+        <location filename="../app/ui/page_screens.py" line="489" />
         <source>sin detalle</source>
         <translation>no details</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="485" />
+        <location filename="../app/ui/page_screens.py" line="490" />
         <source>la sala</source>
         <translation>the screen</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="486" />
+        <location filename="../app/ui/page_screens.py" line="491" />
         <source>No se pudo leer el certificado de {v0}: {v1}</source>
         <translation>Could not read the certificate of {v0}: {v1}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="532" />
+        <location filename="../app/ui/page_screens.py" line="537" />
         <source>Fuente:  {v0}</source>
         <translation>Source:  {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="533" />
+        <location filename="../app/ui/page_screens.py" line="538" />
         <source>Detalle: {v0}</source>
         <translation>Details: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="535" />
+        <location filename="../app/ui/page_screens.py" line="540" />
         <source>CN extraído:</source>
         <translation>Extracted CN:</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="540" />
+        <location filename="../app/ui/page_screens.py" line="545" />
         <source>CN propuesto a partir del número de serie (aún no se ha descargado ningún certificado).</source>
         <translation>CN proposed from the serial number (no certificate downloaded yet).</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="545" />
+        <location filename="../app/ui/page_screens.py" line="550" />
         <source>Sirve para casar los KDM de inmediato; cuando pueda, descargue el certificado para confirmarlo.</source>
         <translation>It matches KDMs right away; when you can, download the certificate to confirm it.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="549" />
+        <location filename="../app/ui/page_screens.py" line="554" />
         <source>Avisos:</source>
         <translation>Warnings:</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="568" />
-        <location filename="../app/ui/page_screens.py" line="1703" />
+        <location filename="../app/ui/page_screens.py" line="573" />
+        <location filename="../app/ui/page_screens.py" line="1737" />
         <source>Falta el número de serie</source>
         <translation>The serial number is missing</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="569" />
+        <location filename="../app/ui/page_screens.py" line="574" />
         <source>Escriba el SN de la media block (p. ej. H0000000) para pedir el certificado al fabricante.
 
 Si tiene el CN de un KDM de esta sala, también sirve: se deduce la serie sola.</source>
@@ -1622,49 +1653,49 @@ Si tiene el CN de un KDM de esta sala, también sirve: se deduce la serie sola.<
 If you have the CN of a KDM for this screen, that works too: the serial is derived automatically.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="577" />
+        <location filename="../app/ui/page_screens.py" line="582" />
         <source>Pidiendo el certificado al portal del fabricante…</source>
         <translation>Requesting the certificate from the vendor portal…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="581" />
+        <location filename="../app/ui/page_screens.py" line="586" />
         <source>Descargando…</source>
         <translation>Downloading…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="582" />
+        <location filename="../app/ui/page_screens.py" line="587" />
         <source>Certificado del fabricante</source>
         <translation>Vendor certificate</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="583" />
+        <location filename="../app/ui/page_screens.py" line="588" />
         <source>Compruebe su conexión a internet. Si el fabricante no tiene certificados para esa serie, cargue el fichero a mano.</source>
         <translation>Check your internet connection. If the vendor has no certificates for that serial, load the file manually.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="593" />
-        <location filename="../app/ui/page_screens.py" line="748" />
-        <location filename="../app/ui/page_screens.py" line="918" />
+        <location filename="../app/ui/page_screens.py" line="598" />
+        <location filename="../app/ui/page_screens.py" line="753" />
+        <location filename="../app/ui/page_screens.py" line="923" />
         <source>Falta la IP</source>
         <translation>The IP is missing</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="612" />
+        <location filename="../app/ui/page_screens.py" line="617" />
         <source>Consultando el equipo en {v0}:{v1}…</source>
         <translation>Contacting the equipment at {v0}:{v1}…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="618" />
+        <location filename="../app/ui/page_screens.py" line="623" />
         <source>Consultando el equipo…</source>
         <translation>Contacting the equipment…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="619" />
+        <location filename="../app/ui/page_screens.py" line="624" />
         <source>Certificado leído del equipo</source>
         <translation>Certificate read from the equipment</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="620" />
+        <location filename="../app/ui/page_screens.py" line="625" />
         <source>IP: {v0}:{v1}
 
 Compruebe la IP, que la sala esté encendida y que esté en la misma red. También puede descargarlo del fabricante o cargar el fichero.</source>
@@ -1673,59 +1704,59 @@ Compruebe la IP, que la sala esté encendida y que esté en la misma red. Tambi�
 Check the IP, that the screen is on and that it is on the same network. You can also download it from the vendor or load the file.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_kdms.py" line="730" />
-        <location filename="../app/ui/page_screens.py" line="634" />
+        <location filename="../app/ui/page_kdms.py" line="834" />
+        <location filename="../app/ui/page_screens.py" line="639" />
         <source>Nada que comprobar</source>
         <translation>Nothing to verify</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="635" />
+        <location filename="../app/ui/page_screens.py" line="640" />
         <source>Esta sala todavía no tiene certificado guardado. Use «Descargar del fabricante» para obtenerlo.</source>
         <translation>This screen has no stored certificate yet. Use «Download from vendor» to get it.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="641" />
+        <location filename="../app/ui/page_screens.py" line="646" />
         <source>Pidiendo el certificado actualizado…</source>
         <translation>Requesting the updated certificate…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="652" />
-        <location filename="../app/ui/page_screens.py" line="763" />
+        <location filename="../app/ui/page_screens.py" line="657" />
+        <location filename="../app/ui/page_screens.py" line="768" />
         <source>Comprobando…</source>
         <translation>Checking…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="653" />
+        <location filename="../app/ui/page_screens.py" line="658" />
         <source>Comprobación del certificado</source>
         <translation>Certificate check</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="654" />
+        <location filename="../app/ui/page_screens.py" line="659" />
         <source>No se pudo volver a pedir el certificado; compruebe la serie, la IP o su conexión.</source>
         <translation>Could not request the certificate again; check the serial, the IP or your connection.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="660" />
+        <location filename="../app/ui/page_screens.py" line="665" />
         <source>Seleccionar certificado de la sala</source>
         <translation>Select the screen certificate</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="661" />
+        <location filename="../app/ui/page_screens.py" line="666" />
         <source>Certificados (*.pem *.crt *.cer *.der *.p7b);;Todos (*.*)</source>
         <translation>Certificates (*.pem *.crt *.cer *.der *.p7b);;All (*.*)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="668" />
+        <location filename="../app/ui/page_screens.py" line="673" />
         <source>Certificado no válido</source>
         <translation>Invalid certificate</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="671" />
+        <location filename="../app/ui/page_screens.py" line="676" />
         <source>Certificado cargado</source>
         <translation>Certificate loaded</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="671" />
+        <location filename="../app/ui/page_screens.py" line="676" />
         <source>CN extraído:
 
 {v0}</source>
@@ -1734,79 +1765,79 @@ Check the IP, that the screen is on and that it is on the same network. You can 
 {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="687" />
+        <location filename="../app/ui/page_screens.py" line="692" />
         <source>Servidor FTP intermedio (de aquí descarga el GDC)</source>
         <translation>Staging FTP server (the GDC downloads from here)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="712" />
+        <location filename="../app/ui/page_screens.py" line="717" />
         <source>  ·  Para {v0} lo recomendado es «{v1}».</source>
         <translation>  ·  For {v0} the recommended one is «{v1}».</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="749" />
+        <location filename="../app/ui/page_screens.py" line="754" />
         <source>Escriba primero la IP de la sala: es lo que hace falta para comprobar qué métodos puede usar.</source>
         <translation>Enter the screen IP first: that is what the check needs to see which methods you can use.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="774" />
+        <location filename="../app/ui/page_screens.py" line="779" />
         <source>Comprobado en {v0} (sin enviar nada):</source>
         <translation>Checked on {v0} (nothing sent):</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="781" />
+        <location filename="../app/ui/page_screens.py" line="786" />
         <source>Recomendado: «{v0}».</source>
         <translation>Recommended: «{v0}».</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="789" />
+        <location filename="../app/ui/page_screens.py" line="794" />
         <source>En el formulario he puesto «{v0}», que es lo que responde el equipo (antes tenías otro).</source>
         <translation>I have set the form to «{v0}», which is what the player answers (you had another one before).</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="794" />
+        <location filename="../app/ui/page_screens.py" line="799" />
         <source>Lo he dejado seleccionado en el formulario.</source>
         <translation>I have left it selected in the form.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="796" />
+        <location filename="../app/ui/page_screens.py" line="801" />
         <source>Qué método le sirve a esta sala</source>
         <translation>Which method works for this screen</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="802" />
+        <location filename="../app/ui/page_screens.py" line="807" />
         <source>No se pudo comprobar</source>
         <translation>The check failed</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="815" />
-        <location filename="../app/ui/page_screens.py" line="853" />
-        <location filename="../app/ui/page_screens.py" line="864" />
+        <location filename="../app/ui/page_screens.py" line="820" />
+        <location filename="../app/ui/page_screens.py" line="858" />
+        <location filename="../app/ui/page_screens.py" line="869" />
         <source>Informe de diagnóstico</source>
         <translation>Diagnostic report</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="816" />
+        <location filename="../app/ui/page_screens.py" line="821" />
         <source>Escriba primero la IP del equipo.</source>
         <translation>Enter the equipment IP first.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="821" />
+        <location filename="../app/ui/page_screens.py" line="826" />
         <source>Sala sin nombre</source>
         <translation>Screen without a name</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="835" />
+        <location filename="../app/ui/page_screens.py" line="840" />
         <source>¿Dónde guardo el informe?</source>
         <translation>Where do I save the report?</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="843" />
+        <location filename="../app/ui/page_screens.py" line="848" />
         <source>Recogiendo información…</source>
         <translation>Collecting information…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="854" />
+        <location filename="../app/ui/page_screens.py" line="859" />
         <source>Informe guardado en:
 {0}
 
@@ -1817,42 +1848,42 @@ Check the IP, that the screen is on and that it is on the same network. You can 
 Open it and review it: inside there is a README explaining what it carries and what it does not. If it looks right to you, send it to whoever gave you CineKey.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="865" />
+        <location filename="../app/ui/page_screens.py" line="870" />
         <source>No se pudo generar el informe: {0}</source>
         <translation>The report could not be generated: {0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="876" />
+        <location filename="../app/ui/page_screens.py" line="881" />
         <source>Falta el servidor</source>
         <translation>The server is missing</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="876" />
+        <location filename="../app/ui/page_screens.py" line="881" />
         <source>Escriba primero el servidor FTP.</source>
         <translation>Enter the FTP server first.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="885" />
+        <location filename="../app/ui/page_screens.py" line="890" />
         <source>Conectando…</source>
         <translation>Connecting…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="888" />
+        <location filename="../app/ui/page_screens.py" line="893" />
         <source>Conectando a {v0}:{v1}…</source>
         <translation>Connecting to {v0}:{v1}…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="896" />
+        <location filename="../app/ui/page_screens.py" line="901" />
         <source>Conexión FTP correcta</source>
         <translation>FTP connection OK</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="903" />
+        <location filename="../app/ui/page_screens.py" line="908" />
         <source>No se pudo conectar por FTP</source>
         <translation>Could not connect over FTP</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="904" />
+        <location filename="../app/ui/page_screens.py" line="909" />
         <source>{v0}:{v1}
 
 {v2}
@@ -1865,198 +1896,218 @@ Compruebe la IP, el puerto (21 o 990), el usuario, la contraseña y que el PC es
 Check the IP, the port (21 or 990), the user, the password and that the PC is on the same management network.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="912" />
+        <location filename="../app/ui/page_screens.py" line="917" />
         <source>Falta la sala</source>
         <translation>The screen is missing</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="913" />
+        <location filename="../app/ui/page_screens.py" line="918" />
         <source>Escriba el número (o el nombre) de la sala.</source>
         <translation>Enter the number (or the name) of the screen.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="919" />
+        <location filename="../app/ui/page_screens.py" line="924" />
         <source>La entrega directa necesita la IP del equipo de sala.</source>
         <translation>Direct delivery needs the auditorium equipment IP.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="923" />
+        <location filename="../app/ui/page_screens.py" line="928" />
         <source>Falta el servidor FTP</source>
         <translation>The FTP server is missing</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="923" />
+        <location filename="../app/ui/page_screens.py" line="928" />
         <source>Indique el servidor FTP.</source>
         <translation>Set the FTP server.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="940" />
-        <location filename="../app/ui/page_screens.py" line="1777" />
-        <location filename="../app/ui/page_screens.py" line="1872" />
+        <location filename="../app/ui/page_screens.py" line="945" />
+        <location filename="../app/ui/page_screens.py" line="1811" />
+        <location filename="../app/ui/page_screens.py" line="1906" />
         <source>Sala {0}</source>
         <translation>Screen {0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="983" />
+        <location filename="../app/ui/page_screens.py" line="988" />
         <source>no disponible</source>
         <translation>unavailable</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="995" />
+        <location filename="../app/ui/page_screens.py" line="1000" />
         <source>error: {v0}</source>
         <translation>error: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="998" />
+        <location filename="../app/ui/page_screens.py" line="1003" />
         <source>sin respuesta</source>
         <translation>no reply</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1001" />
+        <location filename="../app/ui/page_screens.py" line="1006" />
         <source>OK ({v0} ms)</source>
         <translation>OK ({v0} ms)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1074" />
+        <location filename="../app/ui/page_screens.py" line="1079" />
         <source>Importar lista de salas</source>
         <translation>Import screen list</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1704" />
+        <location filename="../app/ui/page_screens.py" line="1173" />
+        <source>Escanear</source>
+        <translation>Scan</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_screens.py" line="1467" />
+        <source>Descubrir red</source>
+        <translation>Discover network</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_screens.py" line="1475" />
+        <source>Cert. Dolby</source>
+        <translation>Dolby cert.</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_screens.py" line="1480" />
+        <source>Probar IP</source>
+        <translation>Test IP</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_screens.py" line="1588" />
+        <source>Mostrar columna «Contacto»</source>
+        <translation>Show “Contact” column</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_screens.py" line="1738" />
         <source>Esta sala no tiene número de serie. Edítala y pon el SN del media block (p. ej. CAT745-00000000) para poder pedirle el certificado a Dolby.</source>
         <translation>This screen has no serial number. Edit it and set the media block SN (e.g. CAT745-00000000) so the certificate can be requested from Dolby.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1100" />
+        <location filename="../app/ui/page_screens.py" line="1105" />
         <source>Marcar estas salas como «pendientes de certificado»</source>
         <translation>Mark these screens as «certificate pending»</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1107" />
-        <location filename="../app/ui/page_screens.py" line="1231" />
-        <location filename="../app/ui/page_screens.py" line="1837" />
+        <location filename="../app/ui/page_screens.py" line="1112" />
+        <location filename="../app/ui/page_screens.py" line="1236" />
+        <location filename="../app/ui/page_screens.py" line="1871" />
         <source>Crear salas</source>
         <translation>Create screens</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1120" />
+        <location filename="../app/ui/page_screens.py" line="1125" />
         <source>Crear</source>
         <translation>Create</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1120" />
+        <location filename="../app/ui/page_screens.py" line="1125" />
         <source>IP</source>
         <translation>IP</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1121" />
+        <location filename="../app/ui/page_screens.py" line="1126" />
         <source>Software</source>
         <translation>Software</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1121" />
+        <location filename="../app/ui/page_screens.py" line="1126" />
         <source>Puertos</source>
         <translation>Ports</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1121" />
+        <location filename="../app/ui/page_screens.py" line="1126" />
         <source>Detalle</source>
         <translation>Details</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1132" />
+        <location filename="../app/ui/page_screens.py" line="1137" />
         <source>Descubrir equipos en la red de sala</source>
         <translation>Discover equipment on the auditorium network</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1140" />
+        <location filename="../app/ui/page_screens.py" line="1145" />
         <source>Rango de red:</source>
         <translation>Network range:</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1156" />
+        <location filename="../app/ui/page_screens.py" line="1161" />
         <source>Comunidad SNMP:</source>
         <translation>SNMP community:</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1163" />
+        <location filename="../app/ui/page_screens.py" line="1168" />
         <source>Comunidad SNMPv2c (por defecto «public» en la mayoría de reproductores de sala). Solo lectura.</source>
         <translation>SNMPv2c community («public» by default on most auditorium players). Read-only.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1168" />
-        <source>🔍 Escanear</source>
-        <translation>🔍 Scan</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_screens.py" line="1175" />
+        <location filename="../app/ui/page_screens.py" line="1180" />
         <source>Escribe el rango de tu red de sala y pulsa «Escanear».</source>
         <translation>Type the range of your auditorium network and press «Scan».</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1199" />
+        <location filename="../app/ui/page_screens.py" line="1204" />
         <source>Solo los equipos que sirven para KDM (reproductores de sala)</source>
         <translation>Only equipment that serves for KDMs (auditorium players)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1203" />
+        <location filename="../app/ui/page_screens.py" line="1208" />
         <source>Oculta lo que no es de sala: PCs, impresoras, enrutadores… Desmárcalo para ver todo lo que haya en la red.</source>
         <translation>Hides what is not auditorium gear: PCs, printers, routers… Untick it to see everything on the network.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1212" />
+        <location filename="../app/ui/page_screens.py" line="1217" />
         <source>Crear las salas de los equipos marcados (con su IP y modelo)</source>
         <translation>Create screens for the ticked equipment (with its IP and model)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1218" />
+        <location filename="../app/ui/page_screens.py" line="1223" />
         <source>Solo se crean salas nuevas: las que ya existan por IP o número de serie se omiten. El número de sala se puede cambiar en la columna «Sala» antes de crear.</source>
         <translation>Only new screens are created: ones that already exist by IP or serial are skipped. The screen number can be changed in the «Screen» column before creating.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1243" />
+        <location filename="../app/ui/page_screens.py" line="1248" />
         <source>Falta el rango</source>
         <translation>The range is missing</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="594" />
+        <location filename="../app/ui/page_screens.py" line="599" />
         <source>Escriba primero la IP de la sala (p. ej. 192.168.1.11). Si el puerto no es el habitual, puede escribirla como ip:puerto.</source>
         <translation>Enter the screen IP first (e.g. 192.168.1.11). If the port is not the usual one, you can write it as ip:port.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="103" />
+        <location filename="../app/ui/page_screens.py" line="108" />
         <source>Envía el KDM al reproductor por su propio protocolo, sin intermediarios, y luego vuelve a leer el equipo para confirmar que lo aceptó. Hoy solo para Dolby/Doremi: el equipo tiene que estar en la misma red que este PC y encendido y sin función en marcha (en proyección o en standby no recibe la KDM).</source>
         <extracomment>Qué hace cada método, en palabras llanas (lo ve el operador al elegirlo).</extracomment>
         <translation>Sends the KDM to the player over its own protocol, with no middlemen, then reads the equipment back to confirm it accepted it. Currently only for Dolby/Doremi: the equipment must be on the same network as this PC, switched on and not showing a film (it does not receive the KDM while projecting or in standby).</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="127" />
+        <location filename="../app/ui/page_screens.py" line="132" />
         <source>Envía el KDM al reproductor Dolby por su propio protocolo (SOAP), sin intermediarios, y luego vuelve a leer el equipo para confirmar que lo aceptó. El equipo tiene que estar en la misma red que este PC y encendido y sin función en marcha (en proyección o en standby no recibe la KDM).</source>
         <extracomment>El «directo» explicado según la marca: el protocolo lo pone la ficha.</extracomment>
         <translation>Sends the KDM to the Dolby player over its own protocol (SOAP), with no middlemen, then reads the equipment back to confirm it accepted it. The equipment must be on the same network as this PC, switched on and not showing a film (it does not receive the KDM while projecting or in standby).</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="185" />
+        <location filename="../app/ui/page_screens.py" line="190" />
         <source>cat745, DSS220, IMS3000, SR-1000…</source>
         <translation>cat745, DSS220, IMS3000, SR-1000…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="187" />
+        <location filename="../app/ui/page_screens.py" line="192" />
         <source>Tipo de reproductor («sms_type»): es el token que forma el CN, por ejemplo CAT745, DSS220, IMS3000, SR-1000</source>
         <translation>Player type («sms_type»): the token that builds the CN, for example CAT745, DSS220, IMS3000, SR-1000</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="285" />
+        <location filename="../app/ui/page_screens.py" line="290" />
         <source>Aviso CAT745: este equipo no recibe la KDM con el proyector en proyección ni en standby. Enciéndalo y déjelo sin función: la KDM se activa sola en su fecha.</source>
         <translation>CAT745 notice: this equipment does not receive the KDM while the projector is showing a film or in standby. Switch it on and leave it idle: the KDM activates on its own date.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="384" />
+        <location filename="../app/ui/page_screens.py" line="389" />
         <source>El servidor GDC (SR-1000) no recibe la KDM: la descarga. Arriba indique un servidor FTP que la sala pueda leer (por ejemplo la LMS de la sala): CineKey sube la KDM ahí, le pide al equipo que la baje y después comprueba en el equipo que quedó cargada.</source>
         <translation>The GDC server (SR-1000) does not receive the KDM: it downloads it. Above, set an FTP server the screen can read (for example the screen's LMS): CineKey uploads the KDM there, asks the equipment to fetch it and then checks on the equipment that it was loaded.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1079" />
+        <location filename="../app/ui/page_screens.py" line="1084" />
         <source>Pega una línea por sala, en cualquiera de estos formatos:
    •  CAT745-00000000    2        (serial, luego sala)
    •  2  CAT745-00000000          (sala, luego serial)
@@ -2073,7 +2124,7 @@ understood are ignored. Created screens are named
 «Screen N» with the delivery method set to «Ignore» (adjust later).</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1093" />
+        <location filename="../app/ui/page_screens.py" line="1098" />
         <source>B00000	1
 CAT745-00000000	2
 CAT745-00000001	4
@@ -2084,12 +2135,12 @@ CAT745-00000001	4
 …</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1145" />
+        <location filename="../app/ui/page_screens.py" line="1150" />
         <source>192.168.1.1,192.168.1.254   ·   192.168.1.0/24   ·   192.168.1.5-40</source>
         <translation>192.168.1.1,192.168.1.254   ·   192.168.1.0/24   ·   192.168.1.5-40</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1148" />
+        <location filename="../app/ui/page_screens.py" line="1153" />
         <source>Formatos admitidos:
   192.168.1.1,192.168.1.254   (inicio, fin)
   192.168.1.1-254             (guion)
@@ -2102,212 +2153,192 @@ CAT745-00000001	4
   192.168.1.5, 192.168.1.9    (IP list)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1244" />
+        <location filename="../app/ui/page_screens.py" line="1249" />
         <source>Indica el rango de la red de sala, p. ej.
 192.168.1.1,192.168.1.254</source>
         <translation>Set the auditorium network range, e.g.
 192.168.1.1,192.168.1.254</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1253" />
+        <location filename="../app/ui/page_screens.py" line="1258" />
         <source>Preparando el escaneo…</source>
         <translation>Preparing the scan…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1275" />
+        <location filename="../app/ui/page_screens.py" line="1280" />
         <source>{v0} direcciones · {v1} responden · {v2} sirven para KDM · {v3} otros</source>
         <translation>{v0} addresses · {v1} respond · {v2} serve for KDMs · {v3} other</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1321" />
+        <location filename="../app/ui/page_screens.py" line="1326" />
         <source>Solo equipos de sala ({v0} de {v1})</source>
         <translation>Only auditorium equipment ({v0} of {v1})</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1446" />
+        <location filename="../app/ui/page_screens.py" line="1451" />
         <source>Cada sala necesita su certificado X.509: es con lo que se identifica el KDM que le corresponde (campo CN).</source>
         <translation>Every screen needs its X.509 certificate: that is what identifies the KDM meant for it (CN field).</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1457" />
-        <source>⇩ Importar lista</source>
-        <translation>⇩ Import list</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_screens.py" line="1459" />
+        <location filename="../app/ui/page_screens.py" line="1464" />
         <source>Pegar una lista «serial → sala» (como la del TMS) para crear todas las salas de una vez</source>
         <translation>Paste a «serial → screen» list (like the TMS one) to create all screens at once</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1462" />
-        <source>🔎 Descubrir red</source>
-        <translation>🔎 Discover network</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_screens.py" line="1464" />
+        <location filename="../app/ui/page_screens.py" line="1469" />
         <source>Escanea el rango de la red de sala, identifica los equipos (SNMP / web / puertos) y crea las salas con su IP y modelo</source>
         <translation>Scans the auditorium network range, identifies the equipment (SNMP / web / ports) and creates the screens with their IP and model</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1467" />
-        <location filename="../app/ui/page_screens.py" line="1595" />
-        <location filename="../app/ui/page_sources.py" line="452" />
+        <location filename="../app/ui/page_screens.py" line="1472" />
+        <location filename="../app/ui/page_screens.py" line="1629" />
+        <location filename="../app/ui/page_sources.py" line="467" />
         <source>Editar</source>
         <translation>Edit</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1468" />
-        <location filename="../app/ui/page_screens.py" line="1962" />
-        <location filename="../app/ui/page_sources.py" line="453" />
-        <location filename="../app/ui/page_sources.py" line="595" />
+        <location filename="../app/ui/page_screens.py" line="1473" />
+        <location filename="../app/ui/page_screens.py" line="1996" />
+        <location filename="../app/ui/page_sources.py" line="468" />
+        <location filename="../app/ui/page_sources.py" line="622" />
         <source>Eliminar</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1470" />
-        <source>⇩ Cert. Dolby</source>
-        <translation>⇩ Dolby cert.</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_screens.py" line="1472" />
+        <location filename="../app/ui/page_screens.py" line="1477" />
         <source>Descarga el certificado de la sala desde dolbycustomer.com usando su número de serie (portal público de Dolby)</source>
         <translation>Downloads the screen certificate from dolbycustomer.com using its serial number (Dolby's public portal)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1475" />
-        <source>📶 Probar IP</source>
-        <translation>📶 Test IP</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_screens.py" line="1477" />
+        <location filename="../app/ui/page_screens.py" line="1482" />
         <source>Comprueba la comunicación con la IP de gestión y la de contenido (ping)</source>
         <translation>Checks communication with the management and content IPs (ping)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1535" />
+        <location filename="../app/ui/page_screens.py" line="1550" />
         <source>{v0} / {v1}</source>
         <translation>{v0} / {v1}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1545" />
-        <location filename="../app/ui/page_sources.py" line="539" />
+        <location filename="../app/ui/page_screens.py" line="1560" />
+        <location filename="../app/ui/page_sources.py" line="561" />
         <source>Sí</source>
         <translation>Yes</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1545" />
-        <location filename="../app/ui/page_sources.py" line="539" />
+        <location filename="../app/ui/page_screens.py" line="1560" />
+        <location filename="../app/ui/page_sources.py" line="561" />
         <source>No</source>
         <translation>No</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1560" />
+        <location filename="../app/ui/page_screens.py" line="1578" />
         <source>⚠ {v0} sala(s) sin certificado</source>
         <translation>⚠ {v0} screen(s) without a certificate</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1563" />
+        <location filename="../app/ui/page_screens.py" line="1581" />
         <source>{v0} sala(s) configurada(s)</source>
         <translation>{v0} screen(s) configured</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1590" />
-        <location filename="../app/ui/page_screens.py" line="1615" />
+        <location filename="../app/ui/page_screens.py" line="1624" />
+        <location filename="../app/ui/page_screens.py" line="1649" />
         <source>Duplicar sala</source>
         <translation>Duplicate screen</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1592" />
+        <location filename="../app/ui/page_screens.py" line="1626" />
         <source>Copia la sala (mismo equipo, mismos ajustes) dejando vacíos el IP, el número de serie y el certificado</source>
         <translation>Copies the screen (same equipment, same settings) leaving the IP, the serial number and the certificate empty</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1621" />
+        <location filename="../app/ui/page_screens.py" line="1655" />
         <source>Sala duplicada de «{v0}»: «{v1}»</source>
         <translation>Screen duplicated from «{v0}»: «{v1}»</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1648" />
+        <location filename="../app/ui/page_screens.py" line="1682" />
         <source>Sin IP</source>
         <translation>No IP</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1649" />
+        <location filename="../app/ui/page_screens.py" line="1683" />
         <source>Esta sala no tiene IP de gestión ni de contenido configuradas.</source>
         <translation>This screen has no management or content IP configured.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1655" />
+        <location filename="../app/ui/page_screens.py" line="1689" />
         <source>Haciendo ping…</source>
         <translation>Pinging…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1661" />
+        <location filename="../app/ui/page_screens.py" line="1695" />
         <source>Haciendo ping a {v0} (red de {v1})…</source>
         <translation>Pinging {v0} ({v1} network)…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1668" />
+        <location filename="../app/ui/page_screens.py" line="1702" />
         <source>{v0}: {v1} → {v2}</source>
         <translation>{v0}: {v1} → {v2}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1679" />
+        <location filename="../app/ui/page_screens.py" line="1713" />
         <source>Prueba de IP: {v0}</source>
         <translation>IP test: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1682" />
+        <location filename="../app/ui/page_screens.py" line="1716" />
         <source>Prueba de comunicación IP</source>
         <translation>IP communication test</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1712" />
+        <location filename="../app/ui/page_screens.py" line="1746" />
         <source>Pidiendo el certificado de {v0} a Dolby…</source>
         <translation>Requesting the certificate of {v0} from Dolby…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1716" />
+        <location filename="../app/ui/page_screens.py" line="1750" />
         <source>Consultando dolbycustomer.com con la serie {v0}…</source>
         <translation>Contacting dolbycustomer.com with serial {v0}…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1718" />
+        <location filename="../app/ui/page_screens.py" line="1752" />
         <source>Descargado «{v0}» · leyendo certificado…</source>
         <translation>Downloaded «{v0}» · reading certificate…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1729" />
+        <location filename="../app/ui/page_screens.py" line="1763" />
         <source>Certificado de Dolby descargado para {v0} → CN «{v1}» ({v2})</source>
         <translation>Dolby certificate downloaded for {v0} → CN «{v1}» ({v2})</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1731" />
+        <location filename="../app/ui/page_screens.py" line="1765" />
         <source>Certificado {v0} · CN {v1}</source>
         <translation>Certificate {v0} · CN {v1}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1736" />
+        <location filename="../app/ui/page_screens.py" line="1770" />
         <source> · {v0} KDM casados</source>
         <translation> · {v0} matched KDMs</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1737" />
+        <location filename="../app/ui/page_screens.py" line="1771" />
         <source>Certificado descargado: CN {v0}{v1}</source>
         <translation>Certificate downloaded: CN {v0}{v1}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1743" />
+        <location filename="../app/ui/page_screens.py" line="1777" />
         <source>Descarga de certificado Dolby ({v0}): {v1}</source>
         <translation>Dolby certificate download ({v0}): {v1}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1746" />
+        <location filename="../app/ui/page_screens.py" line="1780" />
         <source>No se pudo descargar el certificado</source>
         <translation>Could not download the certificate</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1747" />
+        <location filename="../app/ui/page_screens.py" line="1781" />
         <source>Serie: {v0}
 
 {v1}
@@ -2322,32 +2353,33 @@ If you continue, download it by hand at
 dolbycustomer.com/cinema/Certificates and load it with «Load file».</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1815" />
+        <location filename="../app/ui/page_screens.py" line="1849" />
         <source>Importación de salas: {v0} creada(s)</source>
         <translation>Screen import: {v0} created</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1819" />
+        <location filename="../app/ui/page_screens.py" line="1853" />
         <source>{v0} sala(s) creada(s)</source>
         <translation>{v0} screen(s) created</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1821" />
+        <location filename="../app/ui/page_screens.py" line="1855" />
         <source>{v0} ya existían</source>
         <translation>{v0} already existed</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1823" />
+        <location filename="../app/ui/page_screens.py" line="1857" />
         <source>{v0} línea(s) no entendida(s)</source>
         <translation>{v0} line(s) not understood</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1824" />
+        <location filename="../app/ui/page_screens.py" line="1462" />
+        <location filename="../app/ui/page_screens.py" line="1858" />
         <source>Importar lista</source>
         <translation>Import list</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1838" />
+        <location filename="../app/ui/page_screens.py" line="1872" />
         <source>Se crearán {v0} sala(s) con la IP y el modelo detectados.
 
 El método de entrega queda en «Ignorar» hasta que ajustes la forma de entregar los KDM a cada sala.</source>
@@ -2356,93 +2388,93 @@ El método de entrega queda en «Ignorar» hasta que ajustes la forma de entrega
 The delivery method stays set to «Ignore» until you adjust how KDMs are delivered to each screen.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1849" />
+        <location filename="../app/ui/page_screens.py" line="1883" />
         <source>Descubrimiento de red: {v0} sala(s) creadas (rango {v1})</source>
         <translation>Network discovery: {v0} screen(s) created (range {v1})</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1856" />
-        <location filename="../app/ui/page_screens.py" line="1933" />
+        <location filename="../app/ui/page_screens.py" line="1890" />
+        <location filename="../app/ui/page_screens.py" line="1967" />
         <source>Descubrir equipos</source>
         <translation>Discover equipment</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1857" />
+        <location filename="../app/ui/page_screens.py" line="1891" />
         <source>No se creó ninguna sala nueva.</source>
         <translation>No new screen was created.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1873" />
+        <location filename="../app/ui/page_screens.py" line="1907" />
         <source>Configurando {v0} ({v1}/{v2})…</source>
         <translation>Configuring {v0} ({v1}/{v2})…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1904" />
+        <location filename="../app/ui/page_screens.py" line="1938" />
         <source>{v0} sala(s) creada(s) desde el escaneo de red.</source>
         <translation>{v0} screen(s) created from the network scan.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1906" />
+        <location filename="../app/ui/page_screens.py" line="1940" />
         <source>✅ {v0} con certificado descargado.</source>
         <translation>✅ {v0} with certificate downloaded.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1909" />
+        <location filename="../app/ui/page_screens.py" line="1943" />
         <source>🟨 {v0} con CN propuesto (los KDM ya casan).</source>
         <translation>🟨 {v0} with a proposed CN (the KDMs already match).</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1912" />
+        <location filename="../app/ui/page_screens.py" line="1946" />
         <source>⚠ {v0} sin CN: revisa su número de serie.</source>
         <translation>⚠ {v0} without CN: check their serial number.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1913" />
+        <location filename="../app/ui/page_screens.py" line="1947" />
         <source>Detalle:</source>
         <translation>Details:</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1917" />
+        <location filename="../app/ui/page_screens.py" line="1951" />
         <source>  {v0} {v1}: {v2}</source>
         <translation>  {v0} {v1}: {v2}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1918" />
+        <location filename="../app/ui/page_screens.py" line="1952" />
         <source>sin datos</source>
         <translation>no data</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1924" />
+        <location filename="../app/ui/page_screens.py" line="1958" />
         <source>{v0} con certificado</source>
         <translation>{v0} with certificate</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1925" />
+        <location filename="../app/ui/page_screens.py" line="1959" />
         <source>{v0} con CN propuesto</source>
         <translation>{v0} with proposed CN</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1926" />
+        <location filename="../app/ui/page_screens.py" line="1960" />
         <source>{v0} sin CN</source>
         <translation>{v0} without CN</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1928" />
+        <location filename="../app/ui/page_screens.py" line="1962" />
         <source>sin certificados</source>
         <translation>no certificates</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1930" />
+        <location filename="../app/ui/page_screens.py" line="1964" />
         <source>Autoconfiguración: {v0} ({v1} sala(s) creadas)</source>
         <translation>Auto-configuration: {v0} ({v1} screen(s) created)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1938" />
+        <location filename="../app/ui/page_screens.py" line="1972" />
         <source>Autoconfiguración</source>
         <translation>Auto-configuration</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1939" />
+        <location filename="../app/ui/page_screens.py" line="1973" />
         <source>Se crearon las salas, pero la obtención de certificados falló:
 
 {v0}
@@ -2455,260 +2487,301 @@ Puedes pedirlos después desde la ficha de cada sala («Descargar del fabricante
 You can request them later from each screen's record («Download from vendor»).</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1952" />
+        <location filename="../app/ui/page_screens.py" line="1986" />
         <source>Sala modificada: {v0}</source>
         <translation>Screen updated: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1963" />
+        <location filename="../app/ui/page_screens.py" line="1997" />
         <source>¿Eliminar esta sala? Los KDM asociados quedarán sin sala asignada.</source>
         <translation>Delete this screen? Its KDMs will be left without a screen.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="1970" />
+        <location filename="../app/ui/page_screens.py" line="2004" />
         <source>Sala eliminada</source>
         <translation>Screen deleted</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="69" />
+        <location filename="../app/ui/page_settings.py" line="71" />
         <source>Idioma</source>
         <translation>Language</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="72" />
+        <location filename="../app/ui/page_settings.py" line="74" />
         <source>Auto (idioma del sistema)</source>
         <translation>Auto (system language)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="73" />
+        <location filename="../app/ui/page_settings.py" line="75" />
         <source>Español</source>
         <translation>Spanish</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="74" />
+        <location filename="../app/ui/page_settings.py" line="76" />
         <source>English</source>
         <translation>English</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="76" />
+        <location filename="../app/ui/page_settings.py" line="78" />
         <source>El idioma de la interfaz. «Auto» usa el del sistema operativo.</source>
         <translation>The interface language. «Auto» uses the operating system's.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="78" />
+        <location filename="../app/ui/page_settings.py" line="80" />
         <source>Idioma de la aplicación</source>
         <translation>Application language</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="82" />
+        <location filename="../app/ui/page_settings.py" line="84" />
+        <source>Aspecto</source>
+        <translation>Appearance</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_settings.py" line="87" />
+        <source>Claro</source>
+        <translation>Light</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_settings.py" line="88" />
+        <source>Oscuro</source>
+        <translation>Dark</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_settings.py" line="89" />
+        <source>Auto (sistema)</source>
+        <translation>Auto (system)</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_settings.py" line="91" />
+        <source>«Claro» para oficina; «Oscuro», para cabina con poca luz. «Auto» sigue el modo de Windows.</source>
+        <translation>“Light” for the office; “Dark” for a dim booth. “Auto” follows the Windows mode.</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_settings.py" line="95" />
+        <source>Tema de la interfaz</source>
+        <translation>Interface theme</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_settings.py" line="96" />
+        <source>El cambio se aplica al momento.</source>
+        <translation>The change is applied immediately.</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_settings.py" line="102" />
         <source>Revisión del correo</source>
         <translation>Mailbox check</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="92" />
-        <location filename="../app/ui/page_settings.py" line="166" />
-        <location filename="../app/ui/page_settings.py" line="212" />
+        <location filename="../app/ui/page_settings.py" line="112" />
+        <location filename="../app/ui/page_settings.py" line="196" />
+        <location filename="../app/ui/page_settings.py" line="243" />
         <source> días</source>
         <translation> days</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="94" />
+        <location filename="../app/ui/page_settings.py" line="114" />
         <source>El servidor solo devuelve los correos de este periodo: es el filtro que hace que la revisión sea rápida.</source>
         <translation>The server only returns mail from this period: that filter is what makes the check fast.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="97" />
+        <location filename="../app/ui/page_settings.py" line="117" />
         <source>Buscar KDM al arrancar la aplicación</source>
         <translation>Fetch KDMs when the application starts</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="99" />
+        <location filename="../app/ui/page_settings.py" line="119" />
         <source>Entregar automáticamente los KDM casados (FTP / SOAP Dolby)</source>
         <translation>Deliver matched KDMs automatically (FTP / Dolby SOAP)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="102" />
-        <source>Tras cada revisión se entregan solos los KDM que ya están casados con su sala. Si está apagado, se entregan con «⚡ Entregar pendientes».</source>
-        <translation>After each check, KDMs already matched to their screen are delivered by themselves. If it is off, deliver them with «⚡ Deliver pending».</translation>
+        <location filename="../app/ui/page_settings.py" line="122" />
+        <source>Tras cada revisión se entregan solos los KDM que ya están casados con su sala. Si está apagado, se entregan con «Entregar pendientes».</source>
+        <translation>After each check, KDMs already matched to their room are delivered automatically. If this is off, use “Deliver pending”.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="106" />
+        <location filename="../app/ui/page_settings.py" line="126" />
         <source>Reintentar solas las entregas fallidas (espera creciente)</source>
         <translation>Retry failed deliveries by themselves (increasing wait)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="109" />
+        <location filename="../app/ui/page_settings.py" line="129" />
         <source>Si una entrega falla porque el proyector estaba apagado o la IMB sin alimentar, se vuelve a intentar a los 30 min, 1 h, 2 h y 4 h (máximo 5 intentos). No manda un correo por cada intento.</source>
         <translation>If a delivery fails because the projector was off or the IMB was unpowered, it is tried again after 30 min, 1 h, 2 h and 4 h (at most 5 attempts). No email is sent for each attempt.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="117" />
+        <location filename="../app/ui/page_settings.py" line="137" />
         <source>Cuántas entregas fallidas se reintentan en cada revisión. Con muchas de golpe, un número alto las recupera de una vez; si el cine va justo de red, bájelo.</source>
         <translation>How many failed deliveries are retried on each check. With many at once, a high number recovers them in one go; if the cinema is short of network, lower it.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="121" />
+        <location filename="../app/ui/page_settings.py" line="141" />
         <source>Cada</source>
         <translation>Every</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="122" />
+        <location filename="../app/ui/page_settings.py" line="142" />
         <source>Buscar correos de los últimos</source>
         <translation>Fetch mail from the last</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="123" />
+        <location filename="../app/ui/page_settings.py" line="143" />
         <source>Tope máximo de correos por revisión</source>
         <translation>Maximum number of mails per check</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="127" />
+        <location filename="../app/ui/page_settings.py" line="147" />
         <source>Reintentos por revisión</source>
         <translation>Retries per check</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="131" />
+        <location filename="../app/ui/page_settings.py" line="160" />
         <source>Avisos por correo (SMTP)</source>
         <translation>Email alerts (SMTP)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="134" />
+        <location filename="../app/ui/page_settings.py" line="163" />
         <source>smtp.ejemplo.com</source>
         <translation>smtp.example.com</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="137" />
+        <location filename="../app/ui/page_settings.py" line="167" />
         <source>Usar TLS explícito (STARTTLS)</source>
         <translation>Use explicit TLS (STARTTLS)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="142" />
+        <location filename="../app/ui/page_settings.py" line="172" />
         <source>kdm@miCine.com (por defecto = usuario)</source>
         <translation>kdm@myCinema.com (default = user)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="143" />
+        <location filename="../app/ui/page_settings.py" line="173" />
         <source>Avisar cuando un KDM se entregue correctamente</source>
         <translation>Alert when a KDM is delivered successfully</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="144" />
+        <location filename="../app/ui/page_settings.py" line="174" />
         <source>Avisar cuando falle una entrega</source>
         <translation>Alert when a delivery fails</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="145" />
+        <location filename="../app/ui/page_settings.py" line="175" />
         <source>Servidor SMTP</source>
         <translation>SMTP server</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="150" />
+        <location filename="../app/ui/page_settings.py" line="180" />
         <source>Remitente</source>
         <translation>Sender</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="156" />
+        <location filename="../app/ui/page_settings.py" line="186" />
         <source>Aviso diario de caducidad</source>
         <translation>Daily expiry alert</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="159" />
+        <location filename="../app/ui/page_settings.py" line="189" />
         <source>Enviar un correo cada mañana con los KDM que van a caducar</source>
         <translation>Send an email each morning with the KDMs about to expire</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="162" />
+        <location filename="../app/ui/page_settings.py" line="192" />
         <source>09:01</source>
         <translation>09:01</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="168" />
+        <location filename="../app/ui/page_settings.py" line="199" />
         <source>Con cuánta antelación avisa de la caducidad (Cinema Catcher usa 2 días).</source>
         <translation>How far ahead the expiry warning goes (Cinema Catcher uses 2 days).</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="173" />
+        <location filename="../app/ui/page_settings.py" line="204" />
         <source>vacio@ejemplo.com, otro@ejemplo.com  (vacío = remitente)</source>
         <translation>empty@example.com, other@example.com  (empty = sender)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="176" />
+        <location filename="../app/ui/page_settings.py" line="207" />
         <source>Hora del aviso</source>
         <translation>Alert time</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="177" />
+        <location filename="../app/ui/page_settings.py" line="208" />
         <source>Avisar con</source>
         <translation>Alert with</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="178" />
+        <location filename="../app/ui/page_settings.py" line="209" />
         <source>Destinatarios</source>
         <translation>Recipients</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="180" />
+        <location filename="../app/ui/page_settings.py" line="211" />
         <source>Funciona con el SMTP de arriba. Si la aplicación está cerrada a esa hora, el aviso se manda al abrirla (una vez al día).</source>
         <translation>Uses the SMTP above. If the application is closed at that time, the alert is sent when you open it (once a day).</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="189" />
+        <location filename="../app/ui/page_settings.py" line="220" />
         <source>Probar envío</source>
         <translation>Test send</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="190" />
+        <location filename="../app/ui/page_settings.py" line="221" />
         <source>Guardar ajustes</source>
         <translation>Save settings</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="201" />
+        <location filename="../app/ui/page_settings.py" line="232" />
         <source>Retención de datos</source>
         <translation>Data retention</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="204" />
+        <location filename="../app/ui/page_settings.py" line="235" />
         <source>Los KDM se eliminan solos en cuanto llega su fecha de fin: fila, entregas y XML guardado, igual que en el servidor.</source>
         <translation>KDMs are removed by themselves as soon as their end date arrives: row, deliveries and stored XML, just like on the server.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="213" />
+        <location filename="../app/ui/page_settings.py" line="245" />
         <source>Conservar el registro de actividad durante</source>
         <translation>Keep the activity log for</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="215" />
+        <location filename="../app/ui/page_settings.py" line="247" />
         <source>La purga se ejecuta automáticamente en cada revisión: borra los avisos del registro más antiguos que este plazo.</source>
         <translation>The purge runs automatically on every check: it deletes log entries older than this period.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="224" />
+        <location filename="../app/ui/page_settings.py" line="261" />
+        <source>&lt;b&gt;CineKey&lt;/b&gt; — Gestor de KDM para cines · v{v0}&lt;br&gt;Software libre publicado bajo licencia &lt;b&gt;GPL-3.0&lt;/b&gt;: puedes usarlo, copiarlo y modificarlo; cualquier versión derivada debe seguir siendo GPL-3.0. No se permite distribuirlo cerrado ni en versión comercial propietaria.&lt;br&gt;Sin límite de salas, sin servidores ni nube: los datos viven en &lt;code&gt;data/&lt;/code&gt; de esta carpeta.</source>
+        <translation>&lt;b&gt;CineKey&lt;/b&gt; — KDM manager for cinemas · v{v0}&lt;br&gt;Free software published under the &lt;b&gt;GPL-3.0&lt;/b&gt; licence: you may use, copy and modify it; any derivative version must remain GPL-3.0. It may not be distributed as closed source or as a proprietary commercial version.&lt;br&gt;No room limit, no servers and no cloud: the data lives in &lt;code&gt;data/&lt;/code&gt; in this folder.</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/main_window.py" line="61" />
+        <location filename="../app/ui/page_settings.py" line="256" />
         <source>Acerca de</source>
         <translation>About</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="229" />
-        <source>&lt;b&gt;CineKey&lt;/b&gt; — Gestor de KDM para cines · v0.3&lt;br&gt;Software libre publicado bajo licencia &lt;b&gt;GPL-3.0&lt;/b&gt;: puedes usarlo, copiarlo y modificarlo; cualquier versión derivada debe seguir siendo GPL-3.0. No se permite distribuirlo cerrado ni en versión comercial propietaria.&lt;br&gt;Sin límite de salas, sin servidores ni nube: los datos viven en &lt;code&gt;data/&lt;/code&gt; de esta carpeta.</source>
-        <translation>&lt;b&gt;CineKey&lt;/b&gt; — KDM manager for cinemas · v0.3&lt;br&gt;Free software released under the &lt;b&gt;GPL-3.0&lt;/b&gt; licence: you can use, copy and modify it; any derived version must stay GPL-3.0. Closed or proprietary commercial distribution is not allowed.&lt;br&gt;No screen limit, no servers and no cloud: the data lives in this folder's &lt;code&gt;data/&lt;/code&gt;.</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_settings.py" line="240" />
+        <location filename="../app/ui/page_settings.py" line="272" />
         <source>Ver licencia completa (LICENSE)</source>
         <translation>View full licence (LICENSE)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="308" />
-        <location filename="../app/ui/page_settings.py" line="309" />
+        <location filename="../app/ui/page_settings.py" line="349" />
+        <location filename="../app/ui/page_settings.py" line="350" />
         <source>Ajustes guardados</source>
         <translation>Settings saved</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="318" />
+        <location filename="../app/ui/page_settings.py" line="368" />
+        <source>Tema de la interfaz cambiado</source>
+        <translation>Interface theme changed</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_settings.py" line="375" />
         <source>Cambiar idioma</source>
         <translation>Change language</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="319" />
+        <location filename="../app/ui/page_settings.py" line="376" />
         <source>Para aplicar el idioma, CineKey se tiene que reiniciar.
 
 ¿Reiniciar ahora?</source>
@@ -2717,296 +2790,284 @@ You can request them later from each screen's record («Download from vendor»).
 Restart now?</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="340" />
+        <location filename="../app/ui/page_settings.py" line="397" />
         <source>No se encontró el fichero LICENSE junto a la aplicación.</source>
         <translation>The LICENSE file was not found next to the application.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="346" />
+        <location filename="../app/ui/page_settings.py" line="403" />
         <source>CineKey — Licencia GPL-3.0</source>
         <translation>CineKey — GPL-3.0 licence</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="358" />
+        <location filename="../app/ui/page_settings.py" line="415" />
         <source>No se pudo leer LICENSE: {v0}</source>
         <translation>Could not read LICENSE: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="369" />
+        <location filename="../app/ui/page_settings.py" line="426" />
         <source>Escriba primero el servidor SMTP.</source>
         <translation>Enter the SMTP server first.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="379" />
+        <location filename="../app/ui/page_settings.py" line="436" />
         <source>Enviando correo de prueba…</source>
         <translation>Sending test email…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="385" />
+        <location filename="../app/ui/page_settings.py" line="442" />
         <source>CineKey - prueba de envío</source>
         <translation>CineKey - test email</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="387" />
+        <location filename="../app/ui/page_settings.py" line="444" />
         <source>Si recibes este correo, las notificaciones de KDM funcionan correctamente.</source>
         <translation>If you receive this email, KDM notifications are working.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="406" />
+        <location filename="../app/ui/page_settings.py" line="463" />
         <source>Correo de prueba enviado correctamente.</source>
         <translation>Test email sent successfully.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="407" />
+        <location filename="../app/ui/page_settings.py" line="464" />
         <source>Prueba SMTP correcta</source>
         <translation>SMTP test OK</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="411" />
+        <location filename="../app/ui/page_settings.py" line="468" />
         <source>Error: {v0}</source>
         <translation>Error: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_settings.py" line="412" />
+        <location filename="../app/ui/page_settings.py" line="469" />
         <source>Prueba SMTP fallida: {v0}</source>
         <translation>SMTP test failed: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="48" />
+        <location filename="../app/ui/page_sources.py" line="51" />
         <source>Nombre</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="48" />
+        <location filename="../app/ui/page_sources.py" line="51" />
         <source>Origen</source>
         <translation>Origin</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="48" />
-        <location filename="../app/ui/page_sources.py" line="172" />
+        <location filename="../app/ui/page_sources.py" line="51" />
+        <location filename="../app/ui/page_sources.py" line="187" />
         <source>Carpeta</source>
         <translation>Folder</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="48" />
+        <location filename="../app/ui/page_sources.py" line="51" />
         <source>Última revisión</source>
         <translation>Last check</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="56" />
+        <location filename="../app/ui/page_sources.py" line="71" />
         <source>Fuente de KDM</source>
         <translation>KDM source</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="63" />
+        <location filename="../app/ui/page_sources.py" line="56" />
+        <location filename="../app/ui/page_sources.py" line="78" />
         <source>Correo (IMAP)</source>
+        <extracomment>Tipos de fuente: etiqueta e icono. «portal» queda preparado para futuras integraciones (portales de distribuidor) sin tocar la tabla.</extracomment>
         <translation>Email (IMAP)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="64" />
-        <location filename="../app/ui/page_sources.py" line="173" />
+        <location filename="../app/ui/page_sources.py" line="57" />
+        <location filename="../app/ui/page_sources.py" line="79" />
+        <location filename="../app/ui/page_sources.py" line="188" />
         <source>Carpeta vigilada</source>
         <translation>Watched folder</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="70" />
+        <location filename="../app/ui/page_sources.py" line="85" />
         <source>imap.ejemplo.com</source>
         <translation>imap.example.com</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="74" />
+        <location filename="../app/ui/page_sources.py" line="89" />
         <source>Conexión cifrada (SSL/TLS)</source>
         <translation>Encrypted connection (SSL/TLS)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="81" />
+        <location filename="../app/ui/page_sources.py" line="96" />
         <source>Para Gmail use una contraseña de aplicación</source>
         <translation>For Gmail use an app password</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="135" />
+        <location filename="../app/ui/page_sources.py" line="150" />
         <source>\\servidor\compartido\kdm  o  C:\kdm</source>
         <translation>\\server\shared\kdm  or  C:\kdm</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="136" />
+        <location filename="../app/ui/page_sources.py" line="151" />
         <source>Examinar…</source>
         <translation>Browse…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="145" />
+        <location filename="../app/ui/page_sources.py" line="160" />
         <source>Se revisará en cada pasada automática. Los .xml y .zip que aparezcan se procesan una sola vez (si un fichero cambia, se vuelve a leer).</source>
         <translation>It is checked on every automatic pass. Any .xml and .zip that appear are processed once (if a file changes, it is read again).</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="151" />
+        <location filename="../app/ui/page_sources.py" line="166" />
         <source>Fuente activa (se revisa automáticamente)</source>
         <translation>Active source (checked automatically)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="154" />
+        <location filename="../app/ui/page_sources.py" line="169" />
         <source>Nombre descriptivo</source>
         <translation>Description</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="155" />
+        <location filename="../app/ui/page_sources.py" line="170" />
         <source>Tipo de fuente</source>
         <translation>Source type</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="156" />
+        <location filename="../app/ui/page_sources.py" line="171" />
         <source>Servidor IMAP</source>
         <translation>IMAP server</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="165" />
+        <location filename="../app/ui/page_sources.py" line="180" />
         <source>Correo / usuario</source>
         <translation>Email / user</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="228" />
+        <location filename="../app/ui/page_sources.py" line="243" />
         <source>Elegir carpeta vigilada</source>
         <translation>Choose watched folder</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="365" />
+        <location filename="../app/ui/page_sources.py" line="380" />
         <source>Falta el nombre</source>
         <translation>The name is missing</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="365" />
+        <location filename="../app/ui/page_sources.py" line="380" />
         <source>Escriba un nombre para la fuente.</source>
         <translation>Type a name for the source.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="370" />
+        <location filename="../app/ui/page_sources.py" line="385" />
         <source>Falta la carpeta</source>
         <translation>The folder is missing</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="371" />
+        <location filename="../app/ui/page_sources.py" line="386" />
         <source>Indique la carpeta que se debe revisar (o use «Examinar»).</source>
         <translation>Set the folder to check (or use «Browse»).</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="376" />
+        <location filename="../app/ui/page_sources.py" line="391" />
         <source>Datos incompletos</source>
         <translation>Incomplete data</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="376" />
+        <location filename="../app/ui/page_sources.py" line="391" />
         <source>Debe indicar servidor IMAP y usuario.</source>
         <translation>You must set the IMAP server and user.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="441" />
+        <location filename="../app/ui/page_sources.py" line="456" />
         <source>Las fuentes se revisan cada hora (y con «Buscar ahora»). Tanto los adjuntos .zip/.xml del correo como los ficheros de una carpeta vigilada se guardan, se parsean y se casan con las salas.</source>
         <translation>Sources are checked every hour (and with «Fetch now»). Both .zip/.xml mail attachments and files in a watched folder are stored, parsed and matched to the screens.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="451" />
-        <source>＋ Añadir</source>
-        <translation>＋ Add</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_sources.py" line="455" />
+        <location filename="../app/ui/page_sources.py" line="470" />
         <source>Probar</source>
         <translation>Test</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="456" />
-        <source>✉  Buscar ahora</source>
-        <translation>✉  Fetch now</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_sources.py" line="458" />
+        <location filename="../app/ui/page_sources.py" line="473" />
         <source>Buscar en todas</source>
         <translation>Fetch from all</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="459" />
-        <source>📥 Recuperar buzón</source>
-        <translation>📥 Recover mailbox</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_sources.py" line="461" />
+        <location filename="../app/ui/page_sources.py" line="476" />
         <source>Búsqueda profunda del correo (hasta 3000 correos / 90 días), como «Recuperar KDMs del buzón» del TMS: devuelve al disco los XML que faltan y recupera los KDM que ya no estén en la base. Los KDM caducados no se recuperan.</source>
         <translation>Deep mailbox search (up to 3000 emails / 90 days), like the TMS «Recover KDMs from mailbox»: puts the missing XML back on disk and recovers KDMs no longer in the database. Expired KDMs are not recovered.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="466" />
-        <source>📦 Importar manualmente</source>
-        <translation>📦 Import manually</translation>
-    </message>
-    <message>
-        <location filename="../app/ui/page_sources.py" line="468" />
+        <location filename="../app/ui/page_sources.py" line="483" />
         <source>Plan B cuando el correo no responde: elige un .zip, uno o varios .xml, o una carpeta con los KDM. Se procesan igual que los del correo (se parsean, se casan con las salas y se guardan) y el original no se toca ni se borra.</source>
         <translation>Plan B when the mailbox does not answer: pick a .zip, one or more .xml, or a folder with the KDMs. They are processed like the mailed ones (parsed, matched to screens and stored) and the originals are neither touched nor deleted.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="526" />
+        <location filename="../app/ui/page_sources.py" line="544" />
         <source>{v0}:{v1}</source>
         <translation>{v0}:{v1}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="538" />
+        <location filename="../app/ui/page_sources.py" line="560" />
         <source>vigilada</source>
         <translation>watched</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="586" />
+        <location filename="../app/ui/page_sources.py" line="613" />
         <source>Fuente modificada: {v0}</source>
         <translation>Source updated: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="595" />
+        <location filename="../app/ui/page_sources.py" line="622" />
         <source>¿Eliminar esta fuente?</source>
         <translation>Delete this source?</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="602" />
+        <location filename="../app/ui/page_sources.py" line="629" />
         <source>Fuente eliminada</source>
         <translation>Source deleted</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="608" />
+        <location filename="../app/ui/page_sources.py" line="635" />
         <source>La fuente ya no existe</source>
         <translation>The source no longer exists</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="623" />
+        <location filename="../app/ui/page_sources.py" line="650" />
         <source>La fuente no tiene carpeta configurada</source>
         <translation>The source has no folder configured</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="625" />
+        <location filename="../app/ui/page_sources.py" line="652" />
         <source>No existe la carpeta «{v0}»</source>
         <translation>The folder «{v0}» does not exist</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="631" />
+        <location filename="../app/ui/page_sources.py" line="658" />
         <source>No se puede leer la carpeta: {v0}</source>
         <translation>The folder cannot be read: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="347" />
-        <location filename="../app/ui/page_sources.py" line="633" />
-        <location filename="../app/ui/page_sources.py" line="658" />
+        <location filename="../app/ui/page_sources.py" line="362" />
+        <location filename="../app/ui/page_sources.py" line="660" />
+        <location filename="../app/ui/page_sources.py" line="685" />
         <source>ERROR</source>
         <translation>ERROR</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="86" />
+        <location filename="../app/ui/page_sources.py" line="58" />
+        <source>Portal del distribuidor</source>
+        <translation>Distributor portal</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_sources.py" line="101" />
         <source>Contraseña normal (IMAP)</source>
         <translation>Normal password (IMAP)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="87" />
+        <location filename="../app/ui/page_sources.py" line="102" />
         <source>OAuth2 (Google / Microsoft)</source>
         <translation>OAuth2 (Google / Microsoft)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="89" />
+        <location filename="../app/ui/page_sources.py" line="104" />
         <source>Casi todos los correos usan «Contraseña normal (IMAP)»: GMX, Web.de, Proton, un buzón propio…
 
 «OAuth2» es solo para Gmail y Microsoft 365/Outlook, que ya no aceptan contraseña normal. Hay que crear un Client ID (gratis) con el botón «Guía paso a paso…».</source>
@@ -3015,207 +3076,227 @@ Restart now?</translation>
 «OAuth2» is only for Gmail and Microsoft 365/Outlook, which no longer accept a normal password. A Client ID must be created (free) with the «Step-by-step guide…» button.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="98" />
+        <location filename="../app/ui/page_sources.py" line="113" />
         <source>Google (Gmail)</source>
         <translation>Google (Gmail)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="100" />
+        <location filename="../app/ui/page_sources.py" line="115" />
         <source>Microsoft (Outlook / Microsoft 365)</source>
         <translation>Microsoft (Outlook / Microsoft 365)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="110" />
+        <location filename="../app/ui/page_sources.py" line="125" />
         <source>▶ Conectar…</source>
         <translation>▶ Connect…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="112" />
+        <location filename="../app/ui/page_sources.py" line="127" />
         <source>Guía paso a paso…</source>
         <translation>Step-by-step guide…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="158" />
+        <location filename="../app/ui/page_sources.py" line="173" />
         <source>GMX: imap.gmx.es · Gmail: imap.gmail.com · Outlook: outlook.office365.com · Proton (Bridge): 127.0.0.1</source>
         <translation>GMX: imap.gmx.es · Gmail: imap.gmail.com · Outlook: outlook.office365.com · Proton (Bridge): 127.0.0.1</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="166" />
+        <location filename="../app/ui/page_sources.py" line="181" />
         <source>Acceso</source>
         <translation>Sign-in</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="168" />
+        <location filename="../app/ui/page_sources.py" line="183" />
         <source>Servicio</source>
         <translation>Service</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="169" />
+        <location filename="../app/ui/page_sources.py" line="184" />
         <source>Client ID</source>
         <translation>Client ID</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="235" />
+        <location filename="../app/ui/page_sources.py" line="250" />
         <source>Sin conectar por OAuth2 todavía.</source>
         <translation>Not connected with OAuth2 yet.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="238" />
-        <location filename="../app/ui/page_sources.py" line="248" />
+        <location filename="../app/ui/page_sources.py" line="253" />
+        <location filename="../app/ui/page_sources.py" line="263" />
         <source>Conectado como {v0}. El token se renueva solo.</source>
         <translation>Connected as {v0}. The token renews itself.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="241" />
-        <location filename="../app/ui/page_sources.py" line="252" />
+        <location filename="../app/ui/page_sources.py" line="256" />
+        <location filename="../app/ui/page_sources.py" line="267" />
         <source>Conectado. El token se renueva solo.</source>
         <translation>Connected. The token renews itself.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="314" />
-        <location filename="../app/ui/page_sources.py" line="382" />
+        <location filename="../app/ui/page_sources.py" line="329" />
+        <location filename="../app/ui/page_sources.py" line="397" />
         <source>Falta el Client ID</source>
         <translation>The Client ID is missing</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="315" />
-        <location filename="../app/ui/page_sources.py" line="383" />
+        <location filename="../app/ui/page_sources.py" line="330" />
+        <location filename="../app/ui/page_sources.py" line="398" />
         <source>Pegue el Client ID que le dio Google o Microsoft. Si aún no lo tiene, abra la guía paso a paso.</source>
         <translation>Paste the Client ID Google or Microsoft gave you. If you do not have one yet, open the step-by-step guide.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="324" />
+        <location filename="../app/ui/page_sources.py" line="339" />
         <source>Autorizando en el navegador…</source>
         <translation>Authorising in the browser…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="349" />
+        <location filename="../app/ui/page_sources.py" line="364" />
         <source>No se pudo conectar</source>
         <translation>Could not connect</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="389" />
+        <location filename="../app/ui/page_sources.py" line="404" />
         <source>Falta la conexión OAuth2</source>
         <translation>The OAuth2 connection is missing</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="390" />
+        <location filename="../app/ui/page_sources.py" line="405" />
         <source>Pulse «▶ Conectar…» para autorizar el acceso al buzón.</source>
         <translation>Press «▶ Connect…» to authorise access to the mailbox.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="533" />
+        <location filename="../app/ui/page_sources.py" line="466" />
+        <source>Añadir</source>
+        <translation>Add</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_sources.py" line="471" />
+        <source>Buscar ahora</source>
+        <translation>Fetch now</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_sources.py" line="474" />
+        <source>Recuperar buzón</source>
+        <translation>Recover mailbox</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_sources.py" line="481" />
+        <source>Importar manualmente</source>
+        <translation>Import manually</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_sources.py" line="551" />
         <source>OAuth2</source>
         <translation>OAuth2</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="636" />
+        <location filename="../app/ui/page_sources.py" line="663" />
         <source>Prueba de carpeta fallida: {v0}</source>
         <translation>Folder test failed: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="637" />
+        <location filename="../app/ui/page_sources.py" line="664" />
         <source>Carpeta no disponible</source>
         <translation>Folder not available</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="639" />
-        <location filename="../app/ui/page_sources.py" line="664" />
+        <location filename="../app/ui/page_sources.py" line="666" />
+        <location filename="../app/ui/page_sources.py" line="691" />
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="642" />
+        <location filename="../app/ui/page_sources.py" line="669" />
         <source>Prueba de carpeta correcta</source>
         <translation>Folder test OK</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="643" />
+        <location filename="../app/ui/page_sources.py" line="670" />
         <source>Carpeta accesible</source>
         <translation>Folder accessible</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="647" />
+        <location filename="../app/ui/page_sources.py" line="674" />
         <source>Probando conexión…</source>
         <translation>Testing connection…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="661" />
+        <location filename="../app/ui/page_sources.py" line="688" />
         <source>Prueba de correo fallida: {v0}</source>
         <translation>Mail test failed: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="662" />
+        <location filename="../app/ui/page_sources.py" line="689" />
         <source>Conexión fallida</source>
         <translation>Connection failed</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="667" />
+        <location filename="../app/ui/page_sources.py" line="694" />
         <source>Prueba de correo correcta</source>
         <translation>Mail test OK</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="668" />
+        <location filename="../app/ui/page_sources.py" line="695" />
         <source>Conexión correcta</source>
         <translation>Connection OK</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="687" />
+        <location filename="../app/ui/page_sources.py" line="714" />
         <source>Sin fuentes</source>
         <translation>No sources</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="688" />
+        <location filename="../app/ui/page_sources.py" line="715" />
         <source>No hay fuentes activas. Añada una con «＋ Añadir».</source>
         <translation>There are no active sources. Add one with «＋ Add».</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="694" />
+        <location filename="../app/ui/page_sources.py" line="721" />
         <source>Descargando de {v0} fuente(s)…</source>
         <translation>Downloading from {v0} source(s)…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="698" />
+        <location filename="../app/ui/page_sources.py" line="725" />
         <source>Descargando KDM… puede tardar unos minutos. No cierres la aplicación.</source>
         <translation>Downloading KDMs… it may take a few minutes. Do not close the application.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="721" />
+        <location filename="../app/ui/page_sources.py" line="748" />
         <source>Entrega automática omitida: ya hay una entrega en marcha</source>
         <translation>Automatic delivery skipped: a delivery is already running</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="737" />
+        <location filename="../app/ui/page_sources.py" line="764" />
         <source>No había fuentes seleccionadas</source>
         <translation>No sources were selected</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="740" />
+        <location filename="../app/ui/page_sources.py" line="767" />
         <source>Listo · {v0} KDM nuevos</source>
         <translation>Done · {v0} new KDMs</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="745" />
+        <location filename="../app/ui/page_sources.py" line="772" />
         <source> · {v0} entregados</source>
         <translation> · {v0} delivered</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="747" />
+        <location filename="../app/ui/page_sources.py" line="774" />
         <source> · {v0} con error</source>
         <translation> · {v0} with errors</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="754" />
+        <location filename="../app/ui/page_sources.py" line="781" />
         <source>Búsqueda terminada: {v0} KDM nuevos</source>
         <translation>Search finished: {v0} new KDMs</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="757" />
+        <location filename="../app/ui/page_sources.py" line="784" />
         <source>Fuentes con problemas</source>
         <translation>Sources with problems</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="758" />
+        <location filename="../app/ui/page_sources.py" line="785" />
         <source>No se pudo revisar alguna fuente:
 
 {v0}</source>
@@ -3224,117 +3305,117 @@ Restart now?</translation>
 {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="765" />
+        <location filename="../app/ui/page_sources.py" line="792" />
         <source>Error en la búsqueda: {v0}</source>
         <translation>Search error: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="779" />
+        <location filename="../app/ui/page_sources.py" line="806" />
         <source>Sin correo configurado</source>
         <translation>No mailbox configured</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="780" />
+        <location filename="../app/ui/page_sources.py" line="807" />
         <source>No hay fuentes de correo activas que recuperar.</source>
         <translation>There are no active mail sources to recover.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="786" />
+        <location filename="../app/ui/page_sources.py" line="813" />
         <source>Recuperando el buzón…</source>
         <translation>Recovering the mailbox…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="789" />
+        <location filename="../app/ui/page_sources.py" line="816" />
         <source>Recuperación del buzón: puede tardar varios minutos. No cierres la aplicación.</source>
         <translation>Mailbox recovery: it may take several minutes. Do not close the application.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="815" />
+        <location filename="../app/ui/page_sources.py" line="842" />
         <source>Recuperación terminada: {v0}</source>
         <translation>Recovery finished: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="818" />
+        <location filename="../app/ui/page_sources.py" line="845" />
         <source>Recuperación con problemas</source>
         <translation>Recovery with problems</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="827" />
+        <location filename="../app/ui/page_sources.py" line="854" />
         <source>Recuperación fallida: {v0}</source>
         <translation>Recovery failed: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="835" />
+        <location filename="../app/ui/page_sources.py" line="862" />
         <source>Archivos (.zip / .xml)…</source>
         <translation>Files (.zip / .xml)…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="836" />
+        <location filename="../app/ui/page_sources.py" line="863" />
         <source>Carpeta con KDM…</source>
         <translation>Folder with KDMs…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="844" />
+        <location filename="../app/ui/page_sources.py" line="871" />
         <source>Seleccionar KDM (ZIP o XML)</source>
         <translation>Select KDM (ZIP or XML)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="845" />
+        <location filename="../app/ui/page_sources.py" line="872" />
         <source>KDM (*.zip *.xml);;ZIP (*.zip);;XML (*.xml);;Todos (*.*)</source>
         <translation>KDM (*.zip *.xml);;ZIP (*.zip);;XML (*.xml);;All (*.*)</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="849" />
+        <location filename="../app/ui/page_sources.py" line="876" />
         <source>Carpeta que contiene los KDM</source>
         <translation>Folder containing the KDMs</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="856" />
+        <location filename="../app/ui/page_sources.py" line="883" />
         <source>Leyendo {v0} elemento(s)…</source>
         <translation>Reading {v0} item(s)…</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="859" />
+        <location filename="../app/ui/page_sources.py" line="886" />
         <source>Importando KDM… no cierres la aplicación.</source>
         <translation>Importing KDMs… do not close the application.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="873" />
+        <location filename="../app/ui/page_sources.py" line="900" />
         <source>{v0} fichero(s) leídos</source>
         <translation>{v0} file(s) read</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="877" />
+        <location filename="../app/ui/page_sources.py" line="904" />
         <source>{v0} ya estaban</source>
         <translation>{v0} were already there</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="879" />
+        <location filename="../app/ui/page_sources.py" line="906" />
         <source>{v0} con sala</source>
         <translation>{v0} with a screen</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="881" />
+        <location filename="../app/ui/page_sources.py" line="908" />
         <source>{v0} sin sala</source>
         <translation>{v0} without a screen</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="885" />
+        <location filename="../app/ui/page_sources.py" line="912" />
         <source>{v0} no eran KDM</source>
         <translation>{v0} were not KDMs</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="892" />
+        <location filename="../app/ui/page_sources.py" line="922" />
         <source>Importación manual: {v0}</source>
         <translation>Manual import: {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="896" />
+        <location filename="../app/ui/page_sources.py" line="926" />
         <source>Importación con avisos</source>
         <translation>Import with warnings</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="897" />
+        <location filename="../app/ui/page_sources.py" line="927" />
         <source>Algunos ficheros no se pudieron leer:
 
 {v0}</source>
@@ -3343,7 +3424,7 @@ Restart now?</translation>
 {v0}</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_sources.py" line="904" />
+        <location filename="../app/ui/page_sources.py" line="934" />
         <source>Importación manual fallida: {v0}</source>
         <translation>Manual import failed: {v0}</translation>
     </message>
@@ -3530,107 +3611,107 @@ Restart now?</translation>
         <translation>Microsoft 365 · OAuth2</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="64" />
+        <location filename="../app/ui/page_about.py" line="63" />
         <source>CineKey {v0} · Gestor de KDM para cines</source>
         <translation>CineKey {v0} · KDM manager for cinemas</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="70" />
+        <location filename="../app/ui/page_about.py" line="68" />
         <source>Lee los correos que traen las claves (KDM), sabe a qué sala va cada una por su certificado X.509 y la entrega al equipo. Sin nube, sin cuota y sin límite de salas. No sustituye al TMS ni gestiona el contenido: solo las claves.</source>
         <translation>It reads the emails that bring the keys (KDM), knows which screen each one belongs to from its X.509 certificate, and delivers it to the equipment. No cloud, no fee and no screen limit. It does not replace the TMS or handle content: only the keys.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="76" />
+        <location filename="../app/ui/page_about.py" line="74" />
         <source>Qué marcas funcionan, y por qué vía</source>
         <translation>Which brands work, and how</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="78" />
+        <location filename="../app/ui/page_about.py" line="76" />
         <source>&lt;b&gt;Dolby (CAT745)&lt;/b&gt; — directo al equipo (SOAP &lt;i&gt;sendLicense&lt;/i&gt;) con confirmación leyendo el equipo. &lt;b&gt;Probado en sala real.&lt;/b&gt;&lt;br&gt;&lt;b&gt;GDC (SR-1000)&lt;/b&gt; — directo por su protocolo (49153) con un FTP intermedio y confirmación. &lt;b&gt;Probado en sala real.&lt;/b&gt;&lt;br&gt;&lt;b&gt;Barco, Qube, Sony, Christie&lt;/b&gt; — configurados y documentados según sus manuales, pero &lt;b&gt;sin probar en equipo real&lt;/b&gt;. Si tienes uno, el botón «Informar de un equipo que no funciona…» de la ficha de la sala permite añadirlo.</source>
         <translation>&lt;b&gt;Dolby (CAT745)&lt;/b&gt; — direct to the equipment (SOAP &lt;i&gt;sendLicense&lt;/i&gt;) with confirmation read from the equipment. &lt;b&gt;Tested in a real auditorium.&lt;/b&gt;&lt;br&gt;&lt;b&gt;GDC (SR-1000)&lt;/b&gt; — direct through its protocol (49153) with an intermediate FTP and confirmation. &lt;b&gt;Tested in a real auditorium.&lt;/b&gt;&lt;br&gt;&lt;b&gt;Barco, Qube, Sony, Christie&lt;/b&gt; — configured and documented from their manuals, but &lt;b&gt;not tested on real equipment&lt;/b&gt;. If you have one, the «Report an equipment that does not work…» button on the screen form is how to get it added.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="88" />
+        <location filename="../app/ui/page_about.py" line="86" />
         <source>El correo: sin miedo</source>
         <translation>Email: without fear</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="90" />
+        <location filename="../app/ui/page_about.py" line="88" />
         <source>CineKey &lt;b&gt;no necesita tu contraseña personal&lt;/b&gt; ni la cuenta que usas para todo. La forma más segura: el distribuidor sigue mandando las KDM a tu correo de siempre, y ese correo tiene una &lt;b&gt;regla que reenvía a una cuenta aparte&lt;/b&gt; lo que lleve la palabra KDM o un adjunto .xml. CineKey entra solo en esa cuenta nueva.&lt;br&gt;&lt;br&gt;Con OAuth2 no se guarda ninguna contraseña: se pide permiso al servidor y se puede revocar cuando quieras. Y también se puede usar &lt;b&gt;sin correo&lt;/b&gt;, con «Importar manualmente».</source>
         <translation>CineKey &lt;b&gt;does not need your personal password&lt;/b&gt; nor the account you use for everything. The safest way: the distributor keeps sending the KDMs to your usual email, and that email has a &lt;b&gt;rule that forwards to a separate account&lt;/b&gt; anything carrying the word KDM or an .xml attachment. CineKey only signs in to that new account.&lt;br&gt;&lt;br&gt;With OAuth2 no password is stored: permission is requested from the server and can be revoked whenever you like. It can also be used &lt;b&gt;without email&lt;/b&gt;, through «Import manually».</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="99" />
+        <location filename="../app/ui/page_about.py" line="97" />
         <source>&lt;b&gt;Lo que CineKey NO hace con tu correo:&lt;/b&gt; no borra ni mueve nada, no marca los correos como leídos, no lee más de lo necesario para buscar KDM y no manda tu correo ni tu contraseña a ningún sitio. No hay servidor intermedio: todo pasa entre este PC y tu servidor de correo.</source>
         <translation>&lt;b&gt;What CineKey does NOT do with your email:&lt;/b&gt; it deletes or moves nothing, it does not mark emails as read, it reads no more than needed to look for KDMs, and it sends your email or password nowhere. There is no server in between: everything passes between this PC and your mail server.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="106" />
+        <location filename="../app/ui/page_about.py" line="104" />
         <source>¿Y el antivirus?</source>
         <translation>And the antivirus?</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="108" />
+        <location filename="../app/ui/page_about.py" line="106" />
         <source>CineKey es Python empaquetado con PyInstaller, y algunos antivirus dan &lt;b&gt;falsos positivos&lt;/b&gt; con ese formato. Se puede comprobar la suma SHA-256 del fichero, que se publica junto a la descarga.&lt;br&gt;No se instala nada, no se registra nada, no se abre ningún puerto y no queda nada corriendo al cerrar la ventana. Solo se conecta a tu servidor de correo y a los equipos de tu red de sala: sin telemetría y sin servidor del autor.</source>
         <translation>CineKey is Python packaged with PyInstaller, and some antivirus products report &lt;b&gt;false positives&lt;/b&gt; with that format. You can check the file's SHA-256 sum, published next to the download.&lt;br&gt;Nothing is installed, nothing is registered, no port is opened and nothing keeps running when the window is closed. It only connects to your mail server and to the equipment on your auditorium network: no telemetry and no server of the author's.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="117" />
+        <location filename="../app/ui/page_about.py" line="115" />
         <source>Dónde están los datos</source>
         <translation>Where the data is</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="119" />
+        <location filename="../app/ui/page_about.py" line="117" />
         <source>En &lt;b&gt;%APPDATA%\CineKey\data&lt;/b&gt;, no junto al .exe. Copiar o comprimir la carpeta del programa no se lleva la base del cine. Para una copia de seguridad: cerrar CineKey y copiar esa carpeta entera.</source>
         <translation>In &lt;b&gt;%APPDATA%\CineKey\data&lt;/b&gt;, not next to the .exe. Copying or zipping the program folder does not take the cinema's database with it. For a backup: close CineKey and copy that whole folder.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="125" />
+        <location filename="../app/ui/page_about.py" line="123" />
         <source>Licencia y autoría</source>
         <translation>Licence and authorship</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="127" />
+        <location filename="../app/ui/page_about.py" line="125" />
         <source>&lt;b&gt;GPL-3.0&lt;/b&gt;: software libre; se puede usar, copiar y modificar, y cualquier versión derivada debe seguir siendo GPL-3.0 y mantener la autoría. No se permite distribuirlo cerrado ni en versión comercial propietaria.&lt;br&gt;&lt;br&gt;Autor: &lt;b&gt;CineKey authors&lt;/b&gt;. &lt;b&gt;Sin ánimo de lucro&lt;/b&gt;: no se cobra licencia, no hay versión «premium» y no se recogen datos de nadie. La idea es que un cine que no puede pagar esta herramienta la tenga igual.</source>
         <translation>&lt;b&gt;GPL-3.0&lt;/b&gt;: free software; it can be used, copied and modified, and any derived version must stay GPL-3.0 and keep the authorship. Distributing it closed or as a proprietary commercial version is not allowed.&lt;br&gt;&lt;br&gt;Author: &lt;b&gt;CineKey authors&lt;/b&gt;. &lt;b&gt;Non-profit&lt;/b&gt;: no licence fee, no «premium» version and no data collected from anyone. The idea is that a cinema that cannot pay for this tool gets it anyway.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="136" />
+        <location filename="../app/ui/page_about.py" line="134" />
         <source>Si te sirve y quieres que siga creciendo</source>
         <translation>If it helps you and you want it to keep growing</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="138" />
+        <location filename="../app/ui/page_about.py" line="136" />
         <source>El desarrollo se hace en tiempo libre. Lo que más ayuda, y es gratis: &lt;b&gt;contar qué falla&lt;/b&gt; (un informe de diagnóstico de un equipo que no responde permite añadir una marca nueva) y &lt;b&gt;probar en tu cine&lt;/b&gt; si tienes Barco, Qube, Sony o Christie. Lo que &lt;b&gt;no&lt;/b&gt; va a pasar: que CineKey se vuelva de pago, que se cierre el código o que lo que ya existe pase a una versión de pago.</source>
         <translation>Development happens in spare time. What helps most, and is free: &lt;b&gt;reporting what fails&lt;/b&gt; (a diagnostic report from an equipment that does not answer allows a new brand to be added) and &lt;b&gt;testing it in your cinema&lt;/b&gt; if you have Barco, Qube, Sony or Christie. What will &lt;b&gt;not&lt;/b&gt; happen: CineKey becoming paid, the source being closed, or what already exists moving to a paid version.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="145" />
+        <location filename="../app/ui/page_about.py" line="143" />
         <source>Créditos</source>
         <translation>Credits</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="147" />
+        <location filename="../app/ui/page_about.py" line="145" />
         <source>Gracias a &lt;b&gt;Cinema Catcher&lt;/b&gt;, que publicó su trabajo antes y ahorró semanas: su forma de recorrer el flujo completo es la que sigue CineKey.</source>
         <translation>Thanks to &lt;b&gt;Cinema Catcher&lt;/b&gt;, which published its work earlier and saved weeks: the way it walks the whole flow is the one CineKey follows.</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="153" />
+        <location filename="../app/ui/page_about.py" line="151" />
         <source>Abrir la página del proyecto</source>
         <translation>Open the project page</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="154" />
+        <location filename="../app/ui/page_about.py" line="152" />
         <source>Repositorio, descargas y cómo informar de un fallo</source>
         <translation>Repository, downloads and how to report a fault</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="157" />
+        <location filename="../app/ui/page_about.py" line="155" />
         <source>Informar de un problema</source>
         <translation>Report a problem</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_about.py" line="159" />
+        <location filename="../app/ui/page_about.py" line="157" />
         <source>Abre las incidencias del repositorio en GitHub</source>
         <translation>Opens the repository's issues on GitHub</translation>
     </message>

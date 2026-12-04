@@ -13,12 +13,16 @@
 #
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
-"""Tema visual de CineKey (claro estilo escritorio).
+"""Tema visual de CineKey (claro y oscuro).
 
-Todos los colores del tema están en el diccionario PALETTE: cambiándolo
-se cambia la apariencia completa de la aplicación sin tocar el QSS.
-Estilo sobrio de escritorio (gris claro, bordes finos, esquinas poco
-redondeadas, azul solo para lo importante).
+Todos los colores viven en `PALETTES`: cambiando una entrada se cambia la
+apariencia completa sin tocar el QSS. El QSS es el mismo para los dos temas;
+solo cambian los valores que se sustituyen.
+
+· `light`: el tema de escritorio de siempre (gris claro, azul solo para lo
+  importante). Sus valores no se tocan: hay pruebas que comparan colores.
+· `dark`: pensado para cabina con poca luz. Fondos gris pizarra, superficies
+  elevadas, texto de buen contraste y semáforos suaves.
 """
 
 from __future__ import annotations
@@ -28,6 +32,7 @@ import math
 from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import (
     QColor,
+    QGuiApplication,
     QImage,
     QIcon,
     QLinearGradient,
@@ -40,13 +45,15 @@ from PySide6.QtWidgets import QApplication
 
 from app.config import DATA_DIR
 
-# --- paleta del tema --------------------------------------------------------
-PALETTE: dict[str, str] = {
+# --- paletas ----------------------------------------------------------------
+#: Tema claro: los mismos valores de siempre.
+LIGHT: dict[str, str] = {
     # superficies
     "bg": "#f4f5f7",           # fondo principal
     "bgDeep": "#ffffff",       # tablas, campos, barra lateral
     "surface": "#ffffff",      # tarjetas, cabeceras, menús
     "surfaceAlt": "#eceef1",   # botones y estados hover
+    "surfaceHover": "#f6f8fa",  # tarjeta bajo el ratón
     "rowAlt": "#f6f8fa",       # filas alternas de tabla
     # líneas
     "border": "#d0d7de",       # bordes
@@ -82,17 +89,107 @@ PALETTE: dict[str, str] = {
     "infoBg": "#ddf4ff",
     "infoBorder": "#0969da",
     "infoText": "#0550ae",
+    "purple": "#8250df",
+    "teal": "#0e7490",
     # barras de desplazamiento
     "scroll": "#eaecef",
     "scrollHover": "#c9d1d9",
 }
 
+#: Tema oscuro de cabina (gris pizarra, contraste cómodo de noche).
+DARK: dict[str, str] = {
+    # superficies
+    "bg": "#1c2128",
+    "bgDeep": "#161b22",
+    "surface": "#22272e",
+    "surfaceAlt": "#2d333b",
+    "surfaceHover": "#262d36",
+    "rowAlt": "#1e242c",
+    # líneas
+    "border": "#3d444d",
+    "borderSoft": "#2b323a",
+    "inputHoverBorder": "#5a6572",
+    "indicatorBorder": "#6e7781",
+    # texto
+    "text": "#e6edf3",
+    "textDim": "#adbac7",
+    "textMuted": "#7d8590",
+    # acento
+    "accent": "#58a6ff",
+    "accentHover": "#79b8ff",
+    "accentDark": "#388bfd",
+    "accentSoft": "#1f2f45",
+    "onAccent": "#0d1117",
+    "selection": "#1f3b5c",
+    "selectionText": "#e6edf3",
+    # botones
+    "btnHover": "#353c44",
+    "btnHoverBorder": "#505a66",
+    "primaryDisabledBg": "#26364a",
+    "primaryDisabledText": "#7d8590",
+    "errHover": "#ff9a9c",
+    "errPressed": "#d95f63",
+    # estados (semáforos suaves, no fluorescentes)
+    "ok": "#56d364",
+    "err": "#f2777a",
+    "warn": "#d29922",
+    "warnBg": "#3a2d0a",
+    "warnBorder": "#9e6a03",
+    "warnText": "#f0c674",
+    "infoBg": "#17293b",
+    "infoBorder": "#1f6feb",
+    "infoText": "#9ecbff",
+    "purple": "#bc8cff",
+    "teal": "#39c5cf",
+    # barras de desplazamiento
+    "scroll": "#2d333b",
+    "scrollHover": "#444c56",
+}
 
-def _check_png() -> str:
+PALETTES: dict[str, dict[str, str]] = {"light": LIGHT, "dark": DARK}
+
+#: Compatibilidad: el tema claro es la referencia histórica.
+PALETTE: dict[str, str] = LIGHT
+
+_active: str = "light"
+
+
+def palette() -> dict[str, str]:
+    """Colores del tema activo (para lo que se pinta a mano)."""
+    return PALETTES[_active]
+
+
+def color(key: str) -> str:
+    """Un color del tema activo por su nombre."""
+    return PALETTES[_active].get(key, LIGHT.get(key, "#000000"))
+
+
+def current_mode() -> str:
+    """`light` o `dark` (nunca `auto`: eso se resuelve al aplicar)."""
+    return _active
+
+
+def resolve_mode(mode: str) -> str:
+    """`auto` → lo que diga el sistema; si no lo sabe, claro."""
+    if mode not in ("auto", "light", "dark"):
+        return "light"
+    if mode != "auto":
+        return mode
+    try:
+        scheme = QGuiApplication.styleHints().colorScheme()
+        if scheme == Qt.ColorScheme.Dark:
+            return "dark"
+    except Exception:  # noqa: BLE001 - Qt antiguo o plataforma rara
+        pass
+    return "light"
+
+
+def _check_png(check_color: str) -> str:
     """Genera (una vez) el marcadito de los CheckBox y devuelve su ruta."""
     assets = DATA_DIR / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    path = assets / "check.png"
+    name = "check_" + check_color.strip("#").lower() + ".png"
+    path = assets / name
     if not path.exists():
         img = QImage(16, 16, QImage.Format.Format_ARGB32)
         img.fill(Qt.GlobalColor.transparent)
@@ -100,7 +197,7 @@ def _check_png() -> str:
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         painter.setPen(
             QPen(
-                QColor("#ffffff"),
+                QColor(check_color),
                 2.4,
                 Qt.PenStyle.SolidLine,
                 Qt.PenCapStyle.RoundCap,
@@ -130,8 +227,11 @@ QSS_TEMPLATE = """
 
 QMainWindow, QWidget#root { background: ${bg}; }
 
-/* --- Barra lateral --- */
-QWidget#sidebar { background: ${bgDeep}; border-right: 1px solid ${border}; }
+/* ===================== Barra lateral ===================== */
+QWidget#sidebar, QFrame#sidebar {
+    background: ${bgDeep};
+    border-right: 1px solid ${border};
+}
 QLabel#appTitle {
     font-size: 17px; font-weight: 700; color: ${text};
     padding: 6px 10px 0 14px;
@@ -141,8 +241,8 @@ QLabel#appSubtitle { font-size: 11px; color: ${textMuted}; padding: 2px 10px 12p
 QPushButton#nav {
     background: transparent; color: ${textDim};
     border: none; border-left: 3px solid transparent;
-    border-radius: 4px;
-    text-align: left; padding: 7px 10px; margin: 1px 8px;
+    border-radius: 5px;
+    text-align: left; padding: 8px 10px 8px 9px; margin: 1px 8px;
     font-size: 13px;
 }
 QPushButton#nav:hover { background: ${surfaceAlt}; color: ${text}; }
@@ -151,38 +251,85 @@ QPushButton#nav:checked {
     border-left: 3px solid ${accent};
     font-weight: 600;
 }
+QPushButton#nav:focus { outline: none; }
+/* Separador fino antes de «Primeros pasos». */
+QFrame#navSep { background: ${borderSoft}; border: none; }
 
-/* --- Cabecera de página --- */
+/* ===================== Cabecera de página ===================== */
 QLabel#pageTitle { font-size: 16px; font-weight: 700; color: ${text}; }
 QLabel#pageHint { font-size: 12px; color: ${textDim}; }
+QLabel#reviewStatus { font-size: 12px; color: ${textDim}; padding: 1px 2px; }
+QLabel#reviewStatus[state="ok"]   { color: ${ok}; }
+QLabel#reviewStatus[state="busy"] { color: ${accent}; }
+QLabel#reviewStatus[state="idle"] { color: ${warn}; }
 QLabel#expiryBanner {
     background: ${warnBg}; color: ${warnText};
     border: 1px solid ${warnBorder}; border-left: 4px solid ${warn};
-    border-radius: 4px; padding: 8px 12px; font-size: 13px; font-weight: 600;
+    border-radius: 5px; padding: 8px 12px; font-size: 13px; font-weight: 600;
 }
 
-/* --- Aviso: la entrega está apagada (no parecer rota) --- */
+/* Aviso: la entrega está apagada (no parecer rota) */
 QFrame#notice {
     background: ${infoBg}; border: 1px solid ${infoBorder};
-    border-left: 4px solid ${accent}; border-radius: 4px;
+    border-left: 4px solid ${accent}; border-radius: 5px;
 }
 QLabel#noticeText {
     color: ${infoText}; font-size: 13px; font-weight: 600;
     background: transparent; border: none;
 }
 
-/* --- Tarjetas --- */
+/* ===================== Tarjetas ===================== */
 QFrame#card {
     background: ${surface}; border: 1px solid ${border};
-    border-radius: 6px;
+    border-radius: 7px;
 }
 QLabel#cardValue { font-size: 20px; font-weight: 700; color: ${text}; }
 QLabel#cardLabel { font-size: 12px; color: ${textDim}; }
+QLabel#cardHint { font-size: 11px; color: ${textMuted}; }
+QLabel#sectionTitle { font-size: 14px; font-weight: 700; color: ${text}; }
+QLabel#aboutTitle { font-size: 17pt; font-weight: 700; color: ${text}; }
+QLabel#aboutSection { font-size: 13pt; font-weight: 700; color: ${text}; margin-top: 10px; }
+QLabel#aboutText { color: ${textDim}; }
 
-/* --- Botones --- */
+/* Tarjetas KPI: toda la tarjeta es un botón. */
+QFrame#kpiCard {
+    background: ${surface}; border: 1px solid ${border};
+    border-radius: 7px;
+}
+QFrame#kpiCard:hover { border-color: ${accent}; background: ${surfaceHover}; }
+QLabel#cardValue[tone="accent"] { color: ${accent}; }
+QLabel#cardValue[tone="warn"]   { color: ${warn}; }
+QLabel#cardValue[tone="ok"]     { color: ${ok}; }
+QLabel#cardValue[tone="err"]    { color: ${err}; }
+QLabel#cardValue[tone="purple"] { color: ${purple}; }
+QLabel#cardValue[tone="teal"]   { color: ${teal}; }
+QFrame#kpiBar[tone="accent"] { background: ${accent}; border: none; border-radius: 2px; }
+QFrame#kpiBar[tone="warn"]   { background: ${warn}; border: none; border-radius: 2px; }
+QFrame#kpiBar[tone="ok"]     { background: ${ok}; border: none; border-radius: 2px; }
+QFrame#kpiBar[tone="err"]    { background: ${err}; border: none; border-radius: 2px; }
+QFrame#kpiBar[tone="purple"] { background: ${purple}; border: none; border-radius: 2px; }
+QFrame#kpiBar[tone="teal"]   { background: ${teal}; border: none; border-radius: 2px; }
+
+/* ===================== Últimos eventos ===================== */
+QFrame#eventRow {
+    background: transparent; border: none;
+    border-bottom: 1px solid ${borderSoft};
+}
+QFrame#eventRow:hover { background: ${rowAlt}; }
+QLabel#eventTime {
+    color: ${textMuted}; font-family: "Consolas", "Courier New", monospace;
+    font-size: 11px;
+}
+QLabel#eventLevel { font-size: 11px; font-weight: 700; }
+QLabel#eventLevel[level="error"] { color: ${err}; }
+QLabel#eventLevel[level="warn"]  { color: ${warn}; }
+QLabel#eventLevel[level="info"]  { color: ${textMuted}; }
+QLabel#eventMsg { color: ${text}; font-size: 12px; }
+
+/* ===================== Botones ===================== */
 QPushButton {
     background: ${surfaceAlt}; color: ${text};
-    border: 1px solid ${border}; border-radius: 4px;
+    border: 1px solid ${border}; border-radius: 5px;
     padding: 5px 13px; min-height: 16px;
 }
 QPushButton:hover { background: ${btnHover}; border-color: ${btnHoverBorder}; }
@@ -205,11 +352,19 @@ QPushButton#danger {
 }
 QPushButton#danger:hover { background: ${errHover}; border-color: ${errHover}; }
 QPushButton#danger:pressed { background: ${errPressed}; border-color: ${errPressed}; }
+QPushButton#ghost {
+    background: transparent; border: 1px solid transparent;
+    color: ${textDim}; padding: 3px 8px; font-size: 12px; min-height: 14px;
+}
+QPushButton#ghost:hover {
+    background: ${surfaceAlt}; border-color: ${border}; color: ${text};
+}
+QPushButton#ghost:disabled { color: ${textMuted}; background: transparent; }
 
-/* --- Tablas --- */
+/* ===================== Tablas ===================== */
 QTableWidget, QTableView {
     background: ${bgDeep}; alternate-background-color: ${rowAlt};
-    border: 1px solid ${border}; border-radius: 5px;
+    border: 1px solid ${border}; border-radius: 6px;
     gridline-color: ${borderSoft};
     selection-background-color: ${selection}; selection-color: ${selectionText};
 }
@@ -226,9 +381,9 @@ QTableCornerButton::section {
     border-right: 1px solid ${border}; border-bottom: 1px solid ${border};
 }
 
-/* --- Formularios --- */
+/* ===================== Formularios ===================== */
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit, QTextEdit {
-    background: ${bgDeep}; border: 1px solid ${border}; border-radius: 4px;
+    background: ${bgDeep}; border: 1px solid ${border}; border-radius: 5px;
     padding: 5px 9px; color: ${text};
     selection-background-color: ${accent}; selection-color: ${onAccent};
 }
@@ -249,7 +404,7 @@ QComboBox QAbstractItemView {
     outline: none; padding: 2px;
 }
 
-/* --- Casillas y botones de opción --- */
+/* ===================== Casillas y botones de opción ===================== */
 QCheckBox, QRadioButton { color: ${text}; spacing: 8px; }
 QCheckBox:disabled, QRadioButton:disabled { color: ${textMuted}; }
 QCheckBox::indicator, QRadioButton::indicator {
@@ -269,10 +424,10 @@ QCheckBox::indicator:disabled { background: ${surfaceAlt}; border-color: ${borde
 QRadioButton::indicator { border-radius: 9px; }
 QRadioButton::indicator:checked { background: ${bgDeep}; border: 4px solid ${accent}; }
 
-/* --- Cajas agrupadas --- */
+/* ===================== Cajas agrupadas ===================== */
 QGroupBox {
-    border: 1px solid ${border}; border-radius: 5px;
-    margin-top: 12px; padding-top: 14px; padding-bottom: 4px;
+    border: 1px solid ${border}; border-radius: 6px;
+    margin-top: 14px; padding-top: 16px; padding-bottom: 6px;
     font-weight: 600; color: ${text};
 }
 QGroupBox::title {
@@ -280,16 +435,16 @@ QGroupBox::title {
     color: ${textDim};
 }
 
-/* --- Pestañas --- */
+/* ===================== Pestañas ===================== */
 QTabWidget::pane {
-    border: 1px solid ${border}; border-radius: 5px;
+    border: 1px solid ${border}; border-radius: 6px;
     background: ${bg}; top: -1px;
 }
 QTabBar::tab {
     background: ${surfaceAlt}; color: ${textDim};
     padding: 7px 16px; margin-right: 2px;
     border: 1px solid ${border}; border-bottom: none;
-    border-top-left-radius: 4px; border-top-right-radius: 4px;
+    border-top-left-radius: 5px; border-top-right-radius: 5px;
 }
 QTabBar::tab:selected {
     background: ${accent}; border-color: ${accent};
@@ -297,7 +452,7 @@ QTabBar::tab:selected {
 }
 QTabBar::tab:hover:!selected { background: ${btnHover}; color: ${text}; }
 
-/* --- Barras de desplazamiento --- */
+/* ===================== Barras de desplazamiento ===================== */
 QScrollBar:vertical { background: ${bg}; width: 12px; border-radius: 6px; }
 QScrollBar::handle:vertical {
     background: ${scroll}; border-radius: 6px; min-height: 30px;
@@ -314,15 +469,15 @@ QScrollBar::add-line, QScrollBar::sub-line {
 QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
 QScrollBar::corner { background: transparent; }
 
-/* --- Estados --- */
+/* ===================== Estados ===================== */
 QLabel#statusOk { color: ${ok}; font-weight: 600; }
 QLabel#statusErr { color: ${err}; font-weight: 600; }
 QLabel#statusWarn { color: ${warn}; font-weight: 600; }
 QLabel#muted { color: ${textDim}; }
 
-/* --- Superficies auxiliares --- */
+/* ===================== Superficies auxiliares ===================== */
 QScrollArea { border: none; background: transparent; }
-QSplitter::handle { background: ${border}; }
+QSplitter::handle { background: ${border}; width: 1px; height: 1px; }
 QDialog { background: ${bg}; }
 QMessageBox { background: ${surface}; }
 QStatusBar { background: ${bgDeep}; color: ${textDim}; border-top: 1px solid ${border}; }
@@ -334,7 +489,7 @@ QMenuBar { background: ${bgDeep}; color: ${text}; }
 QMenuBar::item:selected { background: ${surfaceAlt}; }
 QMenu {
     background: ${surface}; color: ${text};
-    border: 1px solid ${border}; border-radius: 5px; padding: 4px;
+    border: 1px solid ${border}; border-radius: 6px; padding: 4px;
 }
 QMenu::item {
     padding: 6px 24px 6px 14px; border-radius: 4px; margin: 1px 3px;
@@ -350,50 +505,55 @@ QToolTip {
 """
 
 
-def _build_qss() -> str:
-    c = dict(PALETTE)
-    c["check"] = _check_png()
-    return _render(c)
+def _build_qss(c: dict[str, str]) -> str:
+    values = dict(c)
+    values["check"] = _check_png(c["onAccent"])
+    return _render(values)
 
 
-def apply_theme(app: QApplication) -> None:
-    app.setStyle("Fusion")
-    palette = QPalette()
-    palette.setColor(QPalette.ColorRole.Window, QColor(PALETTE["bg"]))
-    palette.setColor(QPalette.ColorRole.WindowText, QColor(PALETTE["text"]))
-    palette.setColor(QPalette.ColorRole.Base, QColor(PALETTE["bgDeep"]))
-    palette.setColor(QPalette.ColorRole.AlternateBase, QColor(PALETTE["rowAlt"]))
-    palette.setColor(QPalette.ColorRole.Text, QColor(PALETTE["text"]))
-    palette.setColor(QPalette.ColorRole.Button, QColor(PALETTE["surfaceAlt"]))
-    palette.setColor(QPalette.ColorRole.ButtonText, QColor(PALETTE["text"]))
-    palette.setColor(QPalette.ColorRole.Highlight, QColor(PALETTE["accent"]))
-    palette.setColor(QPalette.ColorRole.HighlightedText, QColor(PALETTE["onAccent"]))
-    palette.setColor(QPalette.ColorRole.ToolTipBase, QColor(PALETTE["surface"]))
-    palette.setColor(QPalette.ColorRole.ToolTipText, QColor(PALETTE["text"]))
-    palette.setColor(QPalette.ColorRole.PlaceholderText, QColor(PALETTE["textMuted"]))
-    palette.setColor(QPalette.ColorRole.Link, QColor(PALETTE["accent"]))
-    palette.setColor(QPalette.ColorRole.Mid, QColor(PALETTE["border"]))
-    palette.setColor(QPalette.ColorRole.Dark, QColor(PALETTE["btnHoverBorder"]))
+def _build_palette(c: dict[str, str]) -> QPalette:
+    palette_ = QPalette()
+    palette_.setColor(QPalette.ColorRole.Window, QColor(c["bg"]))
+    palette_.setColor(QPalette.ColorRole.WindowText, QColor(c["text"]))
+    palette_.setColor(QPalette.ColorRole.Base, QColor(c["bgDeep"]))
+    palette_.setColor(QPalette.ColorRole.AlternateBase, QColor(c["rowAlt"]))
+    palette_.setColor(QPalette.ColorRole.Text, QColor(c["text"]))
+    palette_.setColor(QPalette.ColorRole.Button, QColor(c["surfaceAlt"]))
+    palette_.setColor(QPalette.ColorRole.ButtonText, QColor(c["text"]))
+    palette_.setColor(QPalette.ColorRole.Highlight, QColor(c["accent"]))
+    palette_.setColor(QPalette.ColorRole.HighlightedText, QColor(c["onAccent"]))
+    palette_.setColor(QPalette.ColorRole.ToolTipBase, QColor(c["surface"]))
+    palette_.setColor(QPalette.ColorRole.ToolTipText, QColor(c["text"]))
+    palette_.setColor(QPalette.ColorRole.PlaceholderText, QColor(c["textMuted"]))
+    palette_.setColor(QPalette.ColorRole.Link, QColor(c["accent"]))
+    palette_.setColor(QPalette.ColorRole.Mid, QColor(c["border"]))
+    palette_.setColor(QPalette.ColorRole.Dark, QColor(c["btnHoverBorder"]))
     # Estados deshabilitados
-    palette.setColor(
-        QPalette.ColorGroup.Disabled, QPalette.ColorRole.WindowText,
-        QColor(PALETTE["textMuted"]),
-    )
-    palette.setColor(
-        QPalette.ColorGroup.Disabled, QPalette.ColorRole.Text,
-        QColor(PALETTE["textMuted"]),
-    )
-    palette.setColor(
-        QPalette.ColorGroup.Disabled, QPalette.ColorRole.ButtonText,
-        QColor(PALETTE["textMuted"]),
-    )
-    app.setPalette(palette)
-    app.setStyleSheet(_build_qss())
+    for role in (
+        QPalette.ColorRole.WindowText,
+        QPalette.ColorRole.Text,
+        QPalette.ColorRole.ButtonText,
+    ):
+        palette_.setColor(
+            QPalette.ColorGroup.Disabled, role, QColor(c["textMuted"])
+        )
+    return palette_
+
+
+def apply_theme(app: QApplication, mode: str = "light") -> None:
+    """Aplica el tema indicado (`light`, `dark` o `auto`)."""
+    global _active
+    _active = resolve_mode(mode)
+    c = PALETTES[_active]
+    app.setStyle("Fusion")
+    app.setPalette(_build_palette(c))
+    app.setStyleSheet(_build_qss(c))
 
 
 def app_icon(size: int = 256) -> QIcon:
     """Icono de CineKey: cuadrado redondeado azul con una llave blanca."""
 
+    c = palette()
     source = QPixmap(size, size)
     source.fill(Qt.GlobalColor.transparent)
     painter = QPainter(source)
@@ -402,8 +562,8 @@ def app_icon(size: int = 256) -> QIcon:
     margin = size * 0.06
     rect = QRectF(margin, margin, size - 2 * margin, size - 2 * margin)
     gradient = QLinearGradient(rect.topLeft(), rect.bottomRight())
-    gradient.setColorAt(0.0, QColor(PALETTE["accentHover"]))
-    gradient.setColorAt(1.0, QColor(PALETTE["accentDark"]))
+    gradient.setColorAt(0.0, QColor(c["accentHover"]))
+    gradient.setColorAt(1.0, QColor(c["accentDark"]))
     painter.setPen(Qt.PenStyle.NoPen)
     painter.setBrush(gradient)
     painter.drawRoundedRect(rect, size * 0.22, size * 0.22)

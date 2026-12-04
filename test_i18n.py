@@ -74,7 +74,7 @@ def main() -> int:
     from app.ui.page_logs import LEVEL_LABELS          # noqa: PLC0415
     from app.ui.main_window import NAV                 # noqa: PLC0415
     check(problems, "LEVEL_LABELS en", LEVEL_LABELS["info"], "Info")
-    check(problems, "NAV en", NAV[0][1], "●  Home")
+    check(problems, "NAV en", NAV[0][1], "Home")
 
     print("apply() con español quita el traductor:")
     s.set("language", "es")

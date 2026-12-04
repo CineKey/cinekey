@@ -41,8 +41,10 @@ from PySide6.QtWidgets import (
 
 from app.config import APP_DIR, encrypt, decrypt
 from app.core import alerts
+from app import VERSION
 from app.i18n import restart_args
 from app.ui import worker
+from app.ui.theme import color as theme_color
 from app.i18n import tr
 
 
@@ -75,8 +77,28 @@ class SettingsPage(QWidget):
         self.language.setToolTip(
             tr("El idioma de la interfaz. «Auto» usa el del sistema operativo.")
         )
+        self.language.setMaximumWidth(240)
         f0.addRow(tr("Idioma de la aplicación"), self.language)
         layout.addWidget(g0)
+
+        # --- aspecto (se aplica al momento, sin reiniciar) ---
+        g0b = QGroupBox(tr("Aspecto"))
+        f0b = QFormLayout(g0b)
+        self.theme = QComboBox()
+        self.theme.addItem(tr("Claro"), "light")
+        self.theme.addItem(tr("Oscuro"), "dark")
+        self.theme.addItem(tr("Auto (sistema)"), "auto")
+        self.theme.setToolTip(
+            tr("«Claro» para oficina; «Oscuro», para cabina con poca luz. "
+            "«Auto» sigue el modo de Windows.")
+        )
+        self.theme.currentIndexChanged.connect(self._theme_changed)
+        self.theme.setMaximumWidth(180)
+        f0b.addRow(tr("Tema de la interfaz"), self.theme)
+        note_theme = QLabel(tr("El cambio se aplica al momento."))
+        note_theme.setObjectName("muted")
+        f0b.addRow("", note_theme)
+        layout.addWidget(g0b)
 
         # --- sondeo ---
         g1 = QGroupBox(tr("Revisión del correo"))
@@ -100,7 +122,7 @@ class SettingsPage(QWidget):
         )
         self.auto_deliver.setToolTip(
             tr("Tras cada revisión se entregan solos los KDM que ya están casados "
-            "con su sala. Si está apagado, se entregan con «⚡ Entregar pendientes».")
+            "con su sala. Si está apagado, se entregan con «Entregar pendientes».")
         )
         self.auto_retry = QCheckBox(
             tr("Reintentar solas las entregas fallidas (espera creciente)")
@@ -125,6 +147,15 @@ class SettingsPage(QWidget):
         f1.addRow("", self.auto_deliver)
         f1.addRow("", self.auto_retry)
         f1.addRow(tr("Reintentos por revisión"), self.retry_per_run)
+        # Campos cortos: no se estiran hasta el borde derecho de la ventana.
+        for field, width in (
+            (self.interval, 130),
+            (self.lookback, 130),
+            (self.scan_latest, 150),
+            (self.retry_per_run, 150),
+        ):
+            field.setMaximumWidth(width)
+            field.setMinimumWidth(min(width, 100))
         layout.addWidget(g1)
 
         # --- avisos ---
@@ -134,6 +165,7 @@ class SettingsPage(QWidget):
         self.smtp_host.setPlaceholderText(tr("smtp.ejemplo.com"))
         self.smtp_port = QSpinBox()
         self.smtp_port.setRange(1, 65535)
+        self.smtp_port.setMaximumWidth(110)
         self.smtp_ssl = QCheckBox(tr("Usar TLS explícito (STARTTLS)"))
         self.smtp_user = QLineEdit()
         self.smtp_pass = QLineEdit()
@@ -164,6 +196,7 @@ class SettingsPage(QWidget):
         self.alert_days = QSpinBox()
         self.alert_days.setRange(1, 14)
         self.alert_days.setSuffix(tr(" días"))
+        self.alert_days.setMaximumWidth(130)
         self.alert_days.setToolTip(
             tr("Con cuánta antelación avisa de la caducidad "
             "(Cinema Catcher usa 2 días).")
@@ -210,6 +243,7 @@ class SettingsPage(QWidget):
         self.purge_days = QSpinBox()
         self.purge_days.setRange(7, 3650)
         self.purge_days.setSuffix(tr(" días"))
+        self.purge_days.setMaximumWidth(150)
         f3.addRow(tr("Conservar el registro de actividad durante"), self.purge_days)
         note = QLabel(
             tr("La purga se ejecuta automáticamente en cada revisión: borra los avisos "
@@ -226,13 +260,13 @@ class SettingsPage(QWidget):
         f4.setContentsMargins(12, 14, 12, 12)
         f4.setSpacing(4)
         about = QLabel(
-            tr("<b>CineKey</b> — Gestor de KDM para cines · v0.3<br>"
+            tr("<b>CineKey</b> — Gestor de KDM para cines · v{v0}<br>"
             "Software libre publicado bajo licencia <b>GPL-3.0</b>: puedes "
             "usarlo, copiarlo y modificarlo; cualquier versión derivada debe "
             "seguir siendo GPL-3.0. No se permite distribuirlo cerrado ni en "
             "versión comercial propietaria.<br>"
             "Sin límite de salas, sin servidores ni nube: los datos viven en "
-            "<code>data/</code> de esta carpeta.")
+            "<code>data/</code> de esta carpeta.").format(v0=VERSION)
         )
         about.setWordWrap(True)
         about.setObjectName("muted")
@@ -274,6 +308,13 @@ class SettingsPage(QWidget):
         lang = str(s.get("language", "auto") or "auto")
         idx = self.language.findData(lang)
         self.language.setCurrentIndex(idx if idx >= 0 else 0)
+        mode = str(s.get("theme", "light") or "light")
+        self.theme.blockSignals(True)
+        try:
+            idx = self.theme.findData(mode)
+            self.theme.setCurrentIndex(idx if idx >= 0 else 0)
+        finally:
+            self.theme.blockSignals(False)
 
     def refresh(self) -> None:
         self.load_values()
@@ -303,12 +344,30 @@ class SettingsPage(QWidget):
         new_lang = str(self.language.currentData())
         old_lang = str(s.get("language", "auto") or "auto")
         s.set("language", new_lang)
+        s.set("theme", str(self.theme.currentData() or "light"))
+        s.set("theme_choice_made", True)
         s.save()
         self.window.apply_schedule()
         self.window.db.log(tr("Ajustes guardados"))
         self.window.say(tr("Ajustes guardados"))
         if new_lang != old_lang:
             self._restart_for_language()
+
+    def _theme_changed(self, _index: int = 0) -> None:
+        """Guarda y aplica el tema en el acto (sin reiniciar)."""
+        mode = str(self.theme.currentData() or "light")
+        s = self.settings
+        if str(s.get("theme", "light")) == mode and s.get("theme_choice_made", False):
+            return
+        s.set("theme", mode)
+        s.set("theme_choice_made", True)
+        try:
+            s.save()
+        except OSError:
+            pass
+        self.window.apply_theme_change()
+        self.window.refresh_current()
+        self.window.say(tr("Tema de la interfaz cambiado"))
 
     def _restart_for_language(self) -> None:
         """El idioma se aplica al arrancar (los widgets ya están construidos):
@@ -415,5 +474,9 @@ class SettingsPage(QWidget):
 
     def _set_status(self, text: str, ok: bool = False, error: bool = False) -> None:
         self.smtp_status.setText(text)
-        color = "#1a7f37" if ok else ("#cf222e" if error else "#57606a")
+        color = (
+            theme_color("ok") if ok
+            else theme_color("err") if error
+            else theme_color("textDim")
+        )
         self.smtp_status.setStyleSheet(f"color: {color}; font-weight: 600;")

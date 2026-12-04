@@ -20,8 +20,9 @@ from __future__ import annotations
 import threading
 from datetime import datetime
 
-from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import QSize, Qt, QTimer
 from PySide6.QtWidgets import (
+    QApplication,
     QButtonGroup,
     QFrame,
     QHBoxLayout,
@@ -36,7 +37,7 @@ from PySide6.QtWidgets import (
 from app.config import Settings
 from app.core import alerts, delivery, fetcher, maintenance
 from app.db import Database
-from app.ui import worker
+from app.ui import icons, worker
 from app.ui.page_about import VERSION, AboutPage
 from app.ui.page_dashboard import DashboardPage
 from app.ui.page_kdms import KdmsPage
@@ -44,17 +45,20 @@ from app.ui.page_logs import LogsPage
 from app.ui.page_screens import ScreensPage
 from app.ui.page_settings import SettingsPage
 from app.ui.page_sources import SourcesPage
-from app.ui.theme import app_icon
+from app.ui.theme import app_icon, apply_theme
+from app.ui.widgets import ElidedLabel
 from app.i18n import tr
 
 NAV = [
-    ("dashboard", tr("●  Inicio"), tr("Resumen del sistema")),
-    ("sources", tr("✉  Fuentes"), tr("Correo y carpetas que reciben los KDM")),
-    ("screens", tr("▤  Salas"), tr("Salas, equipos y certificados")),
-    ("kdms", tr("🔑  KDMs"), tr("Mensajes de clave recibidos y entregados")),
-    ("settings", tr("⚙  Ajustes"), tr("Avisos, retención y notificaciones")),
-    ("logs", tr("☰  Registro"), tr("Historial de eventos y errores")),
-    ("about", tr("ⓘ  Acerca de"), tr("Qué es CineKey, licencia y cómo colaborar")),
+    # En Inicio el hueco de la derecha lo ocupa el indicador de la revisión
+    # automática (ver `update_review_status`), no un texto fijo.
+    ("dashboard", tr("Inicio"), ""),
+    ("sources", tr("Fuentes"), tr("Correo y carpetas que reciben los KDM")),
+    ("screens", tr("Salas"), tr("Salas, equipos y certificados")),
+    ("kdms", tr("KDMs"), tr("Mensajes de clave recibidos y entregados")),
+    ("settings", tr("Ajustes"), tr("Avisos, retención y notificaciones")),
+    ("logs", tr("Registro"), tr("Historial de eventos y errores")),
+    ("about", tr("Acerca de"), tr("Qué es CineKey, licencia y cómo colaborar")),
 ]
 
 
@@ -68,6 +72,9 @@ class MainWindow(QMainWindow):
         self.settings = settings
         self.setWindowTitle(tr("CineKey — Gestor de KDM para cines"))
         self.setWindowIcon(app_icon())
+        # Los tooltips de los botones deshabilitados (p. ej. «Entregar» sin
+        # selección) también se ven: son los que explican qué falta.
+        self.setAttribute(Qt.WidgetAttribute.WA_AlwaysShowToolTips, True)
         self.resize(1240, 780)
 
         root = QWidget()
@@ -80,7 +87,7 @@ class MainWindow(QMainWindow):
         # --- barra lateral ---
         sidebar = QFrame()
         sidebar.setObjectName("sidebar")
-        sidebar.setFixedWidth(214)
+        sidebar.setFixedWidth(220)
         side_layout = QVBoxLayout(sidebar)
         side_layout.setContentsMargins(0, 16, 0, 16)
         side_layout.setSpacing(2)
@@ -101,15 +108,27 @@ class MainWindow(QMainWindow):
             btn.setObjectName("nav")
             btn.setCheckable(True)
             btn.setCursor(Qt.CursorShape.PointingHandCursor)
-            btn.setMinimumHeight(32)
+            btn.setMinimumHeight(34)
+            btn.setIcon(icons.nav_icon(key))
+            btn.setIconSize(QSize(18, 18))
             self.nav_group.addButton(btn)
             self.nav_buttons[key] = btn
             side_layout.addWidget(btn)
 
+        sep = QFrame()
+        sep.setObjectName("navSep")
+        sep.setFixedHeight(1)
+        side_layout.addSpacing(6)
+        side_layout.addWidget(sep)
+        side_layout.addSpacing(4)
+
         # --- asistente de primeros pasos ---
-        self.btn_onboarding = QPushButton(tr("?  Primeros pasos"))
+        self.btn_onboarding = QPushButton(tr("Primeros pasos"))
         self.btn_onboarding.setObjectName("nav")
         self.btn_onboarding.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_onboarding.setMinimumHeight(34)
+        self.btn_onboarding.setIcon(icons.nav_icon("onboarding"))
+        self.btn_onboarding.setIconSize(QSize(18, 18))
         self.btn_onboarding.setToolTip(
             tr("Asistente: fuente, sala, certificado y entrega, paso a paso.")
         )
@@ -132,10 +151,18 @@ class MainWindow(QMainWindow):
         header.setSpacing(10)
         self.page_title = QLabel(tr("Inicio"))
         self.page_title.setObjectName("pageTitle")
-        self.page_hint = QLabel("")
+        # El subtítulo se recorta con «…» y guarda el texto entero en el
+        # tooltip: así nunca empuja el borde derecho ni se sale de la ventana.
+        self.page_hint = ElidedLabel("")
         self.page_hint.setObjectName("pageHint")
-        header.addWidget(self.page_title, 1)
-        header.addWidget(self.page_hint)
+        self.review_status = QLabel("")
+        self.review_status.setObjectName("reviewStatus")
+        self.review_status.setToolTip(
+            tr("Estado de la revisión automática del correo")
+        )
+        header.addWidget(self.page_title)
+        header.addWidget(self.page_hint, 1)
+        header.addWidget(self.review_status)
         content_layout.addLayout(header)
 
         self.stack = QStackedWidget()
@@ -278,6 +305,7 @@ class MainWindow(QMainWindow):
         if self._maintenance_running:
             return
         self._maintenance_running = True
+        self._refresh_review_status()
         db, settings = self.db, self.settings
 
         def job(progress):
@@ -317,6 +345,16 @@ class MainWindow(QMainWindow):
 
         def done(result) -> None:
             self._maintenance_running = False
+            # Se recuerda la última revisión completada para el indicador de
+            # Inicio (se muestra en hora local, sin segundos).
+            self.settings.set(
+                "last_check_at", datetime.now().isoformat(timespec="seconds")
+            )
+            try:
+                self.settings.save()
+            except OSError:
+                pass
+            self._refresh_review_status()
             summaries, stats = result
             stored = sum(s.stored for s in summaries)
             source_errors = [s for s in summaries if not s.ok]
@@ -359,6 +397,7 @@ class MainWindow(QMainWindow):
 
         def failed(message: str) -> None:
             self._maintenance_running = False
+            self._refresh_review_status()
             self.db.log(tr("Revisión automática fallida: {v0}").format(v0=message), "error")
             self.say(tr("Revisión automática fallida: {v0}").format(v0=message))
 
@@ -374,7 +413,68 @@ class MainWindow(QMainWindow):
         title, hint = self.page_meta.get(key, ("", ""))
         self.page_title.setText(title)
         self.page_hint.setText(hint)
+        # Solo en Inicio: el hueco derecho pasa a ser el estado del ciclo.
+        self.review_status.setVisible(key == "dashboard")
+        self._refresh_review_status()
         self.refresh_current()
+
+    def goto_kdms(self, status: str = "") -> None:
+        """Va a KDMs aplicando un filtro de estado (tarjetas de Inicio)."""
+        self.goto("kdms")
+        page = self.pages.get("kdms")
+        setter = getattr(page, "set_status_filter", None)
+        if callable(setter):
+            setter(status)
+
+    def _refresh_review_status(self) -> None:
+        """Pinta el indicador de la revisión automática en la cabecera.
+
+        Es informativo: dice si hay una revisión en marcha, cada cuánto se
+        repite y cuándo terminó la última. No hay pausa (el temporizador
+        siempre está activo), así que no se inventa un estado «pausado».
+        """
+        label = getattr(self, "review_status", None)
+        if label is None:
+            return
+        minutes = max(5, int(self.settings.get("imap_interval_minutes", 60)))
+        if getattr(self, "_maintenance_running", False):
+            text, state = tr("Revisando…"), "busy"
+        else:
+            last = ""
+            raw = str(self.settings.get("last_check_at", "") or "")
+            if raw:
+                try:
+                    when = datetime.fromisoformat(raw)
+                    if when.date() == datetime.now().date():
+                        last = when.strftime("%H:%M")
+                    else:
+                        last = when.strftime("%d/%m %H:%M")
+                except ValueError:
+                    last = ""
+            if last:
+                text = tr("Activa · cada {v0} min · última {v1}").format(
+                    v0=minutes, v1=last
+                )
+                state = "ok"
+            else:
+                text = tr("Activa · cada {v0} min").format(v0=minutes)
+                state = "idle"
+        label.setText(text)
+        if label.property("state") != state:
+            label.setProperty("state", state)
+            label.style().unpolish(label)
+            label.style().polish(label)
+
+    def apply_theme_change(self) -> None:
+        """Repinta la ventana con el tema guardado, sin reiniciar."""
+        app = QApplication.instance()
+        if app is not None:
+            apply_theme(app, str(self.settings.get("theme", "light") or "light"))
+        for key, btn in self.nav_buttons.items():
+            btn.setIcon(icons.nav_icon(key))
+        self.btn_onboarding.setIcon(icons.nav_icon("onboarding"))
+        self.setWindowIcon(app_icon())
+        self._refresh_review_status()
 
     def refresh_current(self) -> None:
         key = list(self.pages.keys())[self.stack.currentIndex()]

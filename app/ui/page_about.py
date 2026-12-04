@@ -27,18 +27,17 @@ WEB = "https://github.com/CineKey/cinekey"
 
 def _seccion(titulo: str) -> QLabel:
     label = QLabel(titulo)
-    label.setStyleSheet(
-        "font-weight: 700; font-size: 13pt; color: #1f2328; margin-top: 10px;")
+    label.setObjectName("aboutSection")
     label.setWordWrap(True)
     return label
 
 
 def _parrafo(texto: str) -> QLabel:
     label = QLabel(texto)
+    label.setObjectName("aboutText")
     label.setWordWrap(True)
     label.setTextFormat(Qt.TextFormat.RichText)
     label.setOpenExternalLinks(True)
-    label.setStyleSheet("color: #3d444d;")
     return label
 
 
@@ -62,8 +61,7 @@ class AboutPage(QWidget):
 
         # --- qué es -------------------------------------------------------
         cabecera = QLabel(tr("CineKey {v0} · Gestor de KDM para cines").format(v0=VERSION))
-        cabecera.setStyleSheet(
-            "font-weight: 700; font-size: 17pt; color: #1f2328;")
+        cabecera.setObjectName("aboutTitle")
         cabecera.setWordWrap(True)
         box.addWidget(cabecera)
         box.addWidget(_parrafo(tr(

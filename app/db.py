@@ -314,7 +314,8 @@ class Database:
         )
 
     # -- KDMs ---------------------------------------------------------------
-    def list_kdms(self, search: str = "", status: str = "", limit: int = 500,
+    def list_kdms(self, search: str = "", status: str | list[str] = "",
+                  limit: int = 500,
                   screen_id: int | None = None,
                   unassigned: bool = False) -> list[sqlite3.Row]:
         sql = """
@@ -323,7 +324,12 @@ class Database:
             WHERE 1 = 1
         """
         params: list[Any] = []
-        if status:
+        if isinstance(status, (list, tuple, set)):
+            estados = [s for s in status if s]
+            if estados:
+                sql += " AND k.status IN (" + ",".join("?" * len(estados)) + ")"
+                params.extend(estados)
+        elif status:
             sql += " AND k.status = ?"
             params.append(status)
         if unassigned:
@@ -389,12 +395,19 @@ class Database:
             "INSERT INTO logs (level, message) VALUES (?, ?)", (level, message)
         )
 
-    def list_logs(self, level: str = "", limit: int = 1000) -> list[sqlite3.Row]:
+    def list_logs(self, level: str = "", limit: int = 1000,
+                  search: str = "") -> list[sqlite3.Row]:
         sql = "SELECT * FROM logs"
+        where: list[str] = []
         params: list[Any] = []
         if level:
-            sql += " WHERE level = ?"
+            where.append("level = ?")
             params.append(level)
+        if search:
+            where.append("message LIKE ?")
+            params.append(f"%{search}%")
+        if where:
+            sql += " WHERE " + " AND ".join(where)
         sql += " ORDER BY id DESC LIMIT ?"
         params.append(limit)
         return self.query(sql, params)
@@ -407,6 +420,9 @@ class Database:
         return {
             "kdms_total": c("SELECT COUNT(*) FROM kdms"),
             "kdms_new": c("SELECT COUNT(*) FROM kdms WHERE status = 'new'"),
+            "kdms_pending": c(
+                "SELECT COUNT(*) FROM kdms WHERE status IN ('new', 'matched')"
+            ),
             "kdms_delivered": c("SELECT COUNT(*) FROM kdms WHERE status = 'delivered'"),
             "kdms_failed": c("SELECT COUNT(*) FROM kdms WHERE status = 'failed'"),
             "kdms_today": c("SELECT COUNT(*) FROM kdms WHERE date(created_at) = date('now')"),

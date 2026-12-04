@@ -17,13 +17,14 @@
 
 from __future__ import annotations
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QComboBox,
     QHBoxLayout,
     QHeaderView,
     QLabel,
+    QLineEdit,
     QPushButton,
     QTableWidget,
     QVBoxLayout,
@@ -31,10 +32,20 @@ from PySide6.QtWidgets import (
 )
 
 from app.ui import table_sort, timefmt
+from app.ui.theme import color as theme_color
 from app.i18n import tr
 
 LEVEL_COLORS = {"info": "#57606a", "warn": "#9a6700", "error": "#cf222e"}
 LEVEL_LABELS = {"info": tr("Información"), "warn": tr("Aviso"), "error": tr("Error")}
+
+
+def level_color(level: str) -> str:
+    """Color de nivel según el tema activo."""
+    return {
+        "info": theme_color("textMuted"),
+        "warn": theme_color("warn"),
+        "error": theme_color("err"),
+    }.get(level, theme_color("textMuted"))
 
 
 class LogsPage(QWidget):
@@ -47,6 +58,11 @@ class LogsPage(QWidget):
 
         bar = QHBoxLayout()
         bar.setSpacing(8)
+        self.search = QLineEdit()
+        self.search.setPlaceholderText(tr("Buscar por película, sala o motivo…"))
+        self.search.setClearButtonEnabled(True)
+        self.search.setMinimumWidth(260)
+
         self.filter = QComboBox()
         self.filter.addItem(tr("Todos los niveles"), "")
         for key, label in LEVEL_LABELS.items():
@@ -55,16 +71,29 @@ class LogsPage(QWidget):
 
         self.btn_refresh = QPushButton(tr("Actualizar"))
         self.btn_clear = QPushButton(tr("Vaciar registro"))
+        self.btn_clear.setObjectName("danger")
+        self.btn_clear.setToolTip(
+            tr("Borra el historial de eventos. No afecta a las KDM ni a las salas.")
+        )
         self.count = QLabel("")
-        count_label = self.count
-        count_label.setObjectName("muted")
+        self.count.setObjectName("muted")
 
+        # Buscador a la izquierda; «Vaciar registro» aparte, a la derecha y
+        # en rojo: es la única acción destructiva de la vista.
+        bar.addWidget(self.search, 1)
         bar.addWidget(self.filter)
         bar.addWidget(self.btn_refresh)
+        bar.addWidget(self.count)
+        bar.addSpacing(12)
         bar.addWidget(self.btn_clear)
-        bar.addStretch(1)
-        bar.addWidget(count_label)
         layout.addLayout(bar)
+
+        # Escribir no debe recorrer la tabla en cada tecla: se retarda 300 ms.
+        self._search_timer = QTimer(self)
+        self._search_timer.setSingleShot(True)
+        self._search_timer.setInterval(300)
+        self._search_timer.timeout.connect(self.refresh)
+        self.search.textChanged.connect(lambda _t: self._search_timer.start())
 
         self.table = QTableWidget(0, 3)
         self.table.setHorizontalHeaderLabels([tr("Fecha y hora"), tr("Nivel"), tr("Mensaje")])
@@ -88,7 +117,8 @@ class LogsPage(QWidget):
 
     def refresh(self) -> None:
         level = self.filter.currentData() or ""
-        rows = self.window.db.list_logs(level=level, limit=2000)
+        search = self.search.text().strip()
+        rows = self.window.db.list_logs(level=level, limit=2000, search=search)
         self.table.setUpdatesEnabled(False)
         sorting = table_sort.begin_refill(self.table)
         try:
@@ -108,7 +138,7 @@ class LogsPage(QWidget):
                         value, key=r["ts"] if col == 0 else None
                     )
                     if col == 1:
-                        item.setForeground(QColor(LEVEL_COLORS.get(r["level"], "#57606a")))
+                        item.setForeground(QColor(level_color(r["level"])))
                     elif col == 2:
                         # Si la ventana es estrecha el texto se corta con
                         # «…»: con el ratón encima se ve el mensaje entero.

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -42,10 +43,24 @@ from PySide6.QtWidgets import (
 
 from app.config import encrypt
 from app.core import delivery, fetcher, imap_client, manual_import, oauth2, recover
-from app.ui import oauth_guide, table_sort, worker
+from app.ui import icons, oauth_guide, table_sort, timefmt, worker
+from app.ui.theme import color as theme_color
+from app.ui.widgets import ElidedLabel
 from app.i18n import tr
 
 COLUMNS = [tr("Nombre"), tr("Origen"), tr("Usuario"), tr("Carpeta"), tr("Activa"), tr("Última revisión")]
+
+#: Tipos de fuente: etiqueta e icono. «portal» queda preparado para futuras
+#: integraciones (portales de distribuidor) sin tocar la tabla.
+SOURCE_KINDS = {
+    "imap": (tr("Correo (IMAP)"), "mail"),
+    "folder": (tr("Carpeta vigilada"), "folder"),
+    "portal": (tr("Portal del distribuidor"), "portal"),
+}
+
+
+def source_kind_label(kind: str) -> str:
+    return SOURCE_KINDS.get(str(kind or "imap"), (str(kind), "mail"))[0]
 
 
 class SourceDialog(QDialog):
@@ -251,7 +266,7 @@ class SourceDialog(QDialog):
             else:
                 text = tr("Conectado. El token se renueva solo.")
             self.oauth_status.setText(text)
-            self.oauth_status.setStyleSheet("color: #1a7f37; font-weight: 600;")
+            self.oauth_status.setStyleSheet(f"color: {theme_color('ok')}; font-weight: 600;")
         else:
             self.oauth_status.setText(self._oauth_status_text(self._row))
             self.oauth_status.setStyleSheet("")
@@ -345,7 +360,7 @@ class SourceDialog(QDialog):
             self.buttons.setEnabled(True)
             self.btn_connect.setEnabled(True)
             self.oauth_status.setText(tr("ERROR"))
-            self.oauth_status.setStyleSheet("color: #cf222e; font-weight: 600;")
+            self.oauth_status.setStyleSheet(f"color: {theme_color('err')}; font-weight: 600;")
             QMessageBox.critical(self, tr("No se pudo conectar"), message)
 
         worker.launch(
@@ -448,22 +463,22 @@ class SourcesPage(QWidget):
 
         bar = QHBoxLayout()
         bar.setSpacing(8)
-        self.btn_add = QPushButton(tr("＋ Añadir"))
+        self.btn_add = QPushButton(tr("Añadir"))
         self.btn_edit = QPushButton(tr("Editar"))
         self.btn_del = QPushButton(tr("Eliminar"))
         self.btn_del.setObjectName("danger")
         self.btn_test = QPushButton(tr("Probar"))
-        self.btn_fetch = QPushButton(tr("✉  Buscar ahora"))
+        self.btn_fetch = QPushButton(tr("Buscar ahora"))
         self.btn_fetch.setObjectName("primary")
         self.btn_fetch_all = QPushButton(tr("Buscar en todas"))
-        self.btn_recover = QPushButton(tr("📥 Recuperar buzón"))
+        self.btn_recover = QPushButton(tr("Recuperar buzón"))
         self.btn_recover.setToolTip(
             tr("Búsqueda profunda del correo (hasta 3000 correos / 90 días), como "
             "«Recuperar KDMs del buzón» del TMS: devuelve al disco los XML que "
             "faltan y recupera los KDM que ya no estén en la base. Los KDM "
             "caducados no se recuperan.")
         )
-        self.btn_import = QPushButton(tr("📦 Importar manualmente"))
+        self.btn_import = QPushButton(tr("Importar manualmente"))
         self.btn_import.setToolTip(
             tr("Plan B cuando el correo no responde: elige un .zip, uno o varios "
             ".xml, o una carpeta con los KDM. Se procesan igual que los del "
@@ -471,14 +486,24 @@ class SourcesPage(QWidget):
             "original no se toca ni se borra.")
         )
         for b in (self.btn_add, self.btn_edit, self.btn_del, self.btn_test,
-                  self.btn_fetch, self.btn_fetch_all, self.btn_recover,
-                  self.btn_import):
+                  self.btn_fetch, self.btn_fetch_all):
             bar.addWidget(b)
         bar.addStretch(1)
-        self.status = QLabel("")
-        self.status.setObjectName("muted")
-        bar.addWidget(self.status)
         layout.addLayout(bar)
+
+        # Segunda fila: acciones de recuperación y el estado, sin recortes.
+        bar2 = QHBoxLayout()
+        bar2.setSpacing(8)
+        bar2.addWidget(self.btn_recover)
+        bar2.addWidget(self.btn_import)
+        self.status = ElidedLabel("")
+        self.status.setObjectName("muted")
+        self.status.setAlignment(
+            Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
+        )
+        self.status.setMinimumWidth(120)
+        bar2.addWidget(self.status, 1)
+        layout.addLayout(bar2)
 
         self.table = QTableWidget(0, len(COLUMNS))
         self.table.setHorizontalHeaderLabels(COLUMNS)
@@ -491,7 +516,7 @@ class SourcesPage(QWidget):
         # Anchos fijos (la columna 1 «Servidor IMAP» se estira). NO
         # ResizeToContents: es cuadrático en el nº de filas.
         header.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        for col, width in {0: 180, 2: 170, 3: 120, 4: 80, 5: 170}.items():
+        for col, width in {0: 170, 2: 150, 3: 110, 4: 70, 5: 230}.items():
             header.setSectionResizeMode(col, QHeaderView.ResizeMode.Fixed)
             self.table.setColumnWidth(col, width)
         # Orden al pulsar la cabecera (por defecto, por nombre: el mismo
@@ -531,24 +556,33 @@ class SourcesPage(QWidget):
                     use_oauth = False
                 if use_oauth:
                     user = "{0} · {1}".format(user, tr("OAuth2"))
+                last_check = (
+                    timefmt.to_local(r["last_check"], naive_utc=True)
+                    if r["last_check"] else "—"
+                )
                 values = [
                     r["name"],
                     origin or "—",
                     "—" if is_folder else user,
                     tr("vigilada") if is_folder else (r["folder"] or "INBOX"),
                     tr("Sí") if r["enabled"] else tr("No"),
-                    "{0}  {1}".format(r['last_check'] or '—', r['last_status'] or ''),
+                    f"{last_check}  {r['last_status'] or ''}".strip(),
                 ]
                 for col, value in enumerate(values):
                     item = table_sort.SortItem(value)
                     if col == 0:
                         item.setData(table_sort.ID_ROLE, r["id"])
                     if col == 4:
-                        item.setForeground(
-                            QColor("#1a7f37" if r["enabled"] else "#57606a")
-                        )
-                    if col == 1 and is_folder:
-                        item.setForeground(QColor("#8250df"))
+                        item.setForeground(QColor(
+                            theme_color("ok") if r["enabled"]
+                            else theme_color("textDim")
+                        ))
+                    if col == 1:
+                        kind = str(r["kind"] or "imap")
+                        item.setIcon(icons.source_icon(kind))
+                        item.setToolTip(source_kind_label(kind))
+                        if is_folder:
+                            item.setForeground(QColor(theme_color("purple")))
                     self.table.setItem(i, col, item)
         finally:
             self.table.setUpdatesEnabled(True)
@@ -631,13 +665,13 @@ class SourcesPage(QWidget):
                     error = tr("No se puede leer la carpeta: {v0}").format(v0=exc)
             if error:
                 self.status.setText(tr("ERROR"))
-                self.status.setStyleSheet("color: #cf222e; font-weight: 600;")
+                self.status.setStyleSheet(f"color: {theme_color('err')}; font-weight: 600;")
                 self.window.db.touch_source(sid, f"error: {error[:80]}")
                 self.window.db.log(tr("Prueba de carpeta fallida: {v0}").format(v0=error), "error")
                 QMessageBox.critical(self, tr("Carpeta no disponible"), error)
             else:
                 self.status.setText(tr("OK"))
-                self.status.setStyleSheet("color: #1a7f37; font-weight: 600;")
+                self.status.setStyleSheet(f"color: {theme_color('ok')}; font-weight: 600;")
                 self.window.db.touch_source(sid, "ok")
                 self.window.db.log(tr("Prueba de carpeta correcta"))
                 self.window.say(tr("Carpeta accesible"))
@@ -656,13 +690,13 @@ class SourcesPage(QWidget):
             self.btn_test.setEnabled(True)
             if error:
                 self.status.setText(tr("ERROR"))
-                self.status.setStyleSheet("color: #cf222e; font-weight: 600;")
+                self.status.setStyleSheet(f"color: {theme_color('err')}; font-weight: 600;")
                 self.window.db.touch_source(sid, f"error: {error[:80]}")
                 self.window.db.log(tr("Prueba de correo fallida: {v0}").format(v0=error), "error")
                 QMessageBox.critical(self, tr("Conexión fallida"), error)
             else:
                 self.status.setText(tr("OK"))
-                self.status.setStyleSheet("color: #1a7f37; font-weight: 600;")
+                self.status.setStyleSheet(f"color: {theme_color('ok')}; font-weight: 600;")
                 self.window.db.touch_source(sid, "ok")
                 self.window.db.log(tr("Prueba de correo correcta"))
                 self.window.say(tr("Conexión correcta"))
@@ -692,7 +726,7 @@ class SourcesPage(QWidget):
 
     def _fetch(self, source_ids: list[int]) -> None:
         self.status.setText(tr("Descargando de {v0} fuente(s)…").format(v0=len(source_ids)))
-        self.status.setStyleSheet("color: #9a6700; font-weight: 600;")
+        self.status.setStyleSheet(f"color: {theme_color('warn')}; font-weight: 600;")
         self._set_busy(True)
         self.window.statusBar().showMessage(
             tr("Descargando KDM… puede tardar unos minutos. No cierres la aplicación.")
@@ -735,7 +769,7 @@ class SourcesPage(QWidget):
 
             if not summaries:
                 self.status.setText(tr("No había fuentes seleccionadas"))
-                self.status.setStyleSheet("color: #57606a;")
+                self.status.setStyleSheet(f"color: {theme_color('textDim')};")
             else:
                 text = tr("Listo · {v0} KDM nuevos").format(v0=total_stored)
                 if deliver_stats:
@@ -746,7 +780,7 @@ class SourcesPage(QWidget):
                         if errs:
                             text += tr(" · {v0} con error").format(v0=errs)
                 self.status.setText(text)
-                self.status.setStyleSheet("color: #1a7f37; font-weight: 600;")
+                self.status.setStyleSheet(f"color: {theme_color('ok')}; font-weight: 600;")
 
             self.refresh()
             self.window.pages["kdms"].refresh()
@@ -761,7 +795,7 @@ class SourcesPage(QWidget):
         def failed(message: str) -> None:
             self._set_busy(False)
             self.status.setText(message)
-            self.status.setStyleSheet("color: #cf222e; font-weight: 600;")
+            self.status.setStyleSheet(f"color: {theme_color('err')}; font-weight: 600;")
             db.log(tr("Error en la búsqueda: {v0}").format(v0=message), "error")
 
         worker.launch(self, job, done, failed, on_progress=progress)
@@ -784,7 +818,7 @@ class SourcesPage(QWidget):
         self._recovering = True
         self._set_busy(True)
         self.status.setText(tr("Recuperando el buzón…"))
-        self.status.setStyleSheet("color: #9a6700; font-weight: 600;")
+        self.status.setStyleSheet(f"color: {theme_color('warn')}; font-weight: 600;")
         self.window.statusBar().showMessage(
             tr("Recuperación del buzón: puede tardar varios minutos. "
             "No cierres la aplicación.")
@@ -803,11 +837,11 @@ class SourcesPage(QWidget):
             self._set_busy(False)
             self.status.setText(stats.describe())
             if not stats.ok:
-                color = "#cf222e"
+                color = theme_color("err")
             elif stats.restored or stats.stored:
-                color = "#1a7f37"
+                color = theme_color("ok")
             else:
-                color = "#57606a"
+                color = theme_color("textDim")
             self.status.setStyleSheet(f"color: {color}; font-weight: 600;")
             self.refresh()
             self.window.pages["kdms"].refresh()
@@ -823,7 +857,7 @@ class SourcesPage(QWidget):
             self._recovering = False
             self._set_busy(False)
             self.status.setText(str(message))
-            self.status.setStyleSheet("color: #cf222e; font-weight: 600;")
+            self.status.setStyleSheet(f"color: {theme_color('err')}; font-weight: 600;")
             db.log(tr("Recuperación fallida: {v0}").format(v0=message), "error")
 
         worker.launch(self, job, done, failed, on_progress=progress)
@@ -854,7 +888,7 @@ class SourcesPage(QWidget):
 
         self._set_busy(True)
         self.status.setText(tr("Leyendo {v0} elemento(s)…").format(v0=len(paths)))
-        self.status.setStyleSheet("color: #9a6700; font-weight: 600;")
+        self.status.setStyleSheet(f"color: {theme_color('warn')}; font-weight: 600;")
         self.window.statusBar().showMessage(
             tr("Importando KDM… no cierres la aplicación.")
         )
@@ -884,7 +918,10 @@ class SourcesPage(QWidget):
             if stats.rejected:
                 parts.append(tr("{v0} no eran KDM").format(v0=stats.rejected))
             text = " · ".join(parts)
-            color = "#1a7f37" if stats.stored else "#57606a"
+            color = (
+                theme_color("ok") if stats.stored
+                else theme_color("textDim")
+            )
             self.status.setText(text)
             self.status.setStyleSheet(f"color: {color}; font-weight: 600;")
             self.window.pages["kdms"].refresh()
@@ -900,7 +937,7 @@ class SourcesPage(QWidget):
         def failed(message: str) -> None:
             self._set_busy(False)
             self.status.setText(str(message))
-            self.status.setStyleSheet("color: #cf222e; font-weight: 600;")
+            self.status.setStyleSheet(f"color: {theme_color('err')}; font-weight: 600;")
             db.log(tr("Importación manual fallida: {v0}").format(v0=message), "error")
 
         worker.launch(self, job, done, failed, on_progress=progress)

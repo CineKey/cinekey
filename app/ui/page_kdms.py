@@ -17,6 +17,7 @@
 
 from __future__ import annotations
 
+import html
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -43,6 +44,8 @@ from PySide6.QtWidgets import (
 from app.config import resolve_data_path
 from app.core import delivery, maintenance
 from app.ui import table_sort, timefmt, worker
+from app.ui.theme import color as theme_color
+from app.ui.widgets import ElidedLabel
 from app.i18n import tr
 
 STATUS_LABELS = {
@@ -53,14 +56,17 @@ STATUS_LABELS = {
     "expired": tr("Caducado"),
     "ignored": tr("Ignorado"),
 }
-STATUS_COLORS = {
-    "new": "#0969da",
-    "matched": "#bf8700",   # ámbar: en el servidor, aún sin entregar
-    "delivered": "#1a7f37",
-    "failed": "#cf222e",
-    "expired": "#57606a",
-    "ignored": "#57606a",
-}
+
+def status_color(status: str) -> str:
+    """Color del estado según el tema activo."""
+    return {
+        "new": theme_color("accent"),
+        "matched": theme_color("warn"),
+        "delivered": theme_color("ok"),
+        "failed": theme_color("err"),
+        "expired": theme_color("textDim"),
+        "ignored": theme_color("textDim"),
+    }.get(status, theme_color("textDim"))
 
 #: Columna de la casilla de verificación (marcar KDM para entregarlos).
 CHECK_COL = 0
@@ -92,11 +98,8 @@ COLUMN_WIDTHS = {
 #: Ajuste de las columnas guardado por el usuario (Ajustes → settings.json).
 COLUMNS_SETTING = "kdm_columns_widths"
 
-# Semáforo de la columna «Validez»
-COLOR_VIGENT = "#1a7f37"    # verde: en vigor
-COLOR_SOON = "#9a6700"      # amarillo: caduca pronto
-COLOR_EXPIRED = "#cf222e"   # rojo: ya caducó
-COLOR_FUTURE = "#0969da"    # azul: aún no ha empezado
+# El semáforo de la columna «Validez» sale del tema activo (en claro, los
+# colores de siempre; hay pruebas que los comparan).
 
 
 def validity_state(valid_from: str, valid_to: str) -> tuple[str, str]:
@@ -108,20 +111,20 @@ def validity_state(valid_from: str, valid_to: str) -> tuple[str, str]:
     start = _parse_dt(valid_from)
 
     if end is None and start is None:
-        return tr("Sin fechas"), "#57606a"
+        return tr("Sin fechas"), theme_color("textDim")
     if end is not None and end < now:
-        return tr("Caducado"), COLOR_EXPIRED
+        return tr("Caducado"), theme_color("err")
     if start is not None and start > now:
         days = (start - now).total_seconds() / 86400
-        return tr("Empieza en {v0}").format(v0=_days(days)), COLOR_FUTURE
+        return tr("Empieza en {v0}").format(v0=_days(days)), theme_color("accent")
     if end is not None:
         days = (end - now).total_seconds() / 86400
         if days <= 2:
-            return tr("Caduca en {v0}").format(v0=_days(days)), COLOR_EXPIRED
+            return tr("Caduca en {v0}").format(v0=_days(days)), theme_color("err")
         if days <= 7:
-            return tr("Caduca en {v0}").format(v0=_days(days)), COLOR_SOON
-        return tr("En vigor"), COLOR_VIGENT
-    return tr("En vigor"), COLOR_VIGENT
+            return tr("Caduca en {v0}").format(v0=_days(days)), theme_color("warn")
+        return tr("En vigor"), theme_color("ok")
+    return tr("En vigor"), theme_color("ok")
 
 
 def _days(days: float) -> str:
@@ -163,6 +166,7 @@ class KdmsPage(QWidget):
 
         self.filter_status = QComboBox()
         self.filter_status.addItem(tr("Todos los estados"), "")
+        self.filter_status.addItem(tr("Pendientes de entregar"), "pending")
         for key, label in STATUS_LABELS.items():
             self.filter_status.addItem(label, key)
         self.filter_status.currentIndexChanged.connect(lambda _i: self.refresh())
@@ -182,12 +186,12 @@ class KdmsPage(QWidget):
             tr("Entrega el KDM seleccionado a su sala: FTP con reintentos o "
             "SOAP Dolby (sendLicense) según el método de la sala")
         )
-        self.btn_verify = QPushButton(tr("✓ Comprobar"))
+        self.btn_verify = QPushButton(tr("Comprobar"))
         self.btn_verify.setToolTip(tr(
             "Pregunta a los equipos qué KDM tienen de verdad, sin enviar "
             "nada, y avisa de las que figuran como entregadas pero ya no "
             "están (borradas a mano, equipo restaurado, IMB cambiada)"))
-        self.btn_deliver_all = QPushButton(tr("⚡ Entregar pendientes"))
+        self.btn_deliver_all = QPushButton(tr("Entregar pendientes"))
         self.btn_deliver_all.setToolTip(
             tr("Entrega de golpe los KDM pendientes y vuelve a intentar los que "
             "dieron error antes (por si el equipo ya está encendido)")
@@ -203,35 +207,50 @@ class KdmsPage(QWidget):
         self.btn_uncheck_all = QPushButton(tr("Desmarcar"))
         self.btn_uncheck_all.setToolTip(tr("Desmarca todas las KDM"))
 
-        self.lbl_checked = QLabel("")
+        self.lbl_checked = ElidedLabel("")
         self.lbl_checked.setObjectName("pageHint")
 
+        # Dos filas: buscar/filtrar arriba y acciones abajo. Antes iba todo
+        # en una sola y los botones de la derecha se recortaban.
         bar.addWidget(self.search, 1)
         bar.addWidget(self.filter_screen)
         bar.addWidget(self.filter_status)
         bar.addWidget(self.btn_refresh)
-        bar.addWidget(self.btn_open)
-        bar.addWidget(self.btn_deliver)
-        bar.addWidget(self.btn_verify)
-        bar.addWidget(self.btn_deliver_all)
         layout.addLayout(bar)
 
-        # Segunda línea: solo lo de marcar. Así la barra de arriba no se
-        # apelotona en pantallas pequeñas.
-        checks = QHBoxLayout()
-        checks.setSpacing(8)
-        checks.addWidget(self.btn_check_all)
-        checks.addWidget(self.btn_uncheck_all)
-        checks.addWidget(self.lbl_checked)
-        checks.addStretch(1)
-        layout.addLayout(checks)
+        actions = QHBoxLayout()
+        actions.setSpacing(8)
+        actions.addWidget(self.btn_open)
+        actions.addWidget(self.btn_deliver)
+        actions.addWidget(self.btn_verify)
+        actions.addWidget(self.btn_deliver_all)
+        actions.addStretch(1)
+        actions.addWidget(self.btn_check_all)
+        actions.addWidget(self.btn_uncheck_all)
+        layout.addLayout(actions)
+        layout.addWidget(self.lbl_checked)
 
         # -- aviso de caducidad (KDM que acaban y no se han renovado) --
+        # Se resume en una línea y el listado completo queda tras «Ver detalle»:
+        # con muchas salas, concatenarlas todas no cabía.
+        self.banner_wrap = QWidget()
+        banner_row = QHBoxLayout(self.banner_wrap)
+        banner_row.setContentsMargins(0, 0, 0, 0)
+        banner_row.setSpacing(8)
         self.banner = QLabel()
         self.banner.setWordWrap(True)
         self.banner.setObjectName("expiryBanner")
-        self.banner.setVisible(False)
-        layout.addWidget(self.banner)
+        self.btn_expiry_detail = QPushButton(tr("Ver detalle"))
+        self.btn_expiry_detail.setObjectName("ghost")
+        self.btn_expiry_detail.clicked.connect(self._show_expiry_detail)
+        banner_row.addWidget(self.banner, 1)
+        banner_row.addWidget(
+            self.btn_expiry_detail, 0, Qt.AlignmentFlag.AlignTop
+        )
+        self.banner_wrap.setVisible(False)
+        layout.addWidget(self.banner_wrap)
+        #: Filas (sala, película, caduca) del aviso actual.
+        self._expiry_rows: list[tuple[str, str, str]] = []
 
         # -- aviso: la entrega está apagada (no debe parecer rota) --
         # Un solo sitio, una sola línea y el botón al lado: el operador ve el
@@ -295,13 +314,14 @@ class KdmsPage(QWidget):
 
         detail_box = QWidget()
         detail_layout = QVBoxLayout(detail_box)
-        detail_layout.setContentsMargins(0, 8, 0, 0)
+        detail_layout.setContentsMargins(0, 8, 0, 12)
         detail_layout.setSpacing(6)
         self.detail_title = QLabel(tr("Detalle del KDM"))
-        self.detail_title.setStyleSheet("font-weight: 700; color: #1f2328;")
+        self.detail_title.setObjectName("sectionTitle")
         self.detail = QTextEdit()
         self.detail.setReadOnly(True)
-        self.detail.setMaximumHeight(180)
+        self.detail.setMaximumHeight(210)
+        self.detail.document().setDocumentMargin(10)
         detail_layout.addWidget(self.detail_title)
         detail_layout.addWidget(self.detail)
         split.addWidget(detail_box)
@@ -361,6 +381,10 @@ class KdmsPage(QWidget):
         self._fill_screens()
         search = self.search.text().strip()
         status = self.filter_status.currentData() or ""
+        if status == "pending":
+            # «Pendientes» agrupa recibidos y casados sin entregar; el
+            # contador de Inicio usa la misma suma.
+            status = ["new", "matched"]
         key = self.filter_screen.currentData() or "all"
         screen_id = None
         unassigned = False
@@ -436,7 +460,7 @@ class KdmsPage(QWidget):
                         # columna no descuadra «Entregar» / «Abrir XML».
                         item.setData(table_sort.ID_ROLE, r["id"])
                     if col == COL_STATUS:
-                        item.setForeground(QColor(STATUS_COLORS.get(r["status"], "#57606a")))
+                        item.setForeground(QColor(status_color(r["status"])))
                     elif col == COL_VALIDITY:
                         item.setForeground(QColor(vcolor))
                         item.setFont(_bold_font())
@@ -444,7 +468,7 @@ class KdmsPage(QWidget):
                         # Las fechas se tiñen con el mismo semáforo
                         item.setForeground(QColor(vcolor))
                     if col == COL_SCREEN and not r["screen_name"]:
-                        item.setForeground(QColor("#9a6700"))
+                        item.setForeground(QColor(theme_color("warn")))
                     self.table.setItem(i, col, item)
         finally:
             self._filling = False
@@ -522,35 +546,87 @@ class KdmsPage(QWidget):
         elif self._notice_mode == "screens":
             self.window.goto("screens")
 
+    def set_status_filter(self, status: str = "") -> None:
+        """Selecciona un filtro de estado por su clave (lo usan las tarjetas)."""
+        index = self.filter_status.findData(status or "")
+        if index < 0:
+            index = 0
+        if self.filter_status.currentIndex() == index:
+            # Aunque no cambie el índice, el refresco es necesario al venir
+            # de otra vista.
+            self.refresh()
+        else:
+            self.filter_status.setCurrentIndex(index)
+
     def _update_banner(self, rows) -> None:
         """Aviso de KDM que caducan en menos de 2 días sin renovación.
 
         Se busca entre las filas visibles (con los filtros aplicados) para no
-        avisar de cosas que el operador ya tiene filtradas fuera.
+        avisar de cosas que el operador ya tiene filtradas fuera. El resumen
+        dice cuántos y en qué salas; el listado completo, en «Ver detalle».
         """
-        soon: dict[str, list[str]] = {}
+        soon: dict[str, list[tuple[str, str]]] = {}
         for r in rows:
             if r["status"] in ("expired", "ignored"):
                 continue
             text, color = validity_state(
                 r["valid_from"] or "", r["valid_to"] or ""
             )
-            if color != COLOR_EXPIRED or not text.startswith(tr("Caduca en")):
+            if color != theme_color("err") or not text.startswith(tr("Caduca en")):
                 continue
             screen = r["screen_name"] or tr("sin sala")
-            soon.setdefault(screen, []).append(r["title"] or "—")
+            soon.setdefault(screen, []).append(
+                (r["title"] or "—", timefmt.to_local(r["valid_to"]) or "—")
+            )
 
         if not soon:
+            self._expiry_rows = []
             self.banner.setVisible(False)
+            self.banner_wrap.setVisible(False)
             self.banner.setText("")
             return
 
         total = sum(len(v) for v in soon.values())
         salas = ", ".join(sorted(soon))
         self.banner.setText(
-            tr("⚠ {v0} KDM caducan en menos de 2 días ({v1}).\nComprueba si la película sigue en cartel: si sale de la programación de esta semana, pide la renovación al distribuidor.").format(v0=total, v1=salas)
+            tr("⚠ {v0} KDM caducan en menos de 2 días ({v1}).\n"
+               "Comprueba si la película sigue en cartel: si sale de la "
+               "programación de esta semana, pide la renovación al "
+               "distribuidor.").format(v0=total, v1=salas)
         )
+        self._expiry_rows = [
+            (sala, titulo, caduca)
+            for sala, items in sorted(soon.items())
+            for titulo, caduca in items
+        ]
         self.banner.setVisible(True)
+        self.banner_wrap.setVisible(True)
+
+    def _show_expiry_detail(self) -> None:
+        """Listado completo de las KDM del aviso, una por línea."""
+        if not self._expiry_rows:
+            return
+        lines = [
+            tr("Sala · Película · Caduca"),
+            "",
+        ]
+        lines += [
+            f"· {sala} · {titulo} · {caduca}"
+            for sala, titulo, caduca in self._expiry_rows[:80]
+        ]
+        if len(self._expiry_rows) > 80:
+            lines.append(tr("… y {v0} más.").format(v0=len(self._expiry_rows) - 80))
+        box = QMessageBox(self)
+        box.setWindowTitle(tr("KDM próximas a caducar"))
+        box.setIcon(QMessageBox.Icon.Warning)
+        box.setText(tr("{v0} KDM caducan en menos de 2 días").format(
+            v0=len(self._expiry_rows)))
+        box.setInformativeText(
+            tr("Comprueba si la película sigue en cartel y pide la renovación "
+               "al distribuidor si hace falta.")
+        )
+        box.setDetailedText("\n".join(lines))
+        box.exec()
 
     # -- casillas de verificación -------------------------------------------
     def _on_item_changed(self, item) -> None:
@@ -667,40 +743,68 @@ class KdmsPage(QWidget):
         # qué cuenta la entrega. El CN no sale (es configuración de la sala)
         # salvo que el KDM no tenga sala: entonces es lo único que explica
         # por qué no ha casado.
-        lines = [
-            tr("Película:   {v0}").format(v0=r['title'] or '—'),
-            tr("Sala:       {v0}").format(v0=screen_name),
-            tr("Estado:     {v0}").format(v0=state),
-            tr("Válido:     {v0}  →  {v1}").format(v0=timefmt.to_local(r['valid_from']) or '—', v1=timefmt.to_local(r['valid_to']) or '—'),
-            tr("Recibido:   {v0}").format(v0=timefmt.to_local(r['received_at']) or '—'),
-        ]
-        if r["delivery_msg"]:
-            lines.append(tr("Entrega:    {v0}").format(v0=r['delivery_msg']))
-        if r["sender"] or r["subject"]:
-            lines.append(
-                tr("Correo:     {v0} · {v1}").format(
-                    v0=r['sender'] or '—', v1=r['subject'] or '—'
-                )
+        vtext, vcolor = validity_state(r["valid_from"] or "", r["valid_to"] or "")
+        dim = theme_color("textDim")
+        muted = theme_color("textMuted")
+
+        def row(label: str, value: object, value_color: str = "") -> str:
+            text = html.escape(str(value))
+            if value_color:
+                text = (f'<span style="color:{value_color}; font-weight:600;">'
+                        f"{text}</span>")
+            return (
+                f'<p style="margin:0 0 3px 0;">'
+                f'<span style="color:{dim};">{html.escape(label)}</span>'
+                f"&nbsp;&nbsp;{text}</p>"
             )
 
-        if not r["screen_id"]:
-            lines += [
-                "",
-                tr("Sin sala asignada: el CN de este KDM no coincide con "
-                "ninguna sala configurada."),
-                tr("CN destino: {v0}").format(v0=r['target_cn'] or '—'),
-            ]
-
-        lines += [
-            "",
-            tr("— Detalle técnico —"),
-            tr("Fichero:    {v0}").format(v0=r['filename'] or '—'),
-            tr("KDM UUID:   {v0}").format(v0=r['kdm_uuid'] or '—'),
-            tr("CPL UUID:   {v0}").format(v0=r['cpl_uuid'] or '—'),
-            tr("Ruta XML:   {v0}").format(v0=r['delivery_detail'] or '—'),
+        parts = [
+            row(tr("Película"), r["title"] or "—"),
+            row(tr("Sala"), screen_name),
+            row(tr("Estado"), state, status_color(r["status"])),
+            row(
+                tr("Válido"),
+                tr("{v0}  →  {v1}").format(
+                    v0=timefmt.to_local(r["valid_from"]) or "—",
+                    v1=timefmt.to_local(r["valid_to"]) or "—",
+                ),
+                vcolor,
+            ),
+            row(tr("Validez"), vtext, vcolor),
+            row(tr("Recibido"), timefmt.to_local(r["received_at"]) or "—"),
         ]
+        if r["delivery_msg"]:
+            parts.append(row(tr("Entrega"), r["delivery_msg"]))
+        if r["sender"] or r["subject"]:
+            parts.append(row(
+                tr("Correo"),
+                tr("{v0} · {v1}").format(
+                    v0=r["sender"] or "—", v1=r["subject"] or "—"
+                ),
+            ))
+
+        if not r["screen_id"]:
+            parts.append(
+                f'<p style="margin:8px 0 0 0; color:{theme_color("warn")};">'
+                f'{html.escape(tr("Sin sala asignada: el CN de este KDM no coincide con ninguna sala configurada."))}'
+                "</p>"
+            )
+            parts.append(row(tr("CN destino"), r["target_cn"] or "—"))
+
+        parts.append(
+            f'<p style="margin:10px 0 4px 0; color:{dim}; font-weight:600;">'
+            f'{html.escape(tr("Detalle técnico"))}</p>'
+        )
+        for label, value in (
+            (tr("Fichero"), r["filename"] or "—"),
+            (tr("KDM UUID"), r["kdm_uuid"] or "—"),
+            (tr("CPL UUID"), r["cpl_uuid"] or "—"),
+            (tr("Ruta XML"), r["delivery_detail"] or "—"),
+        ):
+            parts.append(row(label, value, muted))
+
         self.detail_title.setText(tr("Detalle · {v0}").format(v0=r['title'] or r['filename'] or 'KDM'))
-        self.detail.setPlainText("\n".join(lines))
+        self.detail.setHtml("".join(parts))
 
     def _update_actions(self) -> None:
         kid = self._current_id()

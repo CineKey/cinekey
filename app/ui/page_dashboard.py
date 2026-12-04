@@ -13,12 +13,20 @@
 #
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
-"""Panel de inicio: contadores y últimos eventos."""
+"""Panel de inicio: contadores y últimos eventos.
+
+Las tarjetas son clicables y llevan a la vista (y al filtro) que explican el
+número. Los eventos se leen de un vistazo: hora, punto de nivel y mensaje.
+"""
 
 from __future__ import annotations
 
+from datetime import datetime
+
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
+    QApplication,
+    QCheckBox,
     QFrame,
     QGridLayout,
     QHBoxLayout,
@@ -32,18 +40,22 @@ from PySide6.QtWidgets import (
 from app.core import maintenance
 from app.i18n import tr
 from app.ui import timefmt
+from app.ui.theme import color
+from app.ui.widgets import KpiCard
 
 
 class DashboardPage(QWidget):
     def __init__(self, window) -> None:
         super().__init__()
         self.window = window
+        self._events_data: list[tuple[str, str, str]] = []
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
         outer.setSpacing(10)
 
         # --- banda de alertas ---
         self.banner = QLabel("")
+        self.banner.setObjectName("expiryBanner")
         self.banner.setWordWrap(True)
         self.banner.setVisible(False)
         self.banner.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -52,10 +64,10 @@ class DashboardPage(QWidget):
 
         # --- acciones rápidas ---
         actions = QHBoxLayout()
-        actions.setSpacing(10)
-        self.btn_fetch = QPushButton(tr("✉  Buscar KDMs ahora"))
+        actions.setSpacing(8)
+        self.btn_fetch = QPushButton(tr("Buscar KDMs ahora"))
         self.btn_fetch.setObjectName("primary")
-        self.btn_new_screen = QPushButton(tr("＋ Nueva sala"))
+        self.btn_new_screen = QPushButton(tr("Nueva sala"))
         self.btn_goto_kdms = QPushButton(tr("Ver KDMs"))
         actions.addWidget(self.btn_fetch)
         actions.addWidget(self.btn_new_screen)
@@ -73,29 +85,22 @@ class DashboardPage(QWidget):
         cards.setContentsMargins(0, 0, 0, 0)
         cards.setSpacing(10)
 
+        #: (clave de contador, etiqueta, tono, destino)
         self.card_defs = [
-            ("kdms_today", tr("KDM recibidos hoy"), "#0969da"),
-            ("kdms_new", tr("Pendientes de entregar"), "#9a6700"),
-            ("kdms_delivered", tr("Entregados"), "#1a7f37"),
-            ("kdms_failed", tr("Con error"), "#cf222e"),
-            ("screens", tr("Salas activas"), "#8250df"),
-            ("sources", tr("Fuentes"), "#0e7490"),
+            ("kdms_today", tr("KDM recibidos hoy"), "accent", "today"),
+            ("kdms_pending", tr("Pendientes de entregar"), "warn", "pending"),
+            ("kdms_delivered", tr("Entregados"), "ok", "delivered"),
+            ("kdms_failed", tr("Con error"), "err", "failed"),
+            ("screens", tr("Salas activas"), "purple", "screens"),
+            ("sources", tr("Fuentes"), "teal", "sources"),
         ]
-        self.cards: dict[str, QLabel] = {}
-        for i, (key, label, color) in enumerate(self.card_defs):
-            card = QFrame()
-            card.setObjectName("card")
-            cl = QVBoxLayout(card)
-            cl.setContentsMargins(12, 10, 12, 10)
-            value = QLabel(tr("0"))
-            value.setObjectName("cardValue")
-            value.setStyleSheet(f"color: {color};")
-            caption = QLabel(label)
-            caption.setObjectName("cardLabel")
-            cl.addWidget(value)
-            cl.addWidget(caption)
-            cl.addStretch(1)
-            self.cards[key] = value
+        self.cards: dict[str, KpiCard] = {}
+        for i, (key, label, tone, target) in enumerate(self.card_defs):
+            card = KpiCard(key, label, tone=tone)
+            card.clicked.connect(
+                lambda _key, dest=target: self._open_card(dest)
+            )
+            self.cards[key] = card
             cards.addWidget(card, i // 3, i % 3)
 
         outer.addWidget(cards_wrap)
@@ -106,9 +111,25 @@ class DashboardPage(QWidget):
         ev = QVBoxLayout(events_box)
         ev.setContentsMargins(12, 10, 12, 10)
         ev.setSpacing(8)
-        head = QLabel(tr("Últimos eventos"))
-        head.setStyleSheet("font-weight: 700; font-size: 14px; color: #1f2328;")
-        ev.addWidget(head)
+
+        head = QHBoxLayout()
+        head.setSpacing(8)
+        title = QLabel(tr("Últimos eventos"))
+        title.setObjectName("sectionTitle")
+        head.addWidget(title)
+        head.addStretch(1)
+        self.only_errors = QCheckBox(tr("Solo errores"))
+        self.only_errors.setToolTip(
+            tr("Muestra únicamente los eventos de nivel error")
+        )
+        self.only_errors.toggled.connect(self._render_events)
+        self.btn_copy = QPushButton(tr("Copiar"))
+        self.btn_copy.setObjectName("ghost")
+        self.btn_copy.setToolTip(tr("Copia los eventos visibles al portapapeles"))
+        self.btn_copy.clicked.connect(self._copy_events)
+        head.addWidget(self.only_errors)
+        head.addWidget(self.btn_copy)
+        ev.addLayout(head)
 
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
@@ -116,12 +137,26 @@ class DashboardPage(QWidget):
         self.events = QWidget()
         self.events_layout = QVBoxLayout(self.events)
         self.events_layout.setContentsMargins(0, 0, 0, 0)
-        self.events_layout.setSpacing(4)
+        self.events_layout.setSpacing(0)
         self.events_layout.addStretch(1)
         scroll.setWidget(self.events)
         ev.addWidget(scroll, 1)
 
         outer.addWidget(events_box, 1)
+
+    # -- tarjetas -----------------------------------------------------------
+    def _open_card(self, target: str) -> None:
+        """Clic en una tarjeta: a la vista y filtro que corresponden."""
+        if target in ("screens", "sources"):
+            self.window.goto(target)
+            return
+        # hoy / pendientes / entregados / con error → KDMs.
+        status = "" if target == "today" else target
+        goto_kdms = getattr(self.window, "goto_kdms", None)
+        if callable(goto_kdms):
+            goto_kdms(status)
+        else:  # pragma: no cover - ventana de pruebas sin el método
+            self.window.goto("kdms")
 
     # -- acciones -----------------------------------------------------------
     def _fetch_now(self) -> None:
@@ -138,6 +173,87 @@ class DashboardPage(QWidget):
         if callable(add):
             add()
 
+    # -- eventos ------------------------------------------------------------
+    def _visible_rows(self) -> list[tuple[str, str, str]]:
+        if self.only_errors.isChecked():
+            return [row for row in self._events_data if row[1] == "error"]
+        return list(self._events_data)
+
+    def _copy_events(self) -> None:
+        rows = self._visible_rows()
+        if not rows:
+            self.window.say(tr("No hay eventos que copiar"))
+            return
+        text = "\n".join(f"{hora}\t{nivel}\t{mensaje}" for hora, nivel, mensaje in rows)
+        clipboard = QApplication.clipboard()
+        if clipboard is not None:
+            clipboard.setText(text)
+            self.window.say(tr("{v0} evento(s) copiados al portapapeles").format(v0=len(rows)))
+
+    def _clear_events(self) -> None:
+        while self.events_layout.count() > 1:
+            item = self.events_layout.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                widget.deleteLater()
+
+    def _render_events(self) -> None:
+        self._clear_events()
+        rows = self._visible_rows()
+        if not rows:
+            text = (
+                tr("No hay errores en los últimos eventos.")
+                if self.only_errors.isChecked()
+                else tr("Todavía no hay eventos. Configure una fuente de KDM en «Fuentes».")
+            )
+            empty = QLabel(text)
+            empty.setObjectName("muted")
+            empty.setWordWrap(True)
+            self.events_layout.insertWidget(0, empty)
+            return
+
+        for hora, nivel, mensaje in rows:
+            self.events_layout.insertWidget(
+                self.events_layout.count() - 1, self._event_row(hora, nivel, mensaje)
+            )
+
+    def _event_row(self, hora: str, nivel: str, mensaje: str) -> QWidget:
+        row = QFrame()
+        row.setObjectName("eventRow")
+        line = QHBoxLayout(row)
+        line.setContentsMargins(2, 5, 2, 5)
+        line.setSpacing(8)
+
+        time_label = QLabel(hora)
+        time_label.setObjectName("eventTime")
+        time_label.setFixedWidth(70)
+        line.addWidget(time_label, 0, Qt.AlignmentFlag.AlignTop)
+
+        dot = QLabel("●")
+        dot.setObjectName("eventLevel")
+        dot.setProperty("level", nivel)
+        dot.setFixedWidth(12)
+        line.addWidget(dot, 0, Qt.AlignmentFlag.AlignTop)
+
+        msg = QLabel(mensaje)
+        msg.setObjectName("eventMsg")
+        msg.setWordWrap(True)
+        msg.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        msg.setToolTip(mensaje)
+        # Dos líneas visibles; el resto, al pasar el ratón.
+        msg.setMaximumHeight(msg.fontMetrics().lineSpacing() * 2 + 6)
+        line.addWidget(msg, 1)
+        return row
+
+    @staticmethod
+    def _event_time(value: object) -> str:
+        """Hora local: solo HH:MM:SS si es de hoy; si no, dd/mm HH:MM."""
+        full = timefmt.to_local(value, naive_utc=True, seconds=True)
+        today = datetime.now().strftime("%Y-%m-%d")
+        if full.startswith(today):
+            return full[11:]
+        return full[5:16] if len(full) >= 16 else full
+
     # -- refresco -----------------------------------------------------------
     def refresh(self) -> None:
         db = self.window.db
@@ -147,8 +263,8 @@ class DashboardPage(QWidget):
             self.window.say(tr("Error leyendo contadores: {v0}").format(v0=exc))
             return
 
-        for key in self.cards:
-            self.cards[key].setText(str(counts.get(key, 0)))
+        for key, card in self.cards.items():
+            card.set_value(counts.get(key, 0))
 
         # --- alertas activas ---
         try:
@@ -161,37 +277,26 @@ class DashboardPage(QWidget):
             if len(alerts) > 3:
                 lines.append(tr("     … y {v0} más (clic para abrir el Registro)").format(v0=len(alerts) - 3))
             self.banner.setText("\n".join(lines))
-            self.banner.setStyleSheet(
-                "background: #fff8c5; border: 1px solid #9a6700; border-radius: 4px; "
-                "color: #7d4e00; padding: 10px 14px; font-size: 12px;"
-            )
             self.banner.setVisible(True)
         else:
             self.banner.setVisible(False)
 
-        # últimos eventos
-        while self.events_layout.count() > 1:
-            item = self.events_layout.takeAt(0)
-            widget = item.widget()
-            if widget is not None:
-                widget.deleteLater()
+        # últimos eventos (datos); el filtro «Solo errores» los pinta
+        try:
+            rows = db.list_logs(limit=12)
+        except Exception:  # noqa: BLE001
+            rows = []
+        self._events_data = [
+            (self._event_time(row["ts"]), str(row["level"]), str(row["message"]))
+            for row in rows
+        ]
+        self._render_events()
 
-        rows = db.list_logs(limit=12)
-        if not rows:
-            empty = QLabel(tr("Todavía no hay eventos. Configure una fuente de KDM en «Fuentes»."))
-            empty.setObjectName("muted")
-            empty.setWordWrap(True)
-            self.events_layout.insertWidget(0, empty)
-            return
-
-        colors = {"error": "#cf222e", "warn": "#9a6700", "info": "#57606a"}
-        for row in rows:
-            line = QLabel(tr("[{v0}]  {v1}").format(
-                v0=timefmt.to_local(row['ts'], naive_utc=True, seconds=True),
-                v1=row['message'],
-            ))
-            line.setWordWrap(True)
-            line.setStyleSheet(
-                f"color: {colors.get(row['level'], '#57606a')}; font-size: 12px;"
-            )
-            self.events_layout.insertWidget(0, line)
+    # -- compatibilidad -----------------------------------------------------
+    def event_colors(self) -> dict[str, str]:
+        """Colores de nivel del tema activo (los usa la vista de Registro)."""
+        return {
+            "error": color("err"),
+            "warn": color("warn"),
+            "info": color("textMuted"),
+        }

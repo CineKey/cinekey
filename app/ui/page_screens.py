@@ -51,6 +51,8 @@ from app.config import encrypt
 from app.core import cert_sources, delivery, dolby_certs, maintenance, method_probe
 from app.core.certs import CertError, certificate_from_bytes, load_certificate, summarize_pem
 from app.ui import table_sort, worker
+from app.ui.theme import color as theme_color
+from app.ui.widgets import ElidedLabel
 from app.i18n import tr
 
 # El CN no sale en la tabla: es configuración de la sala (está en su ficha).
@@ -59,6 +61,9 @@ COLUMNS = [tr("Sala"), tr("Fabricante"), tr("Tipo"), tr("IP gestión / contenido
            tr("Entrega"), tr("Contacto"), tr("Activa")]
 
 VENDORS = ["Dolby/Doremi", "GDC", "Qube", "Barco", "Christie", "Sony", "Otro"]
+
+#: Columna «Contacto» (se puede ocultar desde la cabecera).
+COL_CONTACT = 6
 
 
 def _is_player(device) -> bool:
@@ -1165,7 +1170,7 @@ class DiscoverDialog(QDialog):
         )
         form.addWidget(self.community)
 
-        self.btn_scan = QPushButton(tr("🔍 Escanear"))
+        self.btn_scan = QPushButton(tr("Escanear"))
         self.btn_scan.setObjectName("primary")
         self.btn_scan.clicked.connect(self.start_scan)
         form.addWidget(self.btn_scan)
@@ -1251,7 +1256,7 @@ class DiscoverDialog(QDialog):
         self.ok_button.setEnabled(False)
         self.table.setRowCount(0)
         self.progress.setText(tr("Preparando el escaneo…"))
-        self.progress.setStyleSheet("color: #0969da; font-weight: 600;")
+        self.progress.setStyleSheet(f"color: {theme_color('accent')}; font-weight: 600;")
 
         if self.settings:
             self.settings.set("discovery_range", target)
@@ -1266,7 +1271,7 @@ class DiscoverDialog(QDialog):
             self.btn_scan.setEnabled(True)
             if result.error:
                 self.progress.setText(result.error)
-                self.progress.setStyleSheet("color: #cf222e; font-weight: 600;")
+                self.progress.setStyleSheet(f"color: {theme_color('err')}; font-weight: 600;")
                 self.btn_scan.setEnabled(True)
                 return
             self._fill(result)
@@ -1274,12 +1279,12 @@ class DiscoverDialog(QDialog):
             self.progress.setText(
                 tr("{v0} direcciones · {v1} responden · {v2} sirven para KDM · {v3} otros").format(v0=result.targets, v1=result.alive, v2=n_sala, v3=len(result.devices) - n_sala)
             )
-            self.progress.setStyleSheet("color: #1a7f37; font-weight: 600;")
+            self.progress.setStyleSheet(f"color: {theme_color('ok')}; font-weight: 600;")
 
         def failed(message: str) -> None:
             self.btn_scan.setEnabled(True)
             self.progress.setText(message)
-            self.progress.setStyleSheet("color: #cf222e; font-weight: 600;")
+            self.progress.setStyleSheet(f"color: {theme_color('err')}; font-weight: 600;")
 
         worker.launch(self, job, done, failed)
 
@@ -1358,12 +1363,12 @@ class DiscoverDialog(QDialog):
                     item = QTableWidgetItem(str(value))
                     if not player:
                         # «Otro» (PC, impresora…): apagado, no confundir.
-                        item.setForeground(QColor("#57606a"))
+                        item.setForeground(QColor(theme_color("textDim")))
                     elif col == 3 and not device.vendor:
-                        item.setForeground(QColor("#9a6700"))
+                        item.setForeground(QColor(theme_color("warn")))
                     elif col == 5 and not device.serial:
                         # Sin serie no se podrá pedir el certificado después.
-                        item.setForeground(QColor("#9a6700"))
+                        item.setForeground(QColor(theme_color("warn")))
                     self.table.setItem(row, col, item)
         finally:
             self.table.blockSignals(False)
@@ -1452,14 +1457,14 @@ class ScreensPage(QWidget):
 
         bar = QHBoxLayout()
         bar.setSpacing(8)
-        self.btn_add = QPushButton(tr("＋ Nueva sala"))
+        self.btn_add = QPushButton(tr("Nueva sala"))
         self.btn_add.setObjectName("primary")
-        self.btn_import = QPushButton(tr("⇩ Importar lista"))
+        self.btn_import = QPushButton(tr("Importar lista"))
         self.btn_import.setToolTip(
             tr("Pegar una lista «serial → sala» (como la del TMS) para crear todas "
             "las salas de una vez")
         )
-        self.btn_discover = QPushButton(tr("🔎 Descubrir red"))
+        self.btn_discover = QPushButton(tr("Descubrir red"))
         self.btn_discover.setToolTip(
             tr("Escanea el rango de la red de sala, identifica los equipos "
             "(SNMP / web / puertos) y crea las salas con su IP y modelo")
@@ -1467,24 +1472,35 @@ class ScreensPage(QWidget):
         self.btn_edit = QPushButton(tr("Editar"))
         self.btn_del = QPushButton(tr("Eliminar"))
         self.btn_del.setObjectName("danger")
-        self.btn_dolby = QPushButton(tr("⇩ Cert. Dolby"))
+        self.btn_dolby = QPushButton(tr("Cert. Dolby"))
         self.btn_dolby.setToolTip(
             tr("Descarga el certificado de la sala desde dolbycustomer.com usando "
             "su número de serie (portal público de Dolby)")
         )
-        self.btn_ping = QPushButton(tr("📶 Probar IP"))
+        self.btn_ping = QPushButton(tr("Probar IP"))
         self.btn_ping.setToolTip(
             tr("Comprueba la comunicación con la IP de gestión y la de contenido "
             "(ping)")
         )
         for b in (self.btn_add, self.btn_import, self.btn_discover,
-                  self.btn_dolby, self.btn_ping, self.btn_edit, self.btn_del):
+                  self.btn_edit, self.btn_del):
             bar.addWidget(b)
         bar.addStretch(1)
-        self.status = QLabel("")
-        self.status.setObjectName("muted")
-        bar.addWidget(self.status)
         layout.addLayout(bar)
+
+        # Segunda fila: certificado e IP, con el estado a la derecha.
+        bar2 = QHBoxLayout()
+        bar2.setSpacing(8)
+        bar2.addWidget(self.btn_dolby)
+        bar2.addWidget(self.btn_ping)
+        self.status = ElidedLabel("")
+        self.status.setObjectName("muted")
+        self.status.setAlignment(
+            Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
+        )
+        self.status.setMaximumWidth(420)
+        bar2.addWidget(self.status, 1)
+        layout.addLayout(bar2)
 
         self.table = QTableWidget(0, len(COLUMNS))
         self.table.setHorizontalHeaderLabels(COLUMNS)
@@ -1497,10 +1513,16 @@ class ScreensPage(QWidget):
         # Anchos fijos (la columna 1 «Equipo» se estira). NO ResizeToContents:
         # Qt vuelve a medir todas las filas en cada setItem → coste cuadrático.
         header.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        for col, width in {0: 150, 2: 110, 3: 180, 4: 140, 5: 130,
-                           6: 170, 7: 70}.items():
+        for col, width in {0: 170, 2: 110, 3: 180, 4: 140, 5: 165,
+                           6: 160, 7: 80}.items():
             header.setSectionResizeMode(col, QHeaderView.ResizeMode.Fixed)
             self.table.setColumnWidth(col, width)
+        # «Contacto» suele estar vacía: oculta de serie para dejar sitio a lo
+        # importante. Se recupera con el botón derecho en la cabecera.
+        if not bool(self.window.settings.get("screen_show_contact", False)):
+            self.table.setColumnHidden(COL_CONTACT, True)
+        header.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        header.customContextMenuRequested.connect(self._header_menu)
         # Orden al pulsar la cabecera: por defecto, por nombre de sala.
         table_sort.enable_sort(self.table, section=0)
         # Botón derecho sobre una sala: duplicar (salas que comparten equipo)
@@ -1549,7 +1571,10 @@ class ScreensPage(QWidget):
                     if col == 0:
                         item.setData(table_sort.ID_ROLE, r["id"])
                     if col == 7:
-                        item.setForeground(QColor("#1a7f37" if r["enabled"] else "#57606a"))
+                        item.setForeground(QColor(
+                            theme_color("ok") if r["enabled"]
+                            else theme_color("textDim")
+                        ))
                     self.table.setItem(i, col, item)
         finally:
             self.table.setUpdatesEnabled(True)
@@ -1558,11 +1583,27 @@ class ScreensPage(QWidget):
         pending = len([r for r in rows if not r["cert_cn"]])
         if pending:
             self.status.setText(tr("⚠ {v0} sala(s) sin certificado").format(v0=pending))
-            self.status.setStyleSheet("color: #9a6700; font-weight: 600;")
+            self.status.setStyleSheet(f"color: {theme_color('warn')}; font-weight: 600;")
         else:
             self.status.setText(tr("{v0} sala(s) configurada(s)").format(v0=len(rows)))
-            self.status.setStyleSheet("color: #57606a;")
+            self.status.setStyleSheet(f"color: {theme_color('textDim')};")
         self._on_select()
+
+    def _header_menu(self, pos) -> None:
+        """Botón derecho en la cabecera: mostrar u ocultar «Contacto»."""
+        menu = QMenu(self)
+        act_contact = menu.addAction(tr("Mostrar columna «Contacto»"))
+        act_contact.setCheckable(True)
+        act_contact.setChecked(not self.table.isColumnHidden(COL_CONTACT))
+        chosen = menu.exec(self.table.horizontalHeader().mapToGlobal(pos))
+        if chosen is act_contact:
+            shown = act_contact.isChecked()
+            self.table.setColumnHidden(COL_CONTACT, not shown)
+            self.window.settings.set("screen_show_contact", shown)
+            try:
+                self.window.settings.save()
+            except OSError:
+                pass
 
     def _current_id(self) -> int | None:
         return table_sort.row_id(self.table, self._row_ids)
@@ -1653,7 +1694,7 @@ class ScreensPage(QWidget):
         db = self.window.db
         self.btn_ping.setEnabled(False)
         self.status.setText(tr("Haciendo ping…"))
-        self.status.setStyleSheet("color: #9a6700; font-weight: 600;")
+        self.status.setStyleSheet(f"color: {theme_color('warn')}; font-weight: 600;")
 
         def job(progress):
             results = []
@@ -1672,9 +1713,9 @@ class ScreensPage(QWidget):
                 for label, _h, detail in results
             ))
             self.status.setStyleSheet(
-                "color: #1a7f37; font-weight: 600;"
+                f"color: {theme_color('ok')}; font-weight: 600;"
                 if all_ok
-                else "color: #cf222e; font-weight: 600;"
+                else f"color: {theme_color('err')}; font-weight: 600;"
             )
             db.log(tr("Prueba de IP: {v0}").format(v0=" | ".join(lines)),
                    "info" if all_ok else "warn")
@@ -1686,7 +1727,7 @@ class ScreensPage(QWidget):
             self.btn_ping.setEnabled(True)
             self._on_select()
             self.status.setText(message)
-            self.status.setStyleSheet("color: #cf222e; font-weight: 600;")
+            self.status.setStyleSheet(f"color: {theme_color('err')}; font-weight: 600;")
 
         worker.launch(self, job, done, failed)
 
@@ -1710,7 +1751,7 @@ class ScreensPage(QWidget):
         db = self.window.db
         self.btn_dolby.setEnabled(False)
         self.status.setText(tr("Pidiendo el certificado de {v0} a Dolby…").format(v0=serial))
-        self.status.setStyleSheet("color: #9a6700; font-weight: 600;")
+        self.status.setStyleSheet(f"color: {theme_color('warn')}; font-weight: 600;")
 
         def job(progress):
             progress(tr("Consultando dolbycustomer.com con la serie {v0}…").format(v0=serial))
@@ -1729,7 +1770,7 @@ class ScreensPage(QWidget):
             db.log(tr("Certificado de Dolby descargado para {v0} → CN «{v1}» ({v2})").format(v0=serial, v1=cn, v2=name))
             rematched = maintenance.rematch_unmatched(db)
             self.status.setText(tr("Certificado {v0} · CN {v1}").format(v0=name, v1=cn))
-            self.status.setStyleSheet("color: #1a7f37; font-weight: 600;")
+            self.status.setStyleSheet(f"color: {theme_color('ok')}; font-weight: 600;")
             self.refresh()
             self.window.pages["kdms"].refresh()
             self.window.pages["dashboard"].refresh()
@@ -1739,7 +1780,7 @@ class ScreensPage(QWidget):
         def failed(message: str) -> None:
             self.btn_dolby.setEnabled(True)
             self.status.setText(message)
-            self.status.setStyleSheet("color: #cf222e; font-weight: 600;")
+            self.status.setStyleSheet(f"color: {theme_color('err')}; font-weight: 600;")
             db.log(tr("Descarga de certificado Dolby ({v0}): {v1}").format(v0=serial, v1=message), "error")
             QMessageBox.critical(
                 self,

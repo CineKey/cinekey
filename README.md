@@ -98,7 +98,7 @@ Autor: **CineKey authors**.
 ## Descargar y abrir (empieza aquí)
 
 1. Entra en la página de **Releases** del repositorio y descarga
-   **`CineKey-v0.5.1.zip`**.
+   **`CineKey-v0.6.zip`**.
 2. Descomprímelo (clic derecho → *Extraer todo*).
 3. Abre **`CineKey.exe`**. Ya está.
 
@@ -353,6 +353,16 @@ ve en español, nunca vacía.
 Para desarrolladores: tras cambiar texto en el código, ejecutar `py traducir.py`
 (actualiza `i18n/cinekey_en.ts`, informa de cadenas sin traducir y de
 traducciones huérfanas, y recompila `i18n/cinekey_en.qm`) antes de buildear.
+
+---
+
+## Aspecto
+
+*Ajustes → Aspecto* permite elegir **Claro** (el de siempre, para oficina),
+**Oscuro** (para cabina con poca luz) o **Auto** (sigue el modo de Windows).
+El cambio se aplica al momento y se recuerda entre arranques. Los dos temas
+están completos en español e inglés, y el menú lateral usa iconos que adaptan
+su color al tema y al estado activo.
 
 ---
 

@@ -37,8 +37,9 @@ from app.ui.theme import apply_theme, app_icon
 def main() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("CineKey")
-    app.setApplicationDisplayName("CineKey")
     app.setOrganizationName("CineKey")
+    # Sin `setApplicationDisplayName`: en Windows algunas versiones de Qt lo
+    # añaden a la barra de título («… - CineKey») y el nombre salía dos veces.
     app.setWindowIcon(app_icon())
 
     # Versiones <= 0.3 guardaban `data/` junto al .exe; ahora va a %APPDATA%.
@@ -69,6 +70,16 @@ def main() -> int:
         pass
 
     settings = Settings()
+    # Tema: «dark» era el valor por defecto de versiones anteriores pero no
+    # se aplicaba nunca. Si el usuario no lo eligió, se queda en claro.
+    theme_mode = str(settings.get("theme", "light") or "light")
+    if theme_mode == "dark" and not settings.get("theme_choice_made", False):
+        theme_mode = "light"
+        settings.set("theme", "light")
+        try:
+            settings.save()
+        except OSError:
+            pass
     # Idioma antes que nada: los `tr()` de módulo (etiquetas, constantes de
     # pantalla) se evalúan al importar las páginas, así que el traductor
     # tiene que estar ya instalado cuando se importen.
@@ -79,10 +90,17 @@ def main() -> int:
     db = Database(settings.db_path)
     db.init_schema()
 
-    apply_theme(app)
+    apply_theme(app, theme_mode)
 
     window = MainWindow(db, settings)
     window.show()
+
+    # «Auto» sigue el modo de Windows: si el operador lo cambia con la app
+    # abierta, se repinta sin reiniciar.
+    if theme_mode == "auto" and hasattr(app.styleHints(), "colorSchemeChanged"):
+        app.styleHints().colorSchemeChanged.connect(
+            lambda _scheme=None: window.apply_theme_change()
+        )
 
     return app.exec()
 
