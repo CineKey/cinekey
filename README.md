@@ -1,6 +1,6 @@
-# CineKey
-
-**Gestor de KDM para cines.**
+<p align="center">
+  <img src="assets/banner.svg" alt="CineKey — Gestor de KDM para cines" width="880">
+</p>
 
 **Para Windows 10 y 11.** No hace falta Linux, ni instalar Python, ni abrir la
 consola: se descarga un `.zip`, se descomprime y se abre `CineKey.exe`.
