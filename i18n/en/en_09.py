@@ -86,4 +86,13 @@ TRANSLATIONS = {
     "Buscar ahora": "Fetch now",
     "Recuperar buzón": "Recover mailbox",
     "Importar manualmente": "Import manually",
+    "FTPS (TLS explícito)": "FTPS (explicit TLS)",
+    "Cifra la conexión con AUTH TLS. El FTPS implícito del puerto 990 no "
+    "está soportado: use el puerto 21.":
+        "Encrypts the connection with AUTH TLS. Implicit FTPS on port 990 is "
+        "not supported: use port 21.",
+    "El puerto 990 es FTPS implícito y no está soportado. Use el puerto 21 "
+    "y marque «FTPS (TLS explícito)».":
+        "Port 990 is implicit FTPS and is not supported. Use port 21 and "
+        'tick "FTPS (explicit TLS)".',
 }

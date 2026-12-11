@@ -179,6 +179,34 @@ def _secret(value: str) -> str:
     return value
 
 
+IMPLICIT_FTPS_WARNING = (
+    "El puerto 990 es FTPS implícito y ftplib no lo soporta. Use el puerto "
+    "21 con «FTPS (TLS explícito)» o el FTP sin cifrar que indique la sala."
+)
+
+
+def _ftp_class(port: int, tls: bool):
+    """Clase de ftplib según la ficha: FTPS explícito solo si se pidió.
+
+    `ftplib` negocia AUTH TLS (FTPS explícito) en cualquier puerto, pero no
+    habla el FTPS implícito del 990. Se avisa antes de intentarlo para no
+    acabar en un timeout que no explica nada.
+    """
+    from ftplib import FTP, FTP_TLS
+
+    if int(port or 21) == 990:
+        raise RuntimeError(IMPLICIT_FTPS_WARNING)
+    return FTP_TLS if tls else FTP
+
+
+def _screen_tls(screen) -> bool:
+    """Columna `ftp_tls` de la sala (tolerante a filas antiguas en pruebas)."""
+    try:
+        return bool(screen["ftp_tls"])
+    except (IndexError, KeyError):
+        return False
+
+
 def _kdm_xml_path(row) -> Path | None:
     return resolve_data_path(str(row["delivery_detail"] or ""))
 
@@ -204,7 +232,7 @@ def _is_expired(row) -> bool:
 
 def _ftp_upload(screen, src: Path) -> str:
     """Sube el XML por FTP (o FTPS si el puerto es 990). Devuelve el detalle."""
-    from ftplib import FTP, FTP_TLS, error_reply, error_perm, error_temp
+    from ftplib import FTP_TLS, error_reply, error_perm, error_temp
 
     host = str(screen["ftp_host"] or "").strip()
     if not host:
@@ -218,12 +246,11 @@ def _ftp_upload(screen, src: Path) -> str:
     for attempt in range(1, RETRIES + 1):
         ftp = None
         try:
-            cls = FTP_TLS if port == 990 else FTP
-            ftp = cls()
+            ftp = _ftp_class(port, _screen_tls(screen))()
             ftp.connect(host, port, timeout=20)
+            ftp.login(user, password)
             if isinstance(ftp, FTP_TLS):
                 ftp.prot_p()
-            ftp.login(user, password)
             if remote_dir:
                 ftp.cwd(remote_dir)
             with src.open("rb") as handle:
@@ -330,23 +357,24 @@ def _gdc_stage_ftp(screen, src: Path) -> tuple[str, Callable[[], None]]:
 
     Devuelve (URL para <source>, función de limpieza).
     """
-    from ftplib import FTP, FTP_TLS
+    from ftplib import FTP_TLS
 
     host = str(screen["ftp_host"] or "").strip()
     port = int(screen["ftp_port"] or 21)
     user = str(screen["ftp_user"] or "").strip() or "anonymous"
     password = _secret(str(screen["ftp_password"] or ""))
     remote_dir = str(screen["ftp_path"] or "").strip().rstrip("/")
+    tls = _screen_tls(screen)
 
     last_error = ""
     for attempt in range(1, RETRIES + 1):
         ftp = None
         try:
-            ftp = FTP_TLS() if port == 990 else FTP()
+            ftp = _ftp_class(port, tls)()
             ftp.connect(host, port, timeout=20)
+            ftp.login(user, password)
             if isinstance(ftp, FTP_TLS):
                 ftp.prot_p()
-            ftp.login(user, password)
             if remote_dir:
                 try:
                     ftp.cwd(remote_dir)
@@ -362,7 +390,7 @@ def _gdc_stage_ftp(screen, src: Path) -> tuple[str, Callable[[], None]]:
                 base = f"ftp://{user}:{password}@{host}:{port}"
             return f"{base}/{remote_dir}/" if remote_dir else f"{base}/", \
                 lambda: _gdc_stage_cleanup(host, port, user, password,
-                                           remote_dir, src.name)
+                                           remote_dir, src.name, tls)
         except Exception as exc:  # noqa: BLE001
             last_error = str(exc)
             if attempt < RETRIES:
@@ -380,16 +408,16 @@ def _gdc_stage_ftp(screen, src: Path) -> tuple[str, Callable[[], None]]:
 
 
 def _gdc_stage_cleanup(host: str, port: int, user: str, password: str,
-                       remote_dir: str, filename: str) -> None:
+                       remote_dir: str, filename: str, tls: bool = False) -> None:
     """Borra el fichero temporal del servidor FTP intermedio."""
-    from ftplib import FTP, FTP_TLS
+    from ftplib import FTP_TLS
 
     try:
-        ftp = FTP_TLS() if port == 990 else FTP()
+        ftp = _ftp_class(port, tls)()
         ftp.connect(host, port, timeout=20)
+        ftp.login(user, password)
         if isinstance(ftp, FTP_TLS):
             ftp.prot_p()
-        ftp.login(user, password)
         if remote_dir:
             ftp.cwd(remote_dir)
         ftp.delete(filename)
@@ -877,22 +905,22 @@ def verify_delivered(db, settings, kdm_ids: list[int],
 # -- orquestador -------------------------------------------------------------
 
 def test_ftp_connection(host: str, port: int, user: str, password_token: str,
-                        remote_dir: str = "") -> str:
+                        remote_dir: str = "", tls: bool = False) -> str:
     """Prueba de conexión FTP sin subir nada. Devuelve el detalle o lanza error."""
-    from ftplib import FTP, FTP_TLS
+    from ftplib import FTP_TLS
 
     host = (host or "").strip()
     if not host:
         raise RuntimeError("Falta el servidor FTP")
     password = _secret(password_token or "")
-    cls = FTP_TLS if int(port or 21) == 990 else FTP
+    cls = _ftp_class(int(port or 21), tls)
     ftp = cls()
     try:
         ftp.connect(host, int(port or 21), timeout=20)
         welcome = (ftp.getwelcome() or "").strip()
+        ftp.login((user or "").strip() or "anonymous", password)
         if isinstance(ftp, FTP_TLS):
             ftp.prot_p()
-        ftp.login((user or "").strip() or "anonymous", password)
         if remote_dir:
             ftp.cwd(remote_dir)
         try:

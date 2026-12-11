@@ -180,10 +180,10 @@ def _ftp_probe_port(ip: str, port: int, timeout: float = 4.0) -> dict:
         ftp.connect(ip, port, timeout=timeout)
         result["open"] = True
         result["banner"] = (ftp.getwelcome() or "").strip()[:160]
-        if isinstance(ftp, FTP_TLS):
-            ftp.prot_p()
         try:
             ftp.login("anonymous", "")
+            if isinstance(ftp, FTP_TLS):
+                ftp.prot_p()
             result["detail"] = "acepta acceso anónimo"
         except error_perm as exc:
             result["detail"] = f"pide usuario y contraseña ({exc})"
@@ -199,7 +199,8 @@ def _ftp_probe_port(ip: str, port: int, timeout: float = 4.0) -> dict:
     return result
 
 
-def _ftp_test(host: str, port: int, user: str, remote_dir: str) -> str:
+def _ftp_test(host: str, port: int, user: str, remote_dir: str,
+              tls: bool = False) -> str:
     """Prueba el FTP de la ficha **sin contraseña** (solo lectura).
 
     Se prueba el acceso anónimo a propósito: el informe no debe llevar
@@ -207,15 +208,18 @@ def _ftp_test(host: str, port: int, user: str, remote_dir: str) -> str:
     """
     from ftplib import FTP, FTP_TLS
 
-    cls = FTP_TLS if int(port or 21) == 990 else FTP
+    if int(port or 21) == 990:
+        return ("FTP 990 es FTPS implícito y no está soportado; use el 21 "
+                "con FTPS explícito")
+    cls = FTP_TLS if tls else FTP
     ftp = cls()
     try:
         ftp.connect(host, int(port or 21), timeout=15)
         welcome = (ftp.getwelcome() or "").strip()
-        if isinstance(ftp, FTP_TLS):
-            ftp.prot_p()
         try:
             ftp.login(user or "anonymous", "")
+            if isinstance(ftp, FTP_TLS):
+                ftp.prot_p()
         except Exception:  # noqa: BLE001 - pide contraseña: es lo normal
             return (f"FTP {host}:{port} responde y pide contraseña"
                     + (f" · «{welcome[:60]}»" if welcome else ""))
@@ -521,6 +525,7 @@ def _protocol_probes(ip: str, screen: dict, progress=None) -> list[dict]:
                 host, int(screen.get("ftp_port") or 21),
                 str(screen.get("ftp_user") or ""),
                 str(screen.get("ftp_path") or ""),
+                bool(screen.get("ftp_tls")),
             ))
         except Exception as exc:  # noqa: BLE001
             note("FTP de la ficha", method_probe.short_error(exc))

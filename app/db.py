@@ -41,6 +41,7 @@ CREATE TABLE IF NOT EXISTS screens (
     ftp_user        TEXT DEFAULT '',
     ftp_password    TEXT DEFAULT '',
     ftp_path        TEXT DEFAULT '',
+    ftp_tls         INTEGER NOT NULL DEFAULT 0,  -- FTPS explícito (AUTH TLS)
     cert_pem        TEXT DEFAULT '',             -- certificado público X.509 de la sala
     cert_cn         TEXT DEFAULT '',             -- Common Name extraído del certificado
     contact_name    TEXT DEFAULT '',
@@ -148,6 +149,11 @@ class Database:
                 self.conn.execute(
                     "ALTER TABLE screens ADD COLUMN ip_content TEXT DEFAULT ''"
                 )
+            if "ftp_tls" not in cols:
+                self.conn.execute(
+                    "ALTER TABLE screens ADD COLUMN ftp_tls "
+                    "INTEGER NOT NULL DEFAULT 0"
+                )
             kdm_cols = {row[1] for row in self.conn.execute("PRAGMA table_info(kdms)")}
             if "delivery_msg" not in kdm_cols:
                 self.conn.execute(
@@ -230,10 +236,10 @@ class Database:
         fields = [
             "name", "auditorium", "vendor", "model", "ip", "ip_content", "serial",
             "delivery_method", "ftp_host", "ftp_port", "ftp_user", "ftp_password",
-            "ftp_path", "cert_pem", "cert_cn", "contact_name", "contact_email",
-            "inform_on_ingest", "warn_after_mins", "enabled",
+            "ftp_path", "ftp_tls", "cert_pem", "cert_cn", "contact_name",
+            "contact_email", "inform_on_ingest", "warn_after_mins", "enabled",
         ]
-        values = [data.get(f, "" if f not in ("ftp_port", "warn_after_mins") else 0) for f in fields]
+        values = [data.get(f, "" if f not in ("ftp_port", "warn_after_mins", "ftp_tls") else 0) for f in fields]
         if screen_id:
             sets = ", ".join(f"{f} = ?" for f in fields)
             self.execute(

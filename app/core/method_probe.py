@@ -139,13 +139,14 @@ def probe_dolby(ip: str, port: int = DOLBY_PORT, timeout: float = 8.0) -> Probe:
 
 
 def probe_ftp(host: str, port: int = 21, user: str = "",
-              password_token: str = "", remote_dir: str = "") -> Probe:
+              password_token: str = "", remote_dir: str = "",
+              tls: bool = False) -> Probe:
     """¿Se puede entrar en el FTP de destino? (conexión y ruta, sin subir)."""
     if not (host or "").strip():
         return Probe("ftp", False, "no hay servidor FTP configurado en la ficha")
     try:
         detail = delivery.test_ftp_connection(
-            host, port, user, password_token, remote_dir
+            host, port, user, password_token, remote_dir, tls
         )
     except Exception as exc:  # noqa: BLE001
         return Probe("ftp", False, f"{host}:{port} → {exc}")
@@ -195,7 +196,7 @@ def probe(ip: str, vendor: str = "", gdc_port: int = GDC_PORT,
         results.append(probe_ftp(
             str(ftp.get("host", "")), int(ftp.get("port", 21) or 21),
             str(ftp.get("user", "")), str(ftp.get("pass", "")),
-            str(ftp.get("dir", "")),
+            str(ftp.get("dir", "")), bool(ftp.get("tls", False)),
         ))
     else:
         results.append(Probe("ftp", False, "sin servidor FTP configurado"))

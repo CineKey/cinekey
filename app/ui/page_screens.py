@@ -365,6 +365,15 @@ class ScreenDialog(QDialog):
         self._existing_ftp_pass = str(row["ftp_password"]) if row else ""
         self.ftp_path = QLineEdit(str(row["ftp_path"]) if row else "")
         self.ftp_path.setPlaceholderText(tr("/kdm o /ingest"))
+        self.ftp_tls = QCheckBox(tr("FTPS (TLS explícito)"))
+        self.ftp_tls.setToolTip(
+            tr("Cifra la conexión con AUTH TLS. El FTPS implícito del puerto "
+               "990 no está soportado: use el puerto 21.")
+        )
+        self.ftp_tls.setChecked(bool(row["ftp_tls"]) if row else False)
+        self.ftp_port_note = QLabel("")
+        self.ftp_port_note.setWordWrap(True)
+        self.ftp_port_note.setVisible(False)
         grid.addWidget(QLabel(tr("Servidor")), 0, 0)
         grid.addWidget(self.ftp_host, 0, 1)
         grid.addWidget(QLabel(tr("Puerto")), 0, 2)
@@ -375,13 +384,17 @@ class ScreenDialog(QDialog):
         grid.addWidget(self.ftp_pass, 1, 3)
         grid.addWidget(QLabel(tr("Ruta")), 2, 0)
         grid.addWidget(self.ftp_path, 2, 1, 1, 3)
+        grid.addWidget(self.ftp_tls, 3, 1, 1, 3)
+        grid.addWidget(self.ftp_port_note, 4, 1, 1, 3)
         self.btn_test_ftp = QPushButton(tr("Probar conexión FTP"))
         self.btn_test_ftp.setToolTip(
             tr("Abre el servidor, entra con el usuario indicado y lista la ruta.\n"
             "No sube ningún fichero.")
         )
-        grid.addWidget(self.btn_test_ftp, 3, 1, 1, 3)
+        grid.addWidget(self.btn_test_ftp, 5, 1, 1, 3)
         grid.setColumnStretch(1, 1)
+        self.ftp_port.valueChanged.connect(self._update_ftp_port_note)
+        self._update_ftp_port_note()
         outer.addWidget(self.ftp_group)
 
         # Aviso del método GDC: explica para qué vale ese servidor FTP.
@@ -762,6 +775,7 @@ class ScreenDialog(QDialog):
             "user": self.ftp_user.text().strip(),
             "pass": self.ftp_pass.text() or self._existing_ftp_pass,
             "dir": self.ftp_path.text().strip(),
+            "tls": self.ftp_tls.isChecked(),
         }
         original = self.btn_probe_method.text()
         self.btn_probe_method.setEnabled(False)
@@ -833,6 +847,7 @@ class ScreenDialog(QDialog):
             "ftp_port": self.ftp_port.value(),
             "ftp_user": self.ftp_user.text().strip(),
             "ftp_path": self.ftp_path.text().strip(),
+            "ftp_tls": 1 if self.ftp_tls.isChecked() else 0,
             "cert_cn": self.cert_cn.text().strip(),
         })
 
@@ -873,6 +888,16 @@ class ScreenDialog(QDialog):
         worker.launch(self, job, done, failed,
                       on_progress=lambda text: self.btn_report.setText(text))
 
+    def _update_ftp_port_note(self) -> None:
+        """Avisa de que el 990 es FTPS implícito, que ftplib no soporta."""
+        implicit = int(self.ftp_port.value()) == 990
+        self.ftp_port_note.setVisible(implicit)
+        if implicit:
+            self.ftp_port_note.setText(
+                tr("El puerto 990 es FTPS implícito y no está soportado. "
+                   "Use el puerto 21 y marque «FTPS (TLS explícito)».")
+            )
+
     def _test_ftp(self) -> None:
         """Comprueba la conexión FTP con los datos del formulario (sin subir nada)."""
         host = self.ftp_host.text().strip()
@@ -885,6 +910,7 @@ class ScreenDialog(QDialog):
         port = int(self.ftp_port.value())
         user = self.ftp_user.text().strip()
         remote_dir = self.ftp_path.text().strip()
+        tls = self.ftp_tls.isChecked()
         original = self.btn_test_ftp.text()
         self.btn_test_ftp.setEnabled(False)
         self.btn_test_ftp.setText(tr("Conectando…"))
@@ -892,7 +918,7 @@ class ScreenDialog(QDialog):
         def job(progress):
             progress(tr("Conectando a {v0}:{v1}…").format(v0=host, v1=port))
             return delivery.test_ftp_connection(
-                host, port, user, password, remote_dir
+                host, port, user, password, remote_dir, tls
             )
 
         def done(detail: str) -> None:
@@ -966,6 +992,7 @@ class ScreenDialog(QDialog):
             "ftp_user": self.ftp_user.text().strip(),
             "ftp_password": encrypt(new_pass) if new_pass else self._existing_ftp_pass,
             "ftp_path": self.ftp_path.text().strip(),
+            "ftp_tls": 1 if self.ftp_tls.isChecked() else 0,
             "cert_pem": self._cert_pem,
             "cert_cn": self.cert_cn.text().strip(),
             "contact_name": self.contact_name.text().strip(),
