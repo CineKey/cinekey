@@ -138,6 +138,10 @@ class Database:
         self.conn = sqlite3.connect(str(self.path), check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA foreign_keys = ON")
+        # WAL deja leer mientras se escribe y busy_timeout evita el clásico
+        # «database is locked» cuando coinciden la interfaz y un hilo de fondo.
+        self.conn.execute("PRAGMA journal_mode = WAL")
+        self.conn.execute("PRAGMA busy_timeout = 5000")
         self._lock = threading.RLock()
 
     def init_schema(self) -> None:
@@ -365,14 +369,27 @@ class Database:
             "delivery_msg", "target_screen_id",
         ]
         values = [data.get(f) for f in fields]
-        if kdm_id:
-            sets = ", ".join(f"{f} = ?" for f in fields)
-            self.execute(f"UPDATE kdms SET {sets} WHERE id = ?", values + [kdm_id])
-            return kdm_id
-        placeholders = ", ".join("?" for _ in fields)
-        return self.execute(
-            f"INSERT INTO kdms ({', '.join(fields)}) VALUES ({placeholders})", values
-        )
+        try:
+            if kdm_id:
+                sets = ", ".join(f"{f} = ?" for f in fields)
+                self.execute(f"UPDATE kdms SET {sets} WHERE id = ?", values + [kdm_id])
+                return kdm_id
+            placeholders = ", ".join("?" for _ in fields)
+            return self.execute(
+                f"INSERT INTO kdms ({', '.join(fields)}) VALUES ({placeholders})", values
+            )
+        except sqlite3.IntegrityError:
+            # Otra pasada guardó el mismo KDM entre la comprobación y el
+            # INSERT: no es un fallo, ya está en la base. Se devuelve su id.
+            existing = self.one(
+                "SELECT id FROM kdms WHERE kdm_uuid = ? AND cpl_uuid = ? "
+                "AND target_cn = ? AND filename = ?",
+                (data.get("kdm_uuid"), data.get("cpl_uuid"),
+                 data.get("target_cn"), data.get("filename")),
+            )
+            if existing is not None:
+                return int(existing["id"])
+            raise
 
     def kdm_exists(self, kdm_uuid: str, cpl_uuid: str, target_cn: str,
                    filename: str = "") -> bool:

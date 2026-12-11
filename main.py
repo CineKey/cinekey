@@ -21,7 +21,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from PySide6.QtWidgets import QApplication
+from PySide6.QtCore import QLockFile
+from PySide6.QtWidgets import QApplication, QMessageBox
 
 from app.config import (
     DATA_DIR,
@@ -42,6 +43,24 @@ def main() -> int:
     # añaden a la barra de título («… - CineKey») y el nombre salía dos veces.
     app.setWindowIcon(app_icon())
 
+    # Una sola instancia: dos CineKey escribiendo la misma base SQLite es lo
+    # que provoca bloqueos y datos a medias. El candado vive en `data/` y se
+    # libera solo al cerrar el proceso.
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    lock = QLockFile(str(DATA_DIR / "cinekey.lock"))
+    if not lock.tryLock(100):
+        QMessageBox.warning(
+            None,
+            "CineKey",
+            "CineKey ya está abierto. Cierre la otra ventana y vuelva a "
+            "intentarlo.\n\nSi está seguro de que no hay ninguna abierta, "
+            f"borre este fichero y arranque de nuevo:\n"
+            f"{DATA_DIR / 'cinekey.lock'}",
+        )
+        return 1
+    # La referencia tiene que seguir viva durante toda la sesión.
+    app._instance_lock = lock
+
     # Versiones <= 0.3 guardaban `data/` junto al .exe; ahora va a %APPDATA%.
     try:
         migrate_legacy_data()
@@ -50,8 +69,6 @@ def main() -> int:
     else:
         migration_error = None
     if migration_error is not None:
-        from PySide6.QtWidgets import QMessageBox
-
         QMessageBox.critical(
             None,
             "CineKey",
