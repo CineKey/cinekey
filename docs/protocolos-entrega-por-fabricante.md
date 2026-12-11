@@ -126,6 +126,11 @@ certificado leído = configurable.*
   `GET_INGEST_STATUS` (`queued`/`in_progress`/`completed`/`failed`/`cancelled`).
 - **Credenciales**: mejor **embebidas en la URL** (`ftp://user:pass@host:21`);
   algunos firmwares ignoran `<username>`/`<password>`.
+- **Origen en el SR-1000 probado**: solo monta **FTP** con las credenciales en
+  la URL. Un `source` `http://` se rechaza en pocos segundos con `Failed to
+  mount source location` y el equipo **no llega a hacer la petición HTTP**. El
+  servidor HTTP local de CineKey queda como último recurso para otros
+  firmwares; en el SR-1000 el camino real es el FTP intermedio de la sala.
 - **Verificación obligatoria**: tras `completed`, buscar el `MessageId` en
   `GET_KDM_LIST`. GDC a veces borra el job de la lista, y «completado» no
   significa «instalado».

@@ -197,6 +197,12 @@ entregan igual, y aquí se dice tal cual, sin adornos:
 | **Christie** (IMB-S2/S3/S4, CineLife+) | FTP del IMB (puerto 21) o su web | ⚠️ **Sin probar en equipo real** |
 | **Cualquier TMS o servidor** | Carpeta / FTP | ✅ Vía universal |
 
+En el **GDC SR-1000** probado en sala, el firmware solo admite origen **FTP**
+en `INGEST_FILE`: con `http://` responde `Failed to mount source location` y ni
+siquiera llega a pedir el fichero. Por eso CineKey entrega al GDC a través de un
+FTP intermedio (por ejemplo, la LMS) y confirma después la KDM en
+`GET_KDM_LIST`.
+
 Los cuatro de «sin probar» están **configurados y documentados** con lo que
 dicen sus manuales, pero hasta que no se prueben en una cabina no se promete
 nada: si tienes uno, el botón de abajo es justo para eso.
