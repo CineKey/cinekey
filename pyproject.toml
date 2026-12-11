@@ -1,6 +1,6 @@
 [project]
 name = "cinekey"
-version = "0.6"
+version = "0.6.1"
 description = "Gestor de KDM para cines digitales"
 readme = "README.md"
 requires-python = ">=3.10"
