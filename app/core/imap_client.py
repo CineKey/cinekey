@@ -94,7 +94,7 @@ def test_connection(host: str, port: int, username: str, password: str,
     except Exception as exc:  # noqa: BLE001
         return f"Conexión fallida: {exc}"
     try:
-        status, _ = conn.select(folder)
+        status, _ = conn.select(folder, readonly=True)
         if status.lower() != "ok":
             return f"No se pudo abrir la carpeta '{folder}': {status}"
         return ""
@@ -270,7 +270,7 @@ def fetch_latest(host: str, port: int, username: str, password: str,
         return FetchResult(ok=False, error=f"Conexión fallida: {exc}")
 
     try:
-        status, data = conn.select(folder)
+        status, data = conn.select(folder, readonly=True)
         if status.lower() != "ok":
             return FetchResult(ok=False, error=f"No se pudo abrir '{folder}': {status}")
 
@@ -296,7 +296,7 @@ def fetch_latest(host: str, port: int, username: str, password: str,
         for pos, num in enumerate(recent, start=1):
             if pos % 10 == 0:
                 report(f"Leyendo correo {pos}/{len(recent)}…")
-            status, msg_data = conn.fetch(num, "(RFC822)")
+            status, msg_data = conn.fetch(num, "(BODY.PEEK[])")
             if status.lower() != "ok" or not msg_data or not msg_data[0]:
                 result.skipped += 1
                 continue
