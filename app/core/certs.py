@@ -105,26 +105,17 @@ def _cn_with_cryptography(raw: bytes) -> tuple[str, str]:
     return attrs[0].value if isinstance(attrs[0].value, str) else attrs[0].value.decode(), pem
 
 
-def _cn_fallback(raw: bytes) -> tuple[str, str]:
-    """Si 'cryptography' no está instalado, intenta un CN textual en el PEM."""
-    text = raw.decode("ascii", errors="ignore")
-    match = re.search(r"(?:CN|commonName)\s*[=:]\s*([^/\n,]+)", text, re.IGNORECASE)
-    if not match:
-        raise CertError(
-            "No se pudo extraer el CN. Instale 'cryptography' "
-            "(pip install cryptography) o escriba el CN manualmente."
-        )
-    return match.group(1).strip(), text
-
-
 def certificate_from_bytes(raw: bytes) -> tuple[str, str]:
     """Devuelve (cn, texto_pem) a partir de los bytes de un certificado."""
     if not raw or not raw.strip():
         raise CertError("El certificado está vacío")
     try:
         return _cn_with_cryptography(raw)
-    except ImportError:
-        return _cn_fallback(raw)
+    except ImportError as exc:
+        raise CertError(
+            "Falta la librería 'cryptography', necesaria para leer "
+            "certificados. Instálela con: pip install cryptography"
+        ) from exc
     except CertError:
         raise
     except Exception as exc:  # noqa: BLE001
@@ -139,8 +130,11 @@ def load_certificate(path: str | Path) -> tuple[str, str]:
     raw = p.read_bytes()
     try:
         return _cn_with_cryptography(raw)
-    except ImportError:
-        return _cn_fallback(raw)
+    except ImportError as exc:
+        raise CertError(
+            "Falta la librería 'cryptography', necesaria para leer "
+            "certificados. Instálela con: pip install cryptography"
+        ) from exc
     except CertError:
         raise
     except Exception as exc:  # noqa: BLE001 - mensaje amigable
@@ -155,15 +149,15 @@ def load_certificate_text(text: str) -> str:
     try:
         cn, _ = _cn_with_cryptography(text.encode("ascii", errors="ignore"))
         return cn
-    except ImportError:
-        cn, _ = _cn_fallback(text.encode("ascii", errors="ignore"))
-        return cn
+    except ImportError as exc:
+        raise CertError(
+            "Falta la librería 'cryptography', necesaria para leer "
+            "certificados. Instálela con: pip install cryptography"
+        ) from exc
     except CertError:
         raise
-    except Exception:
-        # Puede ser un DER en base64 pegado sin cabeceras PEM
-        cn, _ = _cn_fallback(text.encode("ascii", errors="ignore"))
-        return cn
+    except Exception as exc:  # noqa: BLE001 - mensaje amigable
+        raise CertError(f"No se pudo leer el certificado: {exc}") from exc
 
 
 def summarize_pem(pem: str) -> str:
