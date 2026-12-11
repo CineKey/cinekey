@@ -36,6 +36,10 @@ from app.i18n import tr
 KEYWORDS = ("kdm", "key")
 VALID_EXTENSIONS = (".zip", ".xml")
 
+#: Topes de seguridad al abrir un ZIP (bomba de descompresión o ZIP gigante).
+MAX_XML_BYTES = 20 * 1024 * 1024
+MAX_ZIP_ENTRIES = 50
+
 
 @dataclass
 class FoundFile:
@@ -152,13 +156,25 @@ def _walk_parts(msg) -> list[tuple[str, bytes]]:
 
 
 def _expand_zip(filename: str, payload: bytes) -> list[tuple[str, bytes]]:
-    """Abre los ZIP y devuelve los .xml que contienen (si los hay)."""
+    """Abre los ZIP y devuelve los .xml que contienen (si los hay).
+
+    Con topes: un ZIP con más de `MAX_ZIP_ENTRIES` entradas se ignora y cada
+    XML se lee con un máximo de `MAX_XML_BYTES` (no se confía en el tamaño
+    que declara la cabecera del ZIP).
+    """
     try:
         with zipfile.ZipFile(BytesIO(payload)) as zf:
+            names = zf.namelist()
+            if len(names) > MAX_ZIP_ENTRIES:
+                return []
             out = []
-            for name in zf.namelist():
+            for name in names:
                 if name.lower().endswith(".xml") and not name.endswith("/"):
-                    out.append((name, zf.read(name)))
+                    with zf.open(name) as handle:
+                        data = handle.read(MAX_XML_BYTES + 1)
+                    if len(data) > MAX_XML_BYTES:
+                        continue
+                    out.append((name, data))
             return out
     except Exception:
         return [(filename, payload)]

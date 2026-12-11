@@ -30,7 +30,11 @@ from dataclasses import dataclass, field
 from io import BytesIO
 from pathlib import Path
 
-from app.core.imap_client import FoundFile
+from app.core.imap_client import (
+    MAX_XML_BYTES,
+    MAX_ZIP_ENTRIES,
+    FoundFile,
+)
 from app.core.ingest import IngestStats, ingest_files
 from app.db import Database
 
@@ -93,14 +97,29 @@ def collect(paths) -> tuple[list[FoundFile], int, list[str]]:
         if path.suffix.lower() == ".zip":
             try:
                 with zipfile.ZipFile(BytesIO(payload)) as zf:
-                    inner = [n for n in zf.namelist()
+                    names = zf.namelist()
+                    if len(names) > MAX_ZIP_ENTRIES:
+                        errors.append(
+                            f"{path.name}: el ZIP tiene más de "
+                            f"{MAX_ZIP_ENTRIES} entradas y se omite"
+                        )
+                        continue
+                    inner = [n for n in names
                              if n.lower().endswith(".xml") and not n.endswith("/")]
                     if not inner:
                         errors.append(f"{path.name}: el ZIP no contiene XML")
                         continue
                     for name in inner:
+                        with zf.open(name) as handle:
+                            data = handle.read(MAX_XML_BYTES + 1)
+                        if len(data) > MAX_XML_BYTES:
+                            errors.append(
+                                f"{path.name}: «{name}» supera los 20 MB y "
+                                "se omite"
+                            )
+                            continue
                         pending.append(
-                            FoundFile(filename=Path(name).name, payload=zf.read(name))
+                            FoundFile(filename=Path(name).name, payload=data)
                         )
             except zipfile.BadZipFile:
                 errors.append(f"{path.name}: ZIP ilegible")
