@@ -71,12 +71,14 @@ def find_screen_by_text(db: Database, text: str):
         return None  # ambiguo: dos salas mencionadas o serie repetida
 
     # 2) nombre de la sala como palabra entera (mínimo 4 caracteres)
+    hits = []
     for screen in db.list_screens(enabled_only=True):
         name = str(screen["name"] or "").strip()
         if len(name) >= 4 and re.search(rf"\b{re.escape(name)}\b", text, re.IGNORECASE):
-            return screen
-
-    return None
+            hits.append(screen)
+    # Solo si el nombre apunta a una única sala: dos nombres presentes en el
+    # mismo correo no permiten decidir y es mejor dejarlo sin casar.
+    return _unique_screen(hits)
 
 
 def match_screen(db: Database, target_cn: str, mail_text: str):
