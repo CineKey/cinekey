@@ -520,10 +520,14 @@ class Settings:
                 pass
 
     def save(self) -> None:
+        # Escritura atómica: si se corta la luz a medias, el JSON anterior
+        # sigue intacto (el .tmp se reemplaza de golpe con os.replace).
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(
+        tmp = self.path.with_name(self.path.name + ".tmp")
+        tmp.write_text(
             json.dumps(self._data, indent=2, ensure_ascii=False), "utf-8"
         )
+        os.replace(tmp, self.path)
 
     def get(self, key: str, default: Any = None) -> Any:
         return self._data.get(key, DEFAULTS.get(key, default))
