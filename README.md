@@ -91,6 +91,10 @@ modificarlo; cualquier versión derivada debe seguir siendo GPL-3.0 y mantener
 visible la autoría. **No está permitido distribuirlo cerrado ni en versión
 comercial propietaria.**
 
+CineKey usa **PySide6/Qt**, publicado bajo **LGPL-3.0**. El código fuente de
+CineKey está disponible en este repositorio y las bibliotecas de Qt se
+distribuyen sin modificar, para cumplir con esa licencia.
+
 Autor: **CineKey authors**.
 
 ---
@@ -126,7 +130,13 @@ del cine (correo, contraseñas cifradas, IP y serie de las salas).
 
 - Para verla: en el Explorador, escribir `%APPDATA%\CineKey` en la barra de
   direcciones.
-- **Copia de seguridad**: cerrar CineKey y copiar esa carpeta entera.
+- **Copia de seguridad**: cerrar CineKey y copiar esa carpeta entera, no solo
+  `asturkdm.db`. La base usa SQLite en modo WAL (`asturkdm.db`,
+  `asturkdm.db-wal` y `asturkdm.db-shm`): copiar únicamente el `.db` con la app
+  abierta puede dejar una copia incompleta.
+- **Contraseñas y tokens**: se cifran con DPAPI de Windows. Si copias `data/` a
+  otro PC u otro usuario, la base se abre, pero las credenciales de correo,
+  FTP y OAuth hay que volver a escribirlas.
 - **Modo USB a propósito**: si se crea un fichero vacío `portable.txt` junto al
   `.exe`, los datos van a `data\` al lado del programa (útil para llevarlo en
   un pendrive).
@@ -150,6 +160,18 @@ cd cinekey
 pip install -r requirements.txt
 python main.py
 ```
+
+### Pruebas
+
+La suite usa solo KDMs sintéticos: no necesita la base real ni equipos de sala.
+
+```powershell
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+Los scripts de prueba antiguos (los que se ejecutaban a mano contra equipos
+reales) se conservan en `tests/legacy/` como referencia y no se ejecutan en CI.
 
 Los datos se guardan en `data/` dentro del proyecto (el `.exe`, en
 `%APPDATA%\CineKey\data`):
@@ -422,10 +444,10 @@ Lo que **no** hay que mandar nunca: contraseñas, el `.db` del cine, ni el
 
 ### Qué queda por hacer
 
-Está todo en [`PENDIENTES.md`](PENDIENTES.md), ordenado por prioridad. El
+El trabajo pendiente se sigue en los
+[*issues* del repositorio](https://github.com/CineKey/cinekey/issues). El
 principio que lo gobierna: **fácil y completo** — si un cine pequeño se atasca
-en el primer paso, la app muere y el trabajo se olvida. **Al empezar una
-sesión, abrir ese fichero y coger el primer checkbox sin marcar.**
+en el primer paso, la app muere y el trabajo se olvida.
 
 ### Conocimiento ya incorporado de las referencias
 

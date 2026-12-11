@@ -1,0 +1,64 @@
+name: Informe de fallo
+description: Algo no funciona o la app se comporta de forma inesperada.
+title: "[Fallo]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por avisar. **No incluyas IP, números de serie, certificados,
+        correos ni contraseñas de un cine real**: usa datos ficticios.
+        Para problemas de seguridad, usa el reporte privado indicado en
+        SECURITY.md.
+
+  - type: input
+    id: version
+    attributes:
+      label: Versión de CineKey
+      description: La que aparece en «Acerca de» o en el nombre del ZIP.
+      placeholder: "0.6"
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows
+      placeholder: "Windows 11 23H2"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo
+      description: Con datos ficticios (por ejemplo, «Sala 1», «10.0.0.10»).
+      placeholder: |
+        1. Abrir CineKey
+        2. Importar un ZIP de prueba
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Qué esperabas que pasara
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Qué pasó
+      description: Puedes pegar el mensaje del Registro, sin datos reales.
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Información adicional
+      description: Capturas, marca del equipo o cualquier detalle útil.
+    validations:
+      required: false
