@@ -427,23 +427,52 @@ def _gdc_stage_cleanup(host: str, port: int, user: str, password: str,
 
 
 def _gdc_stage_http(src: Path, local_ip: str) -> tuple[str, Callable[[], None]]:
-    """Sirve el fichero por HTTP desde este puesto, solo mientras se necesita."""
+    """Sirve SOLO este fichero, tras un token, mientras el GDC lo descarga.
+
+    Antes se publicaba la carpeta entera en `0.0.0.0`: cualquiera de la red
+    podía listar y bajar los XML. Ahora el servidor escucha solo en la IP por
+    la que se llega al equipo y únicamente entrega la ruta con token.
+    """
+    import secrets
     import threading
-    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    from urllib.parse import quote, unquote
 
-    directory = str(src.parent)
+    token = secrets.token_urlsafe(24)
+    filename = src.name
+    expected = f"/{token}/{quote(filename, safe='')}"
 
-    class Handler(SimpleHTTPRequestHandler):
-        def __init__(self, *args, **kwargs):
-            super().__init__(*args, directory=directory, **kwargs)
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):  # noqa: N802 - nombre que impone http.server
+            requested = unquote(self.path.split("?", 1)[0])
+            if requested != f"/{token}/{filename}":
+                self.send_error(404)
+                return
+            try:
+                data = src.read_bytes()
+            except OSError:
+                self.send_error(404)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "application/xml")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
 
         def log_message(self, fmt, *args):  # noqa: N802 - sin ruido en consola
             pass
 
-    httpd = ThreadingHTTPServer(("0.0.0.0", 0), Handler)
-    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    httpd = ThreadingHTTPServer((local_ip, 0), Handler)
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
     port = int(httpd.server_address[1])
-    return f"http://{local_ip}:{port}/", lambda: httpd.shutdown()
+
+    def cleanup() -> None:
+        httpd.shutdown()
+        httpd.server_close()
+        thread.join(timeout=5)
+
+    return f"http://{local_ip}:{port}/{token}/", cleanup
 
 
 def _gdc_ingest(gdc_sms, ip: str, source: str, filename: str) -> str:
