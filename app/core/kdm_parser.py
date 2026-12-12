@@ -30,6 +30,8 @@ import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 
+from app.core.certs import dn_qualifier_from_subject
+
 
 @dataclass
 class KdmInfo:
@@ -40,6 +42,7 @@ class KdmInfo:
     valid_from: str = ""
     valid_to: str = ""
     target_cn: str = ""
+    target_dnq: str = ""
     parse_ok: bool = False
     error: str = ""
 
@@ -129,6 +132,7 @@ def parse_kdm(xml_bytes: bytes, fallback_filename: str = "") -> KdmInfo:
     info.valid_from = found.get("NotValidBefore", "")
     info.valid_to = found.get("NotValidAfter", "")
     info.target_cn = _cn_from_subject(cn_subject)
+    info.target_dnq = dn_qualifier_from_subject(cn_subject)
 
     if not info.cpl_uuid and not info.target_cn:
         info.error = "No se encontró CPL ni certificado destino: ¿es un KDM?"

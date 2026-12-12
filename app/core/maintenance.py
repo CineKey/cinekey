@@ -192,11 +192,13 @@ def rematch_unmatched(db: Database) -> int:
 
     changed = 0
     for row in db.query(
-        "SELECT id, status, target_cn, subject, title, filename "
+        "SELECT id, status, target_cn, target_dnq, subject, title, filename "
         "FROM kdms WHERE screen_id IS NULL"
     ):
         text = f"{row['subject'] or ''}\n{row['filename'] or ''}"
-        screen, _method = match_screen(db, row["target_cn"], text)
+        screen, _method = match_screen(
+            db, row["target_cn"], text, row["target_dnq"]
+        )
         if screen is None:
             continue
         if row["status"] == "new":

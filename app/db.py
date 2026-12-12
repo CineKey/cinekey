@@ -96,6 +96,7 @@ CREATE TABLE IF NOT EXISTS kdms (
     valid_from      TEXT,
     valid_to        TEXT,
     target_cn       TEXT DEFAULT '',
+    target_dnq      TEXT DEFAULT '',              -- dnQualifier del certificado destino
     screen_id       INTEGER REFERENCES screens(id) ON DELETE SET NULL,
     source_id       INTEGER REFERENCES sources(id) ON DELETE SET NULL,
     status          TEXT NOT NULL DEFAULT 'new',  -- new | matched | delivered | failed | expired | ignored
@@ -168,6 +169,10 @@ class Database:
             if "target_screen_id" not in kdm_cols:
                 self.conn.execute(
                     "ALTER TABLE kdms ADD COLUMN target_screen_id INTEGER"
+                )
+            if "target_dnq" not in kdm_cols:
+                self.conn.execute(
+                    "ALTER TABLE kdms ADD COLUMN target_dnq TEXT DEFAULT ''"
                 )
             src_cols = {row[1] for row in self.conn.execute("PRAGMA table_info(sources)")}
             if "kind" not in src_cols:
@@ -364,9 +369,9 @@ class Database:
     def save_kdm(self, data: dict[str, Any], kdm_id: int | None = None) -> int:
         fields = [
             "kdm_uuid", "cpl_uuid", "title", "filename", "sender", "subject",
-            "received_at", "valid_from", "valid_to", "target_cn", "screen_id",
-            "source_id", "status", "delivered_at", "delivery_detail",
-            "delivery_msg", "target_screen_id",
+            "received_at", "valid_from", "valid_to", "target_cn", "target_dnq",
+            "screen_id", "source_id", "status", "delivered_at",
+            "delivery_detail", "delivery_msg", "target_screen_id",
         ]
         values = [data.get(f) for f in fields]
         try:

@@ -87,6 +87,35 @@ def _pick_leaf(certs: list):
     return leaves[0] if leaves else certs[0]
 
 
+def dn_qualifier_from_pem(pem: str) -> str:
+    """dnQualifier (OID 2.5.4.46) del certificado hoja; vacío si no lo trae."""
+    from cryptography.x509.oid import NameOID
+
+    try:
+        certs = _load_certs((pem or "").encode("ascii", "ignore"))
+        if not certs:
+            return ""
+        attrs = _pick_leaf(certs).subject.get_attributes_for_oid(
+            NameOID.DN_QUALIFIER
+        )
+    except Exception:  # noqa: BLE001 - un PEM roto no debe romper el casado
+        return ""
+    for attr in attrs:
+        value = attr.value
+        if isinstance(value, bytes):
+            value = value.decode("utf-8", errors="replace")
+        text = str(value).strip()
+        if text:
+            return text
+    return ""
+
+
+def dn_qualifier_from_subject(subject: str) -> str:
+    """Extrae `dnQualifier=…` del X509SubjectName de una KDM."""
+    match = re.search(r"\bdnQualifier\s*=\s*([^,]+)", subject or "", re.I)
+    return match.group(1).strip().strip('"') if match else ""
+
+
 def _cn_with_cryptography(raw: bytes) -> tuple[str, str]:
     from cryptography import x509
     from cryptography.hazmat.primitives import serialization

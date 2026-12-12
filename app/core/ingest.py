@@ -128,7 +128,9 @@ def ingest_files(db: Database, files, source_id: int | None = None,
                 str(getattr(item, "body", "") or ""),
             ]
         )
-        screen, method = match_screen(db, info.target_cn, mail_text)
+        screen, method = match_screen(
+            db, info.target_cn, mail_text, info.target_dnq
+        )
         if screen is None:
             status = "new"
             stats.unmatched += 1
@@ -156,6 +158,7 @@ def ingest_files(db: Database, files, source_id: int | None = None,
                 "valid_from": info.valid_from,
                 "valid_to": info.valid_to,
                 "target_cn": info.target_cn,
+                "target_dnq": info.target_dnq,
                 "screen_id": screen["id"] if screen else None,
                 "source_id": source_id,
                 "status": status,

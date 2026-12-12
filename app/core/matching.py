@@ -50,6 +50,29 @@ def _unique_screen(candidates: list) -> object | None:
     return None
 
 
+def _same_dnq(stored_pem: str, target_dnq: str) -> bool:
+    """¿El dnQualifier del KDM es el del certificado guardado de la sala?"""
+    from app.core import certs  # noqa: PLC0415 - import perezoso
+
+    target = (target_dnq or "").strip()
+    if not target:
+        return False
+    stored = certs.dn_qualifier_from_pem(stored_pem)
+    return bool(stored) and stored.upper() == target.upper()
+
+
+def find_screen_by_dnq(db: Database, target_dnq: str):
+    """Sala cuyo certificado guardado tiene ese dnQualifier (si es única)."""
+    target = (target_dnq or "").strip()
+    if not target:
+        return None
+    hits = [
+        screen for screen in db.list_screens()
+        if _same_dnq(str(screen["cert_pem"] or ""), target)
+    ]
+    return _unique_screen(hits)
+
+
 def find_screen_by_text(db: Database, text: str):
     """Busca la sala por serie/nombre en el texto del correo (si es inequívoca)."""
     text = (text or "").strip()
@@ -81,8 +104,9 @@ def find_screen_by_text(db: Database, text: str):
     return _unique_screen(hits)
 
 
-def match_screen(db: Database, target_cn: str, mail_text: str):
-    """Devuelve (sala, método) con ('cn'|'serie'|None).
+def match_screen(db: Database, target_cn: str, mail_text: str,
+                 target_dnq: str = ""):
+    """Devuelve (sala, método) con ('cn'|'dnq'|'text'|None).
 
     El método **no** dice a qué equipo hay que entregar: un KDM puede traer el
     CN de otro equipo (el distribuidor copió el certificado de la sala de al
@@ -92,6 +116,9 @@ def match_screen(db: Database, target_cn: str, mail_text: str):
     screen = db.find_screen_by_cn(target_cn)
     if screen is not None:
         return screen, "cn"
+    screen = find_screen_by_dnq(db, target_dnq)
+    if screen is not None:
+        return screen, "dnq"
     screen = find_screen_by_text(db, mail_text)
     if screen is not None:
         return screen, "text"
@@ -158,6 +185,7 @@ def delivery_screen(db: Database, kdm_row, matched_screen):
             return screen, ""
 
     target_cn = field("target_cn").strip()
+    target_dnq = field("target_dnq").strip()
     if matched_screen is None:
         return None, ""
 
@@ -171,10 +199,16 @@ def delivery_screen(db: Database, kdm_row, matched_screen):
     own_cns = _certificados_que_tiene_el_equipo(matched_screen)
     if not own_cns or any(_same_cn(cn, target_cn) for cn in own_cns):
         return matched_screen, ""
+    # Mismo equipo con otro CN (renombrado o renovado): el dnQualifier del
+    # certificado guardado lo identifica sin depender del CN.
+    if _same_dnq(str(matched_screen["cert_pem"] or ""), target_dnq):
+        return matched_screen, ""
     own_cn = own_cns[0]
 
     # El KDM no es de esta sala. ¿De cuál?
     other = db.find_screen_by_cn(target_cn)
+    if other is None:
+        other = find_screen_by_dnq(db, target_dnq)
     if other is not None and other["id"] != matched_screen["id"]:
         return other, (
             f"El KDM trae el certificado de «{other['name']}», no el de "
