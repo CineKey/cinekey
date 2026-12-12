@@ -32,6 +32,7 @@ from __future__ import annotations
 import re
 import time
 import urllib.request
+from urllib.parse import quote
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -385,9 +386,10 @@ def _gdc_stage_ftp(screen, src: Path) -> tuple[str, Callable[[], None]]:
                 ftp.storbinary(f"STOR {src.name}", handle)
             ftp.quit()
             ftp = None
-            base = f"ftp://{user}:{password}@{host}"
+            auth = f"{quote(user, safe='')}:{quote(password, safe='')}"
+            base = f"ftp://{auth}@{host}"
             if port not in (21, 0):
-                base = f"ftp://{user}:{password}@{host}:{port}"
+                base = f"ftp://{auth}@{host}:{port}"
             return f"{base}/{remote_dir}/" if remote_dir else f"{base}/", \
                 lambda: _gdc_stage_cleanup(host, port, user, password,
                                            remote_dir, src.name, tls)
@@ -639,6 +641,13 @@ def _gdc_send(screen, src: Path) -> str:
     elif not str(screen["ftp_host"] or "").strip():
         guidance = (" Configure un servidor FTP intermedio que el equipo "
                     "pueda leer (p. ej. la LMS de la sala).")
+    if str(screen["ftp_host"] or "").strip() and _screen_tls(screen):
+        guidance += (
+            " El servidor FTP de esta sala exige FTPS (TLS), pero el GDC "
+            "solo descarga por FTP sin cifrar: configure un FTP intermedio "
+            "sin TLS (p. ej. la LMS) o deje «FTPS (TLS explícito)» desmarcado "
+            "si ese servidor admite las dos formas."
+        )
     raise RuntimeError(
         "el equipo no pudo descargar la KDM: " +
         ("; ".join(problems) or "sin origen disponible") + "." + guidance
