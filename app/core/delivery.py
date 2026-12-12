@@ -475,6 +475,31 @@ def _gdc_stage_http(src: Path, local_ip: str) -> tuple[str, Callable[[], None]]:
     return f"http://{local_ip}:{port}/{token}/", cleanup
 
 
+def _redact_credentials(text: str) -> str:
+    """Oculta la contraseña de una URL FTP antes de mostrarla o registrarla."""
+    return re.sub(r"(ftp://[^:/\s@]+:)[^@\s]+@", r"\1***@", text or "")
+
+
+def _gdc_size_text(size) -> str:
+    """Tamaño de la ingesta en MB, con coma decimal (45,6/45,6 MB)."""
+    if size is None:
+        return ""
+    transferred = (size.get("transferred") or "").strip()
+    total = (size.get("total") or "").strip()
+    if not transferred or not total:
+        return ""
+    try:
+        done = int(transferred)
+        full = int(total)
+    except ValueError:
+        return ""
+
+    def mb(value: int) -> str:
+        return f"{value / (1024 * 1024):.1f}".replace(".", ",")
+
+    return f"{mb(done)}/{mb(full)} MB"
+
+
 def _gdc_ingest(gdc_sms, ip: str, source: str, filename: str) -> str:
     """Pide al GDC que descargue la KDM y espera su veredicto."""
     root = gdc_sms.send_command(
@@ -499,19 +524,48 @@ def _gdc_ingest(gdc_sms, ip: str, source: str, filename: str) -> str:
         except Exception as exc:  # noqa: BLE001 - se reintenta en la vuelta
             detail = str(exc)
             continue
-        fields = {
-            gdc_sms._local_name(node.tag): (node.text or "").strip()
-            for node in status_root.iter()
-            if (node.text or "").strip()
-        }
-        description = fields.get("description", "")
+
+        fields: dict[str, str] = {}
+        size = None
+        errors: list[dict[str, str]] = []
+        warnings: list[dict[str, str]] = []
+        for node in status_root.iter():
+            name = gdc_sms._local_name(node.tag)
+            if name == "size":
+                size = node
+                continue
+            if name in ("error", "warning"):
+                item = {
+                    key: (node.get(key) or "").strip()
+                    for key in ("code", "description", "asset_uuid", "asset_uri")
+                }
+                (warnings if name == "warning" else errors).append(item)
+                continue
+            if name in ("status", "description", "asset_uuid", "asset_uri"):
+                text = (node.text or "").strip()
+                if text and name not in fields:
+                    fields[name] = text
+
+        description = _redact_credentials(fields.get("description", ""))
         detail = f"{fields.get('status', '?')} · {description or '—'}"
         if GDC_OK_TEXT.lower() in description.lower():
+            size_text = _gdc_size_text(size)
+            if size_text:
+                detail += f" · {size_text}"
+            if warnings:
+                detail += f" · {len(warnings)} aviso(s)"
             return detail
         if GDC_MOUNT_ERROR in description.lower():
             raise _GdcSourceUnavailable(
                 f"no pudo montar el origen ({description})"
             )
+        if errors:
+            first = errors[0]
+            code = first.get("code", "")
+            message = _redact_credentials(first.get("description", ""))
+            if code and message:
+                raise RuntimeError(f"{code}: {message}")
+            raise RuntimeError(code or message or "error del equipo")
         if description and description.lower() != "task is in progress":
             raise RuntimeError(description)
     raise RuntimeError(
