@@ -395,15 +395,27 @@ def _protocol_order(vendor: str, ip: str, port: int | None) -> list[str]:
 
 
 def _read_protocol(proto: str, ip: str, port: int | None,
-                   auditorium: str = "") -> tuple[str, str, str]:
-    """Certificado por un protocolo. Devuelve (cn, PEM, detalle para el operador)."""
+                   auditorium: str = "") -> tuple[str, str, str, str]:
+    """Certificado por un protocolo.
+
+    Devuelve (cn, PEM, detalle para el operador, serie leída del equipo).
+    """
     used = _protocol_port(proto, port)
     if proto == "gdc":
         pem, cmd = gdc_sms.get_certificate_pem(ip, used)
         cn, pem = certificate_from_bytes(pem.encode("ascii", "ignore"))
-        return cn, pem, f"protocolo GDC :{used} · {cmd}"
+        detail = f"protocolo GDC :{used} · {cmd}"
+        try:
+            info = gdc_sms.server_info(ip, used)
+        except Exception:  # noqa: BLE001 - es un extra: si falla, se ignora
+            info = {}
+        serial = (info.get("serial") or "").strip()
+        firmware = (info.get("firmware") or "").strip()
+        if firmware:
+            detail += f" · firmware {firmware}"
+        return cn, pem, detail, serial
     cn, pem = player_certs.get_certificate_from_player(ip, used, auditorium)
-    return cn, pem, f"SOAP :{used}"
+    return cn, pem, f"SOAP :{used}", ""
 
 
 def diagnose(vendor: str, ip: str, port: int | None = None,
@@ -488,7 +500,9 @@ def from_player(vendor: str, ip: str, port: int | None = None,
         else:
             proto_port = None
         try:
-            cn, pem, detail = _read_protocol(proto, ip, proto_port, auditorium)
+            cn, pem, detail, device_serial = _read_protocol(
+                proto, ip, proto_port, auditorium
+            )
         except (gdc_sms.GdcSmsError, player_certs.PlayerError, CertError) as exc:
             errors.append(f"{proto} {_protocol_port(proto, proto_port)} → {exc}")
             continue
@@ -506,7 +520,7 @@ def from_player(vendor: str, ip: str, port: int | None = None,
             )
             result.all_cns = [normalize_cn(c) for c in others]
         result.serial = (gdc_serial_from_cn(cn)[0] if proto == "gdc"
-                         else dolby_serial_from_cn(cn))
+                         else dolby_serial_from_cn(cn)) or device_serial
         result.detail = detail
         if native and proto != native:
             result.detail += (

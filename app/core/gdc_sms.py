@@ -165,6 +165,26 @@ def pem_from_response(root: ET.Element) -> str:
     return "\n".join(blocks) + "\n"
 
 
+def server_info(ip: str, port: int = DEFAULT_PORT,
+                timeout: float = 3.0) -> dict[str, str]:
+    """Serie y versiones del GDC (`GET_SERVER_INFO`), para diagnóstico.
+
+    Devuelve las claves `serial`, `os`, `software` y `firmware`; las que el
+    equipo no publique quedan vacías.
+    """
+    root = send_command(ip, "GET_SERVER_INFO", port=port, timeout=timeout)
+    info = {"serial": "", "os": "", "software": "", "firmware": ""}
+    for node in root.iter():
+        name = _local_name(node.tag)
+        if name in ("serial", "serial_number") and not info["serial"]:
+            info["serial"] = (node.text or "").strip()
+        elif name == "version":
+            for key in ("os", "software", "firmware"):
+                if not info[key]:
+                    info[key] = (node.get(key) or "").strip()
+    return info
+
+
 # --------------------------------------------------------------------------- #
 # Red
 # --------------------------------------------------------------------------- #
