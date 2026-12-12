@@ -676,7 +676,7 @@ class ScreenDialog(QDialog):
     def _load_cert(self) -> None:
         path, _ = QFileDialog.getOpenFileName(
             self, tr("Seleccionar certificado de la sala"), "",
-            tr("Certificados (*.pem *.crt *.cer *.der *.p7b);;Todos (*.*)"),
+            tr("Certificados (*.pem *.crt *.cer *.der *.zip);;Todos (*.*)"),
         )
         if not path:
             return

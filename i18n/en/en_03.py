@@ -10,8 +10,8 @@ TRANSLATIONS = {
         "Could not request the certificate again; check the serial, the IP or "
         "your connection.",
     "Seleccionar certificado de la sala": "Select the screen certificate",
-    "Certificados (*.pem *.crt *.cer *.der *.p7b);;Todos (*.*)":
-        "Certificates (*.pem *.crt *.cer *.der *.p7b);;All (*.*)",
+    "Certificados (*.pem *.crt *.cer *.der *.zip);;Todos (*.*)":
+        "Certificates (*.pem *.crt *.cer *.der *.zip);;All (*.*)",
     "Certificado no válido": "Invalid certificate",
     "Certificado cargado": "Certificate loaded",
     "CN extraído:\n\n{v0}": "Extracted CN:\n\n{v0}",

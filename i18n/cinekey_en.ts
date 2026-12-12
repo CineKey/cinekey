@@ -1741,11 +1741,6 @@ Check the IP, that the screen is on and that it is on the same network. You can 
         <translation>Select the screen certificate</translation>
     </message>
     <message>
-        <location filename="../app/ui/page_screens.py" line="679" />
-        <source>Certificados (*.pem *.crt *.cer *.der *.p7b);;Todos (*.*)</source>
-        <translation>Certificates (*.pem *.crt *.cer *.der *.p7b);;All (*.*)</translation>
-    </message>
-    <message>
         <location filename="../app/ui/page_screens.py" line="686" />
         <source>Certificado no válido</source>
         <translation>Invalid certificate</translation>
@@ -2115,6 +2110,11 @@ Check the IP, the port (21 or 990), the user, the password and that the PC is on
         <location filename="../app/ui/page_screens.py" line="402" />
         <source>El servidor GDC (SR-1000) no recibe la KDM: la descarga. Arriba indique un servidor FTP que la sala pueda leer (por ejemplo la LMS de la sala): CineKey sube la KDM ahí, le pide al equipo que la baje y después comprueba en el equipo que quedó cargada.</source>
         <translation>The GDC server (SR-1000) does not receive the KDM: it downloads it. Above, set an FTP server the screen can read (for example the screen's LMS): CineKey uploads the KDM there, asks the equipment to fetch it and then checks on the equipment that it was loaded.</translation>
+    </message>
+    <message>
+        <location filename="../app/ui/page_screens.py" line="679" />
+        <source>Certificados (*.pem *.crt *.cer *.der *.zip);;Todos (*.*)</source>
+        <translation>Certificates (*.pem *.crt *.cer *.der *.zip);;All (*.*)</translation>
     </message>
     <message>
         <location filename="../app/ui/page_screens.py" line="897" />
