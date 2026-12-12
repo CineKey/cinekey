@@ -158,8 +158,8 @@ def _now() -> str:
 def _app_version() -> str:
     """Versión de CineKey, si el paquete la declara."""
     try:
-        from .. import __version__ as version   # type: ignore[attr-defined]
-        return str(version)
+        from .. import VERSION
+        return str(VERSION)
     except Exception:  # noqa: BLE001 - no es crítico para el informe
         return "desconocida"
 
