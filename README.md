@@ -102,10 +102,10 @@ Autor: **CineKey authors**.
 ## Descargar y abrir (empieza aquí)
 
 1. Entra en la página de **Releases** del repositorio y descarga
-   **`CineKey-v0.6.1.zip`**, o el ejecutable directo:
+   **`CineKey-v0.7.0.zip`**, o el ejecutable directo:
    - [CineKey.exe](https://github.com/CineKey/cinekey/releases/latest/download/CineKey.exe)
      (sin descomprimir; el más rápido)
-   - [CineKey-v0.6.1.zip](https://github.com/CineKey/cinekey/releases/download/v0.6.1/CineKey-v0.6.1.zip)
+   - [CineKey-v0.7.0.zip](https://github.com/CineKey/cinekey/releases/download/v0.7.0/CineKey-v0.7.0.zip)
      (incluye `LEEME`, `LICENSE` y `README`)
 2. Si usas el ZIP, descomprímelo (clic derecho → *Extraer todo*).
 3. Abre **`CineKey.exe`**. Ya está.
