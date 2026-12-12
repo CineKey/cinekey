@@ -137,7 +137,7 @@ CONTROL_PORTS: tuple[tuple[int, str], ...] = (
 #: Datos de la sala que sí pueden salir del cine (nunca credenciales).
 SAFE_SCREEN_FIELDS = (
     "name", "ip", "vendor", "model", "serial", "delivery_method",
-    "ftp_host", "ftp_port", "ftp_path", "cert_cn",
+    "ftp_host", "ftp_port", "ftp_path", "ftp_tls", "cert_cn",
 )
 
 
