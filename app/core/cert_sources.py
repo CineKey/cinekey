@@ -65,15 +65,13 @@ def player_type(vendor: str, model: str) -> str:
         ("Dolby/Doremi", "DSS-220")   → DSS220
         ("Dolby/Doremi", "")          → CAT745  (patrón comprobado en varios equipos)
         ("GDC", "SR-1000")            → SR1000
-        ("GDC", "")                   → SR1000
+        ("GDC", "")                   → ""      (sin modelo no se adivina)
     """
     clean = re.sub(r"[^A-Za-z0-9]", "", model or "").upper()
     if clean:
         return clean
     if is_dolby(vendor):
         return "CAT745"
-    if "gdc" in (vendor or "").lower():
-        return "SR1000"
     return ""
 
 
@@ -566,6 +564,13 @@ def propose_cn(vendor: str, model: str, serial: str) -> CertResult:
     if "gdc" in vendor.lower():
         # CN=MD FM SM SPB.<serie>.<MODELO>.SERVERS.PRODUCTS.CA.GDC-TECH.COM
         model_tag = player_type(vendor, model)
+        if not model_tag:
+            result.errors.append(
+                "Indique el modelo del GDC (SR-1000, SX-3000, SA-2100…) o lea "
+                "el certificado del equipo: sin modelo el CN propuesto sería "
+                "incorrecto."
+            )
+            return result
         result.cn = normalize_cn(
             f"CN=MD FM SM SPB.{serial}.{model_tag}.SERVERS.PRODUCTS."
             f"CA.GDC-TECH.COM"

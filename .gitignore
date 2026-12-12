@@ -100,4 +100,5 @@ test_cn_hex.py
 # Pruebas que llevan números de serie y CN de los equipos del cine.
 test_serial_from_cn.py
 test_player_type.py
-test_cert_sources.py
+/test_cert_sources.py
+tests/legacy/test_cert_sources.py
