@@ -18,7 +18,8 @@
 from __future__ import annotations
 
 import inspect
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from PySide6.QtCore import QThread, Signal
 
@@ -75,7 +76,7 @@ def launch(parent, fn: Callable[..., Any], on_done: Callable[[Any], None],
     pool: list = getattr(parent, "_workers", None)
     if pool is None:
         pool = []
-        setattr(parent, "_workers", pool)
+        parent._workers = pool
     pool.append(worker)
     worker.finished.connect(lambda w=worker: pool.remove(w) if w in pool else None)
 

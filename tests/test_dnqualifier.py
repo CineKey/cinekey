@@ -41,7 +41,7 @@ def _kdm(subject: str) -> bytes:
   <CompositionPlaylistId>urn:uuid:11111111-1111-4111-8111-111111111111</CompositionPlaylistId>
   <Recipient><X509SubjectName>{subject}</X509SubjectName></Recipient>
 </KeyDeliveryMessage>
-""".encode("utf-8")
+""".encode()
 
 
 def _db(tmp_path: Path) -> Database:

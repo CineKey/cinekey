@@ -19,13 +19,11 @@ from __future__ import annotations
 
 import html
 from datetime import datetime, timezone
-from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer, QUrl
 from PySide6.QtGui import QColor, QDesktopServices
 from PySide6.QtWidgets import (
     QAbstractItemView,
-    QCheckBox,
     QComboBox,
     QFrame,
     QHBoxLayout,
@@ -43,10 +41,10 @@ from PySide6.QtWidgets import (
 
 from app.config import resolve_data_path
 from app.core import delivery, maintenance
+from app.i18n import tr
 from app.ui import table_sort, timefmt, worker
 from app.ui.theme import color as theme_color
 from app.ui.widgets import ElidedLabel
-from app.i18n import tr
 
 STATUS_LABELS = {
     "new": tr("Recibido"),

@@ -41,6 +41,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+
 from app.i18n import tr
 
 STEP_TITLES = [
@@ -427,7 +428,7 @@ class OnboardingDialog(QDialog):
                  delivered > 0 or auto]
         self.dots.setText("      ".join(
             f"{'✓' if ok else '○'} {title.split(' · ')[-1]}"
-            for title, ok in zip(STEP_TITLES, flags)
+            for title, ok in zip(STEP_TITLES, flags, strict=True)
         ))
 
     @staticmethod
@@ -440,6 +441,7 @@ class OnboardingDialog(QDialog):
     # -- acciones ----------------------------------------------------------
     def _add_source(self) -> None:
         from PySide6.QtWidgets import QDialog as _QDialog  # noqa: PLC0415
+
         from app.ui.page_sources import SourceDialog  # noqa: PLC0415
 
         dlg = SourceDialog(self.window)
@@ -453,6 +455,7 @@ class OnboardingDialog(QDialog):
 
     def _add_screen(self) -> None:
         from PySide6.QtWidgets import QDialog as _QDialog  # noqa: PLC0415
+
         from app.ui.page_screens import ScreenDialog  # noqa: PLC0415
 
         dlg = ScreenDialog(self.window)

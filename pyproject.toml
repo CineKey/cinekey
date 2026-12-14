@@ -22,6 +22,8 @@ python_files = ["test_*.py"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+# `tests/legacy` son scripts históricos que pytest no ejecuta: se revisan a mano.
+extend-exclude = ["tests/legacy"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

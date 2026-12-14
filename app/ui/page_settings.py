@@ -39,13 +39,12 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from app.config import APP_DIR, encrypt, decrypt
-from app.core import alerts
 from app import VERSION
-from app.i18n import restart_args
+from app.config import APP_DIR, decrypt
+from app.core import alerts
+from app.i18n import restart_args, tr
 from app.ui import worker
 from app.ui.theme import color as theme_color
-from app.i18n import tr
 
 
 class SettingsPage(QWidget):

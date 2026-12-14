@@ -37,9 +37,9 @@ import socket
 import ssl
 import subprocess
 import urllib.request
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
-from typing import Callable
 
 # --------------------------------------------------------------------------- #
 # OIDs SNMP básicas (MIB-II)
@@ -472,7 +472,7 @@ def snmp_get(oids: list[str], ip: str,
     request = _build_get(oids, 1, community or DEFAULT_COMMUNITY)
     last_error: Exception | None = None
 
-    for attempt in range(retries + 1):
+    for _attempt in range(retries + 1):
         sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         sock.settimeout(timeout_s)
         try:

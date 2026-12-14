@@ -21,12 +21,10 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-from app.config import store_path
+from app.config import DATA_DIR, store_path
 from app.core.kdm_parser import looks_like_kdm, parse_kdm
 from app.core.matching import match_screen
 from app.db import Database
-
-from app.config import DATA_DIR
 
 INBOX_DIR = DATA_DIR / "inbox"
 

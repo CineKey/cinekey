@@ -29,14 +29,14 @@ from __future__ import annotations
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
+    QDialog,
+    QDialogButtonBox,
     QFrame,
     QLabel,
     QScrollArea,
     QTabWidget,
     QVBoxLayout,
     QWidget,
-    QDialog,
-    QDialogButtonBox,
 )
 
 from app.i18n import tr

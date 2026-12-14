@@ -73,7 +73,7 @@ def short_error(exc: BaseException) -> str:
             code = value
             break
     if code is None:
-        for number, phrase in _NET_ERRORS.items():
+        for number, _phrase in _NET_ERRORS.items():
             if str(number) in text:
                 code = number
                 break

@@ -28,6 +28,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+
 def _app_dir() -> Path:
     """Carpeta del programa.
 

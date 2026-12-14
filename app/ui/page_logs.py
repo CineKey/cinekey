@@ -17,7 +17,7 @@
 
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import QTimer
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QComboBox,
@@ -31,9 +31,9 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from app.i18n import tr
 from app.ui import table_sort, timefmt
 from app.ui.theme import color as theme_color
-from app.i18n import tr
 
 LEVEL_COLORS = {"info": "#57606a", "warn": "#9a6700", "error": "#cf222e"}
 LEVEL_LABELS = {"info": tr("Información"), "warn": tr("Aviso"), "error": tr("Error")}

@@ -32,11 +32,11 @@ from __future__ import annotations
 import re
 import time
 import urllib.request
-from urllib.parse import quote
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Callable
+from urllib.parse import quote
 
 from app.config import Settings, decrypt, resolve_data_path
 from app.core import cert_sources, matching, notify
@@ -233,7 +233,7 @@ def _is_expired(row) -> bool:
 
 def _ftp_upload(screen, src: Path) -> str:
     """Sube el XML por FTP (o FTPS si el puerto es 990). Devuelve el detalle."""
-    from ftplib import FTP_TLS, error_reply, error_perm, error_temp
+    from ftplib import FTP_TLS, error_perm, error_reply, error_temp
 
     host = str(screen["ftp_host"] or "").strip()
     if not host:
@@ -438,11 +438,10 @@ def _gdc_stage_http(src: Path, local_ip: str) -> tuple[str, Callable[[], None]]:
     import secrets
     import threading
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-    from urllib.parse import quote, unquote
+    from urllib.parse import unquote
 
     token = secrets.token_urlsafe(24)
     filename = src.name
-    expected = f"/{token}/{quote(filename, safe='')}"
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):  # noqa: N802 - nombre que impone http.server

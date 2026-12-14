@@ -29,5 +29,8 @@ jobs:
       - name: Comprobar sintaxis
         run: python -m compileall -q app main.py
 
+      - name: Comprobar estilo
+        run: python -m ruff check app main.py tests
+
       - name: Ejecutar pruebas
         run: python -m pytest -q

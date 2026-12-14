@@ -359,7 +359,7 @@ def _port_state(ip: str, port: int, timeout: float = 0.7) -> str:
     try:
         with socket.create_connection((ip, port), timeout=timeout):
             return "abierto"
-    except socket.timeout:
+    except TimeoutError:
         return "sin respuesta"
     except ConnectionRefusedError:
         return "cerrado"

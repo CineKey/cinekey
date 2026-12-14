@@ -84,11 +84,6 @@ def _post(ip: str, port: int, auditorium: str, timeout: int = 15) -> str:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             return response.read().decode("utf-8", errors="replace")
     except urllib.error.HTTPError as exc:
-        body = ""
-        try:
-            body = exc.read().decode("utf-8", errors="replace")
-        except Exception:
-            pass
         raise PlayerError(f"El equipo respondió HTTP {exc.code}") from exc
     except urllib.error.URLError as exc:
         raise PlayerError(
@@ -173,8 +168,8 @@ def _all_leaf_cns(blocks: list[str]) -> list[str]:
     """
     try:
         from cryptography import x509
-        from cryptography.x509.oid import NameOID
         from cryptography.x509 import BasicConstraints
+        from cryptography.x509.oid import NameOID
     except ImportError:
         return []
     cns: list[str] = []

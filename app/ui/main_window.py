@@ -37,6 +37,7 @@ from PySide6.QtWidgets import (
 from app.config import Settings
 from app.core import alerts, delivery, fetcher, maintenance
 from app.db import Database
+from app.i18n import tr
 from app.ui import icons, worker
 from app.ui.page_about import VERSION, AboutPage
 from app.ui.page_dashboard import DashboardPage
@@ -47,7 +48,6 @@ from app.ui.page_settings import SettingsPage
 from app.ui.page_sources import SourcesPage
 from app.ui.theme import app_icon, apply_theme
 from app.ui.widgets import ElidedLabel
-from app.i18n import tr
 
 NAV = [
     # En Inicio el hueco de la derecha lo ocupa el indicador de la revisión

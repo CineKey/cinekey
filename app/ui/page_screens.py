@@ -28,7 +28,6 @@ from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
     QDialogButtonBox,
-    QFormLayout,
     QFileDialog,
     QGridLayout,
     QGroupBox,
@@ -49,11 +48,11 @@ from PySide6.QtWidgets import (
 
 from app.config import encrypt
 from app.core import cert_sources, delivery, dolby_certs, maintenance, method_probe
-from app.core.certs import CertError, certificate_from_bytes, load_certificate, summarize_pem
+from app.core.certs import CertError, certificate_from_bytes, load_certificate
+from app.i18n import tr
 from app.ui import table_sort, worker
 from app.ui.theme import color as theme_color
 from app.ui.widgets import ElidedLabel
-from app.i18n import tr
 
 # El CN no sale en la tabla: es configuración de la sala (está en su ficha).
 # Aquí lo que importa es la sala, el equipo y cómo se le entregan las llaves.
@@ -1171,7 +1170,7 @@ class DiscoverDialog(QDialog):
 
         form.addWidget(QLabel(tr("Rango de red:")))
         self.range_edit = QLineEdit(
-            str((settings.get("discovery_range", "") if settings else "")) or ""
+            str(settings.get("discovery_range", "") if settings else "") or ""
         )
         self.range_edit.setPlaceholderText(
             tr("192.168.1.1,192.168.1.254   ·   192.168.1.0/24   ·   192.168.1.5-40")

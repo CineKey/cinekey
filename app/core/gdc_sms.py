@@ -216,7 +216,7 @@ def send_command(ip: str, cmd: str, params: dict[str, str] | None = None,
                     return parse_response(frames[0])
     except GdcSmsError:
         raise
-    except (OSError, socket.timeout) as exc:
+    except (TimeoutError, OSError) as exc:
         raise GdcSmsError(
             f"No se pudo hablar con {ip}:{port} ({cmd}): {exc}"
         ) from exc

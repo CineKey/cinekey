@@ -32,7 +32,7 @@ from app.config import (
 )
 from app.db import Database
 from app.i18n import apply as apply_language
-from app.ui.theme import apply_theme, app_icon
+from app.ui.theme import app_icon, apply_theme
 
 
 def main() -> int:

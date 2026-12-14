@@ -43,10 +43,10 @@ from PySide6.QtWidgets import (
 
 from app.config import encrypt
 from app.core import delivery, fetcher, imap_client, manual_import, oauth2, recover
+from app.i18n import tr
 from app.ui import icons, oauth_guide, table_sort, timefmt, worker
 from app.ui.theme import color as theme_color
 from app.ui.widgets import ElidedLabel
-from app.i18n import tr
 
 COLUMNS = [tr("Nombre"), tr("Origen"), tr("Usuario"), tr("Carpeta"), tr("Activa"), tr("Última revisión")]
 
@@ -555,7 +555,7 @@ class SourcesPage(QWidget):
                 except (IndexError, KeyError):
                     use_oauth = False
                 if use_oauth:
-                    user = "{0} · {1}".format(user, tr("OAuth2"))
+                    user = "{} · {}".format(user, tr("OAuth2"))
                 last_check = (
                     timefmt.to_local(r["last_check"], naive_utc=True)
                     if r["last_check"] else "—"
@@ -867,7 +867,7 @@ class SourcesPage(QWidget):
         """Carga KDM a mano: un .zip, varios .xml o una carpeta entera."""
         menu = QMenu(self)
         act_files = menu.addAction(tr("Archivos (.zip / .xml)…"))
-        act_dir = menu.addAction(tr("Carpeta con KDM…"))
+        menu.addAction(tr("Carpeta con KDM…"))
         chosen = menu.exec(
             self.btn_import.mapToGlobal(self.btn_import.rect().bottomLeft())
         )

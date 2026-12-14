@@ -33,11 +33,11 @@ from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import (
     QColor,
     QGuiApplication,
-    QImage,
     QIcon,
+    QImage,
     QLinearGradient,
-    QPalette,
     QPainter,
+    QPalette,
     QPen,
     QPixmap,
 )
